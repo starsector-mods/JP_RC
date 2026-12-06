@@ -5,15 +5,16 @@ import java.util.List;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
-import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipEngineControllerAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
+import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.ShipEngineControllerAPI.ShipEngineAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI.SystemState;
 import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
+import com.fs.starfarer.api.combat.WeaponAPI.AIHints;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -66,7 +67,8 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 		Object targetDataObj = Global.getCombatEngine().getCustomData().get(targetDataKey); 
 		if (state == State.IN && targetDataObj == null) {
 			ShipAPI target = findTarget(ship);
-			Global.getCombatEngine().getCustomData().put(targetDataKey, new TargetData(target));
+			targetDataObj = new TargetData(target);
+			Global.getCombatEngine().getCustomData().put(targetDataKey, targetDataObj);
 		} else if (state == State.IDLE && targetDataObj != null) {
 			Global.getCombatEngine().getCustomData().remove(targetDataKey);
 		}
@@ -77,7 +79,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 		final ShipAPI sourceShip = ship;
 		
 		// Ensure activation effects trigger EXACTLY ONCE per pulse
-		if (effectLevel >= 1f && !targetData.triggered) {
+		if (effectLevel >= 1f && !targetData.triggered && mainTarget.isAlive()) {
 			targetData.triggered = true;
 			
 			// Flux Transfer Mechanic: Siphon 40% of current flux from the source and dump it onto the target
@@ -116,7 +118,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 			// Add hard flux (20% transferred)
 			mainTarget.getFluxTracker().increaseFlux(hardFluxToAdd, true);
 
-			// 3. Disable & Lock Out Target Ship System for the 4.0s duration (does not disable phase cloak or shields)
+			// 3. Disable & Lock Out Target Ship System for the 3.0s duration (does not disable phase cloak or shields)
 			if (mainTarget.getSystem() != null) {
 				ShipSystemAPI targetSys = mainTarget.getSystem();
 				if (targetSys.isActive() || targetSys.isOn()) {
@@ -126,7 +128,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 				targetSys.setCooldownRemaining(Math.max(targetSys.getCooldownRemaining(), DEBUFF_DURATION));
 			}
 
-			// 4. Register EveryFrame plugin for the 4.0s debuff duration, cleanly recovering afterwards
+			// 4. Register EveryFrame plugin for the 3.0s debuff duration, cleanly recovering afterwards
 			final String debuffId = "jp_interdictor_" + sourceShip.getId() + "_" + System.nanoTime();
 			Global.getCombatEngine().addPlugin(new BaseEveryFrameCombatPlugin() {
 				private float elapsed = 0f;
@@ -136,7 +138,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 					if (Global.getCombatEngine().isPaused()) return;
 					elapsed += amount;
 					
-					// 4.0-second recovery: unmodify stats and REIGNITE ENGINES
+					// 3.0-second recovery: unmodify stats and REIGNITE ENGINES
 					if (elapsed >= DEBUFF_DURATION || mainTarget == null || !mainTarget.isAlive()) {
 						if (mainTarget != null) {
 							if (mainTarget.getMutableStats() != null) {
@@ -156,8 +158,8 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 							}
 							
 							// Explicitly repair PD weapons
-							for (com.fs.starfarer.api.combat.WeaponAPI w : mainTarget.getAllWeapons()) {
-								if (w.hasAIHint(com.fs.starfarer.api.combat.WeaponAPI.AIHints.PD) || w.hasAIHint(com.fs.starfarer.api.combat.WeaponAPI.AIHints.PD_ALSO)) {
+							for (WeaponAPI w : mainTarget.getAllWeapons()) {
+								if (w.hasAIHint(AIHints.PD) || w.hasAIHint(AIHints.PD_ALSO)) {
 									if (w.isDisabled()) {
 										w.repair();
 									}
@@ -165,17 +167,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 							}
 						}
 						
-						for (ShipAPI friendly : Global.getCombatEngine().getShips()) {
-							if (friendly != null && friendly.isAlive() && friendly.isDrone() && friendly.getOwner() == sourceShip.getOwner()) {
-								if (friendly.getMutableStats() != null) {
-									friendly.getMutableStats().getMaxSpeed().unmodify(debuffId);
-									friendly.getMutableStats().getEnergyWeaponDamageMult().unmodify(debuffId);
-									friendly.getMutableStats().getBallisticWeaponDamageMult().unmodify(debuffId);
-								}
-							}
-						}
-						
-						if (mainTarget != null) {
+						if (mainTarget != null && mainTarget.isAlive()) {
 							Color color = getEffectColor(mainTarget);
 							color = Misc.setAlpha(color, 255);
 							mainTarget.getFluxTracker().showOverloadFloatyIfNeeded("Ship systems restored", color, 4f, true);
@@ -185,32 +177,21 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 						return;
 					}
 					
-					// Agility suppression during 4.0s
+					// Agility suppression during 3.0s
 					mainTarget.getMutableStats().getMaxSpeed().modifyMult(debuffId, 0.50f);
 					mainTarget.getMutableStats().getMaxTurnRate().modifyMult(debuffId, 0.40f);
 					mainTarget.getMutableStats().getTurnAcceleration().modifyMult(debuffId, 0.40f);
 					mainTarget.getMutableStats().getDeceleration().modifyMult(debuffId, 0.50f);
 					mainTarget.getMutableStats().getAcceleration().modifyMult(debuffId, 0.50f);
 					
-					// Lock target ship system during the 4.0s duration
+					// Lock target ship system during the 3.0s duration
 					if (mainTarget.getSystem() != null && mainTarget.getSystem().getCooldownRemaining() < (DEBUFF_DURATION - elapsed)) {
 						mainTarget.getSystem().setCooldownRemaining(DEBUFF_DURATION - elapsed);
 					}
 					
-					// Phase Drone Frenzy during 3.0s
-					for (ShipAPI friendly : Global.getCombatEngine().getShips()) {
-						if (friendly != null && friendly.isAlive() && friendly.isDrone() && friendly.getOwner() == sourceShip.getOwner()) {
-							if (friendly.getWing() != null && sourceShip.equals(friendly.getWing().getSourceShip())) {
-								friendly.getMutableStats().getMaxSpeed().modifyMult(debuffId, 1.30f);
-								friendly.getMutableStats().getEnergyWeaponDamageMult().modifyMult(debuffId, 1.15f);
-								friendly.getMutableStats().getBallisticWeaponDamageMult().modifyMult(debuffId, 1.15f);
-							}
-						}
-					}
-					
 					// Disable target PD weapons for 3.0s
-					for (com.fs.starfarer.api.combat.WeaponAPI w : mainTarget.getAllWeapons()) {
-						if (w.hasAIHint(com.fs.starfarer.api.combat.WeaponAPI.AIHints.PD) || w.hasAIHint(com.fs.starfarer.api.combat.WeaponAPI.AIHints.PD_ALSO)) {
+					for (WeaponAPI w : mainTarget.getAllWeapons()) {
+						if (w.hasAIHint(AIHints.PD) || w.hasAIHint(AIHints.PD_ALSO)) {
 							if (!w.isDisabled()) {
 								w.disable(false);
 							}
@@ -259,7 +240,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 	}
 
 	protected Color getEffectColor(ShipAPI ship) {
-		if (ship.getEngineController().getShipEngines().isEmpty()) {
+		if (ship.getEngineController() == null || ship.getEngineController().getShipEngines().isEmpty()) {
 			return EFFECT_COLOR;
 		}
 		return Misc.setAlpha(ship.getEngineController().getShipEngines().get(0).getEngineColor(), EFFECT_COLOR.getAlpha());
@@ -268,49 +249,72 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 	@Override
 	public void unapply(MutableShipStatsAPI stats, String id) {
 	}
+
+	protected boolean isValidEnemyTarget(ShipAPI ship, ShipAPI targetShip) {
+		return targetShip != null
+				&& targetShip != ship
+				&& targetShip.isAlive()
+				&& !targetShip.isHulk()
+				&& !targetShip.isShuttlePod()
+				&& targetShip.getOwner() != ship.getOwner()
+				&& targetShip.getOwner() != 100;
+	}
 	
 	protected ShipAPI findTarget(final ShipAPI ship) {
 		FindShipFilter filter = new FindShipFilter() {
 			public boolean matches(ShipAPI targetShip) {
-				return targetShip != null && targetShip.isAlive() && !targetShip.getEngineController().isFlamedOut() && targetShip.getOwner() != ship.getOwner();
+				return isValidEnemyTarget(ship, targetShip);
 			}
 		};
 		
 		float range = getMaxRange(ship);
 		boolean player = ship == Global.getCombatEngine().getPlayerShip();
 		ShipAPI target = ship.getShipTarget();
-		if (target != null) {
-			float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
-			float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
-			if (dist > range + radSum || !filter.matches(target)) {
-				target = null;
+
+		if (ship.getShipAI() != null && ship.getAIFlags() != null && ship.getAIFlags().hasFlag(AIFlags.TARGET_FOR_SHIP_SYSTEM)) {
+			Object customTarget = ship.getAIFlags().getCustom(AIFlags.TARGET_FOR_SHIP_SYSTEM);
+			if (customTarget instanceof ShipAPI) {
+				target = (ShipAPI) customTarget;
 			}
 		}
-		
-		if (target == null) {
+
+		if (target != null && filter.matches(target)) {
+			float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
+			float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
+			if (dist <= range + radSum) {
+				return target;
+			}
 			if (player) {
-				target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), HullSize.FIGHTER, range, true, filter);
-			} else {
-				Object test = ship.getAIFlags().getCustom(AIFlags.MANEUVER_TARGET);
-				if (test instanceof ShipAPI) {
-					ShipAPI candidate = (ShipAPI) test;
-					float dist = Misc.getDistance(ship.getLocation(), candidate.getLocation());
-					float radSum = ship.getCollisionRadius() + candidate.getCollisionRadius();
-					if (dist <= range + radSum && filter.matches(candidate)) {
-						target = candidate;
-					}
+				return null;
+			}
+		}
+
+		target = null;
+		if (player) {
+			target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), HullSize.FRIGATE, range, true, filter);
+		} else {
+			Object test = ship.getAIFlags() != null ? ship.getAIFlags().getCustom(AIFlags.MANEUVER_TARGET) : null;
+			if (test instanceof ShipAPI) {
+				ShipAPI candidate = (ShipAPI) test;
+				float dist = Misc.getDistance(ship.getLocation(), candidate.getLocation());
+				float radSum = ship.getCollisionRadius() + candidate.getCollisionRadius();
+				if (dist <= range + radSum && filter.matches(candidate)) {
+					target = candidate;
 				}
 			}
-			if (target == null) {
-				target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), HullSize.FIGHTER, range, true, filter);
-			}
+		}
+		if (target == null) {
+			target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), HullSize.FRIGATE, range, true, filter);
 		}
 		
 		return target;
 	}
 	
-	protected float getMaxRange(ShipAPI ship) {
-		return RANGE;
+	public static float getMaxRange(ShipAPI ship) {
+		if (ship == null || ship.getMutableStats() == null) {
+			return RANGE;
+		}
+		return ship.getMutableStats().getSystemRangeBonus().computeEffective(RANGE);
 	}
 
 	@Override
@@ -318,8 +322,6 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 		if (state == State.IDLE || effectLevel <= 0f) return null;
 		if (index == 0) {
 			return new StatusData("interdiction field active: flux siphoned", false);
-		} else if (index == 1) {
-			return new StatusData("phase drone frenzy (+30% speed, +15% dmg)", false);
 		}
 		return null;
 	}
@@ -333,7 +335,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 		if (target != null && target != ship) {
 			return "READY";
 		}
-		if (target == null && ship.getShipTarget() != null) {
+		if (target == null && isValidEnemyTarget(ship, ship.getShipTarget())) {
 			return "OUT OF RANGE";
 		}
 		return "NO TARGET";

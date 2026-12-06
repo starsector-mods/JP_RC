@@ -12,6 +12,7 @@ import com.fs.starfarer.api.combat.ShipwideAIFlags;
 import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
+import data.shipsystems.scripts.JunkPiratesInterdictorStats;
 
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
@@ -63,12 +64,14 @@ public class JunkPiratesInterdictorAI implements ShipSystemAIScript {
             return;
         }
 
+        float maxRange = JunkPiratesInterdictorStats.getMaxRange(ship);
         float dist = Misc.getDistance(ship.getLocation(), bestTarget.getLocation());
+        float effectiveRange = maxRange + ship.getCollisionRadius() + bestTarget.getCollisionRadius();
         boolean isDefensive = flags != null && (flags.hasFlag(AIFlags.BACKING_OFF) || flags.hasFlag(AIFlags.RUN_QUICKLY) || fluxLevel > 0.65f);
         boolean isOffensive = flags != null && (flags.hasFlag(AIFlags.PURSUING) || flags.hasFlag(AIFlags.HARASS_MOVE_IN));
 
         // 1. Defensive Peel: Stop pursuers dead in their tracks if ship is in danger
-        if (isDefensive && dist < MAX_RANGE) {
+        if (isDefensive && dist <= effectiveRange) {
             useSystemOnTarget(bestTarget);
             return;
         }
@@ -80,21 +83,27 @@ public class JunkPiratesInterdictorAI implements ShipSystemAIScript {
         }
 
         // 3. Offensive Interdiction: Lock down enemy ships in pursuit
-        if (isOffensive && dist < MAX_RANGE) {
+        if (isOffensive && dist <= effectiveRange) {
             useSystemOnTarget(bestTarget);
             return;
         }
 
         // 4. Strategic Flameout: Lock down combatants within effective range
-        if (dist <= 850f && (bestTarget.getHullSize() == HullSize.CRUISER || bestTarget.getHullSize() == HullSize.CAPITAL_SHIP || bestTarget.getHullSize() == HullSize.DESTROYER)) {
+        if (dist <= Math.min(850f, maxRange) + ship.getCollisionRadius() + bestTarget.getCollisionRadius()
+                && (bestTarget.getHullSize() == HullSize.CRUISER || bestTarget.getHullSize() == HullSize.CAPITAL_SHIP || bestTarget.getHullSize() == HullSize.DESTROYER)) {
             useSystemOnTarget(bestTarget);
             return;
         }
     }
 
     private void useSystemOnTarget(ShipAPI target) {
-        if (target != null && ship.getShipTarget() != target) {
-            ship.setShipTarget(target);
+        if (target != null) {
+            if (flags != null) {
+                flags.setFlag(AIFlags.TARGET_FOR_SHIP_SYSTEM, 1f, target);
+            }
+            if (ship.getShipTarget() != target) {
+                ship.setShipTarget(target);
+            }
         }
         ship.useSystem();
     }
@@ -105,8 +114,9 @@ public class JunkPiratesInterdictorAI implements ShipSystemAIScript {
             return currentTarget;
         }
 
+        float maxRange = JunkPiratesInterdictorStats.getMaxRange(ship);
         // Scan nearby enemy ships within range
-        List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, MAX_RANGE);
+        List<ShipAPI> enemies = AIUtils.getNearbyEnemies(ship, maxRange + ship.getCollisionRadius() + 300f);
         ShipAPI best = null;
         float bestScore = -1f;
 
@@ -143,7 +153,7 @@ public class JunkPiratesInterdictorAI implements ShipSystemAIScript {
             }
 
             // Proximity bonus (closer targets score slightly higher)
-            score += (MAX_RANGE - dist) / MAX_RANGE * 20f;
+            score += Math.max(0f, (maxRange - dist) / maxRange) * 20f;
 
             // Facing bonus (targets in front of our bow)
             float angleToEnemy = VectorUtils.getAngle(ship.getLocation(), enemy.getLocation());
@@ -165,16 +175,17 @@ public class JunkPiratesInterdictorAI implements ShipSystemAIScript {
         if (target == null || !target.isAlive() || target.isHulk() || target.isShuttlePod() || target.isFighter()) {
             return false;
         }
-        if (target.getOwner() == ship.getOwner()) {
+        if (target.getOwner() == ship.getOwner() || target.getOwner() == 100) {
             return false;
         }
+        float maxRange = JunkPiratesInterdictorStats.getMaxRange(ship);
         float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
-        if (dist > MAX_RANGE + target.getCollisionRadius()) {
+        if (dist > maxRange + ship.getCollisionRadius() + target.getCollisionRadius()) {
             return false;
         }
         ShipEngineControllerAPI ec = target.getEngineController();
-        if (ec != null && ec.isFlamedOut()) {
-            return false; // Don't waste charges on ships that are already flamed out
+        if (ec != null && !ec.getShipEngines().isEmpty() && ec.isFlamedOut() && ship.getFluxTracker().getFluxLevel() <= 0.5f) {
+            return false; // Don't waste charges on flamed-out ships unless dumping flux
         }
         return true;
     }
