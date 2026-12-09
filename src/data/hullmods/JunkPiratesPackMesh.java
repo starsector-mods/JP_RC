@@ -49,7 +49,6 @@ public class JunkPiratesPackMesh extends BaseHullMod {
 			stats.getMaxSpeed().modifyPercent(id, SMOD_SPEED_BONUS);
 			stats.getBallisticWeaponFluxCostMod().modifyMult(id, (100f - SMOD_FLUX_COST_BONUS) / 100f);
 			stats.getEnergyWeaponFluxCostMod().modifyMult(id, (100f - SMOD_FLUX_COST_BONUS) / 100f);
-			stats.getBeamWeaponFluxCostMult().modifyMult(id, (100f - SMOD_FLUX_COST_BONUS) / 100f);
 		}
 	}
 
@@ -170,8 +169,8 @@ public class JunkPiratesPackMesh extends BaseHullMod {
 //                        float damage_malus = 0f;                    
 
                         for (ShipAPI woof : Global.getCombatEngine().getShips()) {
-//                            if ( countFriendlyShips(ship) <= 0 ) break;
-                            if (woof.isAlive() && woof.getOwner() == ship.getOwner() && woof.getId() != ship.getId() && woof.getVariant().hasHullMod("pack_mesh")) {
+                            if (woof != null && woof.isAlive() && woof.getOwner() == ship.getOwner() && woof != ship
+                                    && woof.getVariant() != null && woof.getVariant().hasHullMod("pack_mesh")) {
                                 if (woof.isFrigate()) {
                                     String hullKey = woof.getHullSpec().getHullName();
                                     if (friendly_frigates.containsKey(hullKey)) {
@@ -279,11 +278,9 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                     
                     if ((boolean) packMeshCombatData.get("bonusONE" + ship.getId())) {
                         // do stuff here with low level upgrade
-                        stats.getBeamWeaponFluxCostMult().modifyMult(id, (100 - WEAPON_FLUX_MULT) / 100);
                         stats.getBallisticWeaponFluxCostMod().modifyMult(id, (100 - WEAPON_FLUX_MULT) / 100);
                         stats.getEnergyWeaponFluxCostMod().modifyMult(id, (100 - WEAPON_FLUX_MULT) / 100);
                     } else {
-                        stats.getBeamWeaponFluxCostMult().unmodify(id);
                         stats.getBallisticWeaponFluxCostMod().unmodify(id);
                         stats.getEnergyWeaponFluxCostMod().unmodify(id);
                     }
@@ -349,7 +346,7 @@ public class JunkPiratesPackMesh extends BaseHullMod {
     
         int num_friendly = 0;
                     for (ShipAPI bote : Global.getCombatEngine().getShips()) {
-                    if (bote.isAlive() && bote.getOwner() == ship.getOwner() && bote.getId() != ship.getId()) {
+                    if (bote != null && bote.isAlive() && bote.getOwner() == ship.getOwner() && bote != ship) {
                         num_friendly += 1;
                     }
                 }

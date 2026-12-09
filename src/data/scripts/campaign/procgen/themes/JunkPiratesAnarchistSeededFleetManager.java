@@ -60,16 +60,16 @@ public final class JunkPiratesAnarchistSeededFleetManager extends SeededFleetMan
 					
 					List<DropData> dropRandom = new ArrayList<DropData>();
 					
-					int [] counts = new int[3];
+					int [] counts = new int[4];
 					String [] groups = new String [] {"junk_scrap1", "junk_scrap1", "junk_scrap1", "junk_scrap2"};
 					//for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
 					for (FleetMemberAPI member : losses) {
 						if (member.isStation()) {
-							counts[2] += 96;
+							counts[3] += 96;
 						}
 						
 						if (member.isCapital()) {
-							counts[2] += 8;
+							counts[3] += 8;
 						} else if (member.isCruiser()) {
 							counts[2] += 4;
 						} else if (member.isDestroyer()) {

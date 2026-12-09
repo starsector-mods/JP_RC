@@ -35,7 +35,7 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
             return;
         }
 
-        if (ship == null || !ship.isAlive() || system == null || !AIUtils.canUseSystemThisFrame(ship)) {
+        if (engine == null || ship == null || !ship.isAlive() || system == null || !AIUtils.canUseSystemThisFrame(ship)) {
             return;
         }
 
@@ -53,8 +53,14 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
         float highestThreatScore = 0f;
         Vector2f shipLoc = ship.getLocation();
 
+        float maxRange = ship.getMutableStats() != null
+                ? ship.getMutableStats().getSystemRangeBonus().computeEffective(RANGE)
+                : RANGE;
+
         for (ShipAPI enemy : engine.getShips()) {
-            if (enemy == null || !enemy.isAlive() || enemy.isFighter() || enemy.isDrone() || enemy.getOwner() == ship.getOwner()) {
+            if (enemy == null || !enemy.isAlive() || enemy.isHulk() || enemy.isShuttlePod()
+                    || enemy.isFighter() || enemy.isDrone()
+                    || enemy.getOwner() == ship.getOwner() || enemy.getOwner() == 100) {
                 continue;
             }
 
@@ -64,7 +70,7 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
             }
 
             float dist = Misc.getDistance(shipLoc, enemy.getLocation());
-            if (dist > RANGE) {
+            if (dist > maxRange + ship.getCollisionRadius() + enemy.getCollisionRadius()) {
                 continue;
             }
 

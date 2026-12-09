@@ -15,12 +15,13 @@ public class JunkPiratesDamperStats extends BaseShipSystemScript {
 
 	public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
 		float targetNetMult = 1f - (1f - DAMAGE_MULT) * effectLevel;
-		float activeMult = targetNetMult / (1f - data.hullmods.JunkPiratesDamperHullMod.PASSIVE_REDUCTION);
+		float passiveMult = 1f - data.hullmods.JunkPiratesDamperHullMod.PASSIVE_REDUCTION;
+		float activeMult = Math.min(1f, targetNetMult / passiveMult);
 		stats.getArmorDamageTakenMult().modifyMult(id, activeMult);
 		stats.getHullDamageTakenMult().modifyMult(id, activeMult);
 		stats.getEmpDamageTakenMult().modifyMult(id, activeMult);
 		
-		if (stats.getEntity() instanceof ShipAPI) {
+		if (stats.getEntity() instanceof ShipAPI && Global.getCombatEngine() != null) {
 			ShipAPI ship = (ShipAPI) stats.getEntity();
 			if (ship == Global.getCombatEngine().getPlayerShip()) {
 				ShipSystemAPI system = ship.getPhaseCloak();
@@ -28,7 +29,8 @@ public class JunkPiratesDamperStats extends BaseShipSystemScript {
 					system = ship.getSystem();
 				}
 				if (system != null && "junk_pirates_damper".equals(system.getId())) {
-					float percent = (1f - targetNetMult) * 100f;
+					float actualNetMult = passiveMult * activeMult;
+					float percent = (1f - actualNetMult) * 100f;
 					Global.getCombatEngine().maintainStatusForPlayerShip(STATUSKEY1,
 						system.getSpecAPI().getIconSpriteName(), system.getDisplayName(),
 						"reducing incoming damage by " + (int) Math.round(percent) + "%", false);

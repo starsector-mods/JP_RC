@@ -61,7 +61,7 @@ greetingAspItemsNeutral,OpenCommLink,"$entity.aspCourierFleetITEMS score:1000
 $faction.neutralToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","I'm sorry but we can't be kept long, we're on important Syndicate Business.",,
 greetingAspItemsHostile,OpenCommLink,"$entity.aspCourierFleetITEMS score:1000
-$faction.hostileToPlayer",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+$faction.hostileToPlayer",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingAspMoneyFriendly,OpenCommLink,"$entity.aspCourierFleetMONEY score:1000
 $faction.friendlyToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","Hi, friend. Can this wait? We're on the clock here.",,
@@ -69,7 +69,7 @@ greetingAspMoneyNeutral,OpenCommLink,"$entity.aspCourierFleetMONEY score:1000
 $faction.neutralToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","I'm sorry but we can't be kept long, we're on important Syndicate Business.",,
 greetingAspMoneyHostile,OpenCommLink,"$entity.aspCourierFleetMONEY score:1000
-$faction.hostileToPlayer",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+$faction.hostileToPlayer",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingAspVIPFriendly,OpenCommLink,"$entity.aspCourierFleetVIP score:1000
 $faction.friendlyToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","Hi, friend. Can this wait? We're on the clock here.",,
@@ -77,7 +77,7 @@ greetingAspVIPNeutral,OpenCommLink,"$entity.aspCourierFleetVIP score:1000
 $faction.neutralToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","I'm sorry but we can't be kept long, we're on important Syndicate Business.",,
 greetingAspVIPHostile,OpenCommLink,"$entity.aspCourierFleetVIP score:1000
-$faction.hostileToPlayer",$ignorePlayerCommRequests = true 1,"$personRank appears over the comms channel: ""We are carrying someone of extreme importance and any interference will be dealt with appropriately. Back off.""",cutCommLink:Cut the comm link,
+$faction.hostileToPlayer",$entity.ignorePlayerCommRequests = true 1,"$personRank appears over the comms channel: ""We are carrying someone of extreme importance and any interference will be dealt with appropriately. Back off.""",cutCommLink:Cut the comm link,
 greetingAspPrisonerFriendly,OpenCommLink,"$entity.aspCourierFleetPRISONER score:1000
 $faction.friendlyToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","Hi, friend. Can this wait? We're on the clock here.",,
@@ -85,7 +85,7 @@ greetingAspPrisonerNeutral,OpenCommLink,"$entity.aspCourierFleetPRISONER score:1
 $faction.neutralToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","I'm sorry but we can't be kept long, we're on important Syndicate Business.",,
 greetingAspPrisonerHostile,OpenCommLink,"$entity.aspCourierFleetPRISONER score:1000
-$faction.hostileToPlayer",$ignorePlayerCommRequests = true 1,"$personRank appears over the comms channel: ""We are willing to defend ourselves and are appropriately armed. Any interference will see ramifications.""",cutCommLink:Cut the comm link,
+$faction.hostileToPlayer",$entity.ignorePlayerCommRequests = true 1,"$personRank appears over the comms channel: ""We are willing to defend ourselves and are appropriately armed. Any interference will see ramifications.""",cutCommLink:Cut the comm link,
 #ASP Normal Flavour text,,,,,,
 greetingAspFriendly,OpenCommLink,"$faction.id == syndicate_asp
 $faction.friendlyToPlayer
@@ -96,26 +96,26 @@ $faction.friendlyToPlayer
 FireAll PopulateOptions","Hi, friend. Can this wait? We're on the clock here.",,
 greetingAspHostileWeaker,OpenCommLink,"$faction.id == syndicate_asp
 $faction.hostileToPlayer
-$relativeStrength < 0
+$entity.relativeStrength < 0
 !$entity.aspCourierFleetITEMS
 !$entity.aspCourierFleetVIP
 !$entity.aspCourierFleetPRISONER
-!$entity.aspCourierFleetMONEY",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+!$entity.aspCourierFleetMONEY",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingAspHostileWeakerDefiant,OpenCommLink,"$faction.id == syndicate_asp
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding
 !$entity.aspCourierFleetITEMS
 !$entity.aspCourierFleetVIP
 !$entity.aspCourierFleetPRISONER
-!$entity.aspCourierFleetMONEY",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+!$entity.aspCourierFleetMONEY",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingAspHostileStronger,OpenCommLink,"$faction.id == syndicate_asp
 $faction.hostileToPlayer
-$relativeStrength >= 0
+$entity.relativeStrength >= 0
 !$entity.aspCourierFleetITEMS
 !$entity.aspCourierFleetVIP
 !$entity.aspCourierFleetPRISONER
-!$entity.aspCourierFleetMONEY",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+!$entity.aspCourierFleetMONEY",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingAspNeutral,OpenCommLink,"$faction.id == syndicate_asp
 $faction.neutralToPlayer
 !$entity.aspCourierFleetITEMS
@@ -129,14 +129,14 @@ $faction.friendlyToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","Hey there, what's happenin'?",,
 greetingPackHostileWeaker,OpenCommLink,"$faction.id == pack
 $faction.hostileToPlayer
-$relativeStrength < 0",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingPackHostileWeakerDefiant,OpenCommLink,"$faction.id == pack
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingPackHostileStronger,OpenCommLink,"$faction.id == pack
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,All requests for comms are being denied.,cutCommLink:Cut the comm link,
 greetingPackNeutral,OpenCommLink,"$faction.id == pack
 $faction.neutralToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions",Can we help you?,,
@@ -158,61 +158,61 @@ $faction.neutralToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","Sometimes, $playerName, it just rains, you know?",,
 greetingJUNKExplorerHostileStronger_1,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,"Remember, please, do not seek perfection. In fact, seek the opposite. Seek the purest kind of chaos, because then anything can happen.",cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,"Remember, please, do not seek perfection. In fact, seek the opposite. Seek the purest kind of chaos, because then anything can happen.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileStronger_2,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,"Perfection is death, $playerName. See you around, maybe not in this life.",cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,"Perfection is death, $playerName. See you around, maybe not in this life.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileStronger_3,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,"The conclusion of it all, really, is nothing. It's not true to say 'nothing is PERFECT', more accurately 'perfect IS nothing'. You are perfect, $playerName.",cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,"The conclusion of it all, really, is nothing. It's not true to say 'nothing is PERFECT', more accurately 'perfect IS nothing'. You are perfect, $playerName.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileStronger_4,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,I would make the sincere recommendation that the best you can do is enjoy it.,cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,I would make the sincere recommendation that the best you can do is enjoy it.,cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileStronger_5,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,"We fight, not because we are angry. We fight, not because we are right. We fight, because YOU are wrong.",cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,"We fight, not because we are angry. We fight, not because we are right. We fight, because YOU are wrong.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileStronger_6,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,When you strive to make the little man your friend; you make him weaker. When you strive to make the big man your friend; he will take your world.,cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,When you strive to make the little man your friend; you make him weaker. When you strive to make the big man your friend; he will take your world.,cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeakerDefiant_1,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,"Remember, please, do not seek perfection. In fact, seek the opposite. Seek the purest kind of chaos, because then anything can happen.",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,"Remember, please, do not seek perfection. In fact, seek the opposite. Seek the purest kind of chaos, because then anything can happen.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeakerDefiant_2,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,"Perfection is death, $playerName.",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,"Perfection is death, $playerName.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeakerDefiant_3,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,"The conclusion of it all, really, is nothing. It's not true to say 'nothing is PERFECT', more accurately 'perfect IS nothing'. You are perfect, $playerName.",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,"The conclusion of it all, really, is nothing. It's not true to say 'nothing is PERFECT', more accurately 'perfect IS nothing'. You are perfect, $playerName.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeakerDefiant_4,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,I would make the sincere recommendation that the best we can do is enjoy it.,cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,I would make the sincere recommendation that the best we can do is enjoy it.,cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeakerDefiant_5,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,"We fight, not because we are angry. We fight, not because we are right. We fight, because YOU are wrong.",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,"We fight, not because we are angry. We fight, not because we are right. We fight, because YOU are wrong.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeakerDefiant_6,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,When you strive to make the little man your friend; you make him weaker. When you strive to make the big man your friend; he will take your world.,cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,When you strive to make the little man your friend; you make him weaker. When you strive to make the big man your friend; he will take your world.,cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeaker_1,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0",$ignorePlayerCommRequests = true 1,"Remember, please, do not seek perfection. In fact, seek the opposite. Seek the purest kind of chaos, because then anything can happen.",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0",$entity.ignorePlayerCommRequests = true 1,"Remember, please, do not seek perfection. In fact, seek the opposite. Seek the purest kind of chaos, because then anything can happen.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeaker_2,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0",$ignorePlayerCommRequests = true 1,"Perfection is death, $playerName.",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0",$entity.ignorePlayerCommRequests = true 1,"Perfection is death, $playerName.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeaker_3,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0",$ignorePlayerCommRequests = true 1,"The conclusion of it all, really, is nothing. It's not true to say 'nothing is PERFECT', more accurately 'perfect IS nothing'.",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0",$entity.ignorePlayerCommRequests = true 1,"The conclusion of it all, really, is nothing. It's not true to say 'nothing is PERFECT', more accurately 'perfect IS nothing'.",cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeaker_4,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0",$ignorePlayerCommRequests = true 1,I would make the sincere recommendation that the best we can do is enjoy it.,cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0",$entity.ignorePlayerCommRequests = true 1,I would make the sincere recommendation that the best we can do is enjoy it.,cutCommLink:Cut the comm link,
 greetingJUNKExplorerHostileWeaker_5,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.hostileToPlayer
-$relativeStrength < 0",$ignorePlayerCommRequests = true 1,When you strive to make the little man your friend; you make him weaker. When you strive to make the big man your friend; he will take your world.,cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0",$entity.ignorePlayerCommRequests = true 1,When you strive to make the little man your friend; you make him weaker. When you strive to make the big man your friend; he will take your world.,cutCommLink:Cut the comm link,
 greetingJUNKExplorerFriendly_1,OpenCommLink,"$entity.junkPirateExplorers score:1000
 $faction.friendlyToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","My advice to you, $playerName, is that happiness is just the way your brain takes on certain chemicals. Sometimes you can ... encourage ... those chemicals by having a near-death experience in a starship.",,
@@ -241,17 +241,17 @@ $faction.friendlyToPlayer
 FireAll PopulateOptions","Hello, Friend. Her red light warms both of us, tonight.",,
 greetingJUNKHostileWeaker,OpenCommLink,"$faction.id == junk_pirates
 $faction.hostileToPlayer
-$relativeStrength < 0
-!$entity.junkPirateExplorers",$ignorePlayerCommRequests = true 1,Know this - my friends don't forget easily.,cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+!$entity.junkPirateExplorers",$entity.ignorePlayerCommRequests = true 1,Know this - my friends don't forget easily.,cutCommLink:Cut the comm link,
 greetingJUNKHostileWeakerDefiant,OpenCommLink,"$faction.id == junk_pirates
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding
-!$entity.junkPirateExplorers",$ignorePlayerCommRequests = true 1,"$personRank laughs over the comm link. ""Wish me luck, $playerName.""",cutCommLink:Cut the comm link,
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding
+!$entity.junkPirateExplorers",$entity.ignorePlayerCommRequests = true 1,"$personRank laughs over the comm link. ""Wish me luck, $playerName.""",cutCommLink:Cut the comm link,
 greetingJUNKHostileStronger,OpenCommLink,"$faction.id == junk_pirates
 $faction.hostileToPlayer
-$relativeStrength >= 0
-!$entity.junkPirateExplorers",$ignorePlayerCommRequests = true 1,This will be fun.,cutCommLink:Cut the comm link,
+$entity.relativeStrength >= 0
+!$entity.junkPirateExplorers",$entity.ignorePlayerCommRequests = true 1,This will be fun.,cutCommLink:Cut the comm link,
 greetingJUNKNeutral,OpenCommLink,"!$entity.junkPirateExplorers
 $faction.id == junk_pirates
 $faction.neutralToPlayer","$menuState = fleetConvMain 0
@@ -270,7 +270,7 @@ FireAll PopulateOptions",I've got your number. Re-engage with your original miss
 # HYPERCUBE - TRI-HARMONIC RESONANCE PUZZLE
 # ==============================================================================
 junkpiratesHypercubeOpen,OpenInteractionDialog,"$customType == junk_pirates_hypercube score:1000
-!$entity.hypercube_completed","ShowDefaultVisual
+!$hypercube_completed","ShowDefaultVisual
 JunkPiratesHypercubePuzzle init","Your fleet matches orbit with the dark, monolithic geometry of the Hypercube. The adamantine tesseract hangs suspended against the stars, hairline inlays of brass filigree veining its mirror-polished faces.
 
 An intricate mechanical apparatus spans the surface: an outer brass ring, a sunken obsidian core, lateral sliding facets, and a central grounding pin.
@@ -286,18 +286,18 @@ junkpiratesHypercubeClue,DialogOptionSelected,$option == hypercube_clue,JunkPira
 
 To open the box, you cannot force one to zero while the others rage. You must bring all three into perfect balance—equal in weight—and only then strike the central pin to drain them into the void! Once all three reach absolute zero... the gateway opens...""",,
 junkpiratesHypercubeCompleted,OpenInteractionDialog,"$customType == junk_pirates_hypercube score:1001
-$entity.hypercube_completed",ShowDefaultVisual,"The Hypercube rests in its final, permanently stabilized configuration. The adamantine faces are locked open, revealing the empty, dead containment chamber. The local vacuum is devoid of anomalous resonance or spatial shear. The puzzle has been solved.",hypercube_leave:Leave,
+$hypercube_completed",ShowDefaultVisual,"The Hypercube rests in its final, permanently stabilized configuration. The adamantine faces are locked open, revealing the empty, dead containment chamber. The local vacuum is devoid of anomalous resonance or spatial shear. The puzzle has been solved.",hypercube_leave:Leave,
 junkpiratesHypercubeLeave,DialogOptionSelected,$option == hypercube_leave,DismissDialog,,,
 
 # ==============================================================================
 # LINCOLN CATHEDRAL - NEURAL CRADLE & ALPHA CORE INTEGRATION
 # ==============================================================================
-lincolnCathedralOptionSlot,PopulateOptions,"$entity.id == lincoln_cathedral
+lincolnCathedralOptionSlot,PopulateOptions,"$id == lincoln_cathedral
 $menuState == main
-!$entity.alphaCoreSlotted",,,lincolnCathedralInspectCradle:Inspect the Cathedral's neural cradle,
-lincolnCathedralOptionActive,PopulateOptions,"$entity.id == lincoln_cathedral
+!$alphaCoreSlotted",,,lincolnCathedralInspectCradle:Inspect the Cathedral's neural cradle,
+lincolnCathedralOptionActive,PopulateOptions,"$id == lincoln_cathedral
 $menuState == main
-$entity.alphaCoreSlotted",,,lincolnCathedralCommuneCore:Interface with the Cathedral's Alpha Core custodian,
+$alphaCoreSlotted",,,lincolnCathedralCommuneCore:Interface with the Cathedral's Alpha Core custodian,
 lincolnCathedralCradleSelected,DialogOptionSelected,$option == lincolnCathedralInspectCradle,LincolnCathedralCradle init,,,
 lincolnCathedralCommuneSelected,DialogOptionSelected,$option == lincolnCathedralCommuneCore,LincolnCathedralCradle commune,,,
 lincolnCathedralDoSlotSelected,DialogOptionSelected,$option == lincolnCathedralDoSlot,LincolnCathedralCradle slot,,,
@@ -327,31 +327,26 @@ The spacer looks up from the display, glancing around the crowded room before le
 ""You have the bearing of someone who looks beyond the Core, captain. Most in this bar only care about the next supply run or the price of fuel on the black market. But me? I trace the ghosts.""
 
 ""My family flew deep-scan recon on an exploratory hauler long before the AI Wars. Far beyond the edge of the Sector, their sensors locked onto two distinct anomalies.",jp_yorkBar_hub:Listen,
-jp_yorkBar_hub,DialogOptionSelected,$option == jp_yorkBar_hub,,,jp_yorkBar_leave:Politely decline and step away,
-jp_yorkBar_hub_addHyp,DialogOptionSelected,"$option == jp_yorkBar_hub
-!JP_YorkBar_Cmd hasHypercube",,,jp_yorkBar_askHypercube:Inquire about the geometric spatial anomaly (The Hypercube),
-jp_yorkBar_hub_addCath,DialogOptionSelected,"$option == jp_yorkBar_hub
-JP_YorkBar_Cmd isHypercubeSolved
+jp_yorkBar_hub,DialogOptionSelected,$option == jp_yorkBar_hub,FireAll jp_yorkBar_hub_opts,,jp_yorkBar_leave:Politely decline and step away,
+jp_yorkBar_hub_addHyp,jp_yorkBar_hub_opts,!JP_YorkBar_Cmd hasHypercube,,,jp_yorkBar_askHypercube:Inquire about the geometric spatial anomaly (The Hypercube),
+jp_yorkBar_hub_addCath,jp_yorkBar_hub_opts,"JP_YorkBar_Cmd isHypercubeSolved
 !JP_YorkBar_Cmd hasYork",,,jp_yorkBar_askCathedral:Hand over the encrypted Astrometric Datacore from the anomaly,
-jp_yorkBar_hub_addFinal,DialogOptionSelected,"$option == jp_yorkBar_hub
-JP_YorkBar_Cmd isQuestComplete",,,jp_yorkBar_finalReward:Tell the spacer the Cathedral is secure,
-jp_yorkBar_bothDone,DialogOptionSelected score:10,"$option == jp_yorkBar_hub
+jp_yorkBar_hub_addFinal,jp_yorkBar_hub_opts,JP_YorkBar_Cmd isQuestComplete,,,jp_yorkBar_finalReward:Tell the spacer the Cathedral is secure,
+jp_yorkBar_bothDone,DialogOptionSelected,"$option == jp_yorkBar_hub
 JP_YorkBar_Cmd hasYork
 JP_YorkBar_Cmd hasHypercube
-!JP_YorkBar_Cmd isQuestComplete",,"You've got the coordinates now, captain. May the void treat you well.",jp_yorkBar_leave:Leave,
-jp_yorkBar_askHypercube,DialogOptionSelected,$option == jp_yorkBar_askHypercube,,"The first anomaly is buried in the deep outer fringes of this very system. It's a massive, perfectly geometric structure floating in absolute darkness. It emits no heat, no standard radiation, but it bends spatial telemetry around it like a puzzle box.""
+!JP_YorkBar_Cmd isQuestComplete score:10",,"You've got the coordinates now, captain. May the void treat you well.",jp_yorkBar_leave:Leave,
+jp_yorkBar_askHypercube,DialogOptionSelected,$option == jp_yorkBar_askHypercube,FireAll jp_yorkBar_askHypercube_opts,"The first anomaly is buried in the deep outer fringes of this very system. It's a massive, perfectly geometric structure floating in absolute darkness. It emits no heat, no standard radiation, but it bends spatial telemetry around it like a puzzle box.""
 
 ""I'm not letting that data go to just any scavenger. This Sector is full of fools who'd crack it open and doom us all.","jp_yorkBar_hub:Return to the previous topics
 jp_yorkBar_leave:Politely decline and step away",
-jp_yorkBar_askHypercube_addSP,DialogOptionSelected,"$option == jp_yorkBar_askHypercube
-JP_YorkBar_Cmd hasSP 3",,,jp_yorkBar_spendHypercube:Convince the spacer you have the expertise to safely investigate the anomaly [3 Story Points],
-jp_yorkBar_noSPHypercube,DialogOptionSelected,"$option == jp_yorkBar_askHypercube
-!JP_YorkBar_Cmd hasSP 3",,,jp_yorkBar_noSP_HypDummy:Convince the spacer you have the expertise to safely investigate the anomaly [Requires 3 Story Points],
+jp_yorkBar_askHypercube_addSP,jp_yorkBar_askHypercube_opts,JP_YorkBar_Cmd hasSP 3,,,jp_yorkBar_spendHypercube:Convince the spacer you have the expertise to safely investigate the anomaly [3 Story Points],
+jp_yorkBar_noSPHypercube,jp_yorkBar_askHypercube_opts,!JP_YorkBar_Cmd hasSP 3,,,jp_yorkBar_noSP_HypDummy:Convince the spacer you have the expertise to safely investigate the anomaly [Requires 3 Story Points],
 jp_yorkBar_spendHypercube,DialogOptionSelected,"$option == jp_yorkBar_spendHypercube
 JP_YorkBar_Cmd hasSP 3",JP_YorkBar_Cmd spendSP_Hypercube,"You lay out your technical background and history of dealing with volatile deep-space phenomena, making it clear you are one of the few who can handle Domain-era physics puzzles without triggering a catastrophic reaction.
 
 The spacer nods slowly and transmits a corrupted data packet containing deep-space coordinates.",jp_yorkBar_hub:Return to previous topics,
-jp_yorkBar_askCathedral,DialogOptionSelected,$option == jp_yorkBar_askCathedral,,"You slide the encrypted Early-Domain Astrometric Datacore across the table. The spacer's eyes widen as they plug it into their TriPad and decrypt the navigation telemetry.
+jp_yorkBar_askCathedral,DialogOptionSelected,$option == jp_yorkBar_askCathedral,FireAll jp_yorkBar_askCathedral_opts,"You slide the encrypted Early-Domain Astrometric Datacore across the table. The spacer's eyes widen as they plug it into their TriPad and decrypt the navigation telemetry.
 
 ""Far beyond the southern edge of the Sector, past where the beacons die, sensors locked onto a clean, uncatalogued yellow star. They swore on their dying breaths that it harbored an untouched Terran garden world, rich companion mining moons, and an ancient Domain cathedral station silently holding orbit.""
 
@@ -359,10 +354,8 @@ jp_yorkBar_askCathedral,DialogOptionSelected,$option == jp_yorkBar_askCathedral,
 
 ""And one more thing: it takes an Alpha Core to awaken the station's automated systems. If you bring one out there and slot it into the cradle, Domain protocols will fuse it permanently into the bulkheads. But it'll watch over your people forever. I'm not giving this to a warlord or a corporate suit. It needs to go to someone who wants to build something real.","jp_yorkBar_hub:Return to the previous topics
 jp_yorkBar_leave:Politely decline and step away",
-jp_yorkBar_askCathedral_addSP,DialogOptionSelected,"$option == jp_yorkBar_askCathedral
-JP_YorkBar_Cmd hasSP 3",,,jp_yorkBar_spendCathedral:Confront the spacer with your vision of a free haven beyond the Core [3 Story Points],
-jp_yorkBar_noSPCathedral,DialogOptionSelected,"$option == jp_yorkBar_askCathedral
-!JP_YorkBar_Cmd hasSP 3",,,jp_yorkBar_noSP_CathDummy:Confront the spacer with your vision of a free haven beyond the Core [Requires 3 Story Points],
+jp_yorkBar_askCathedral_addSP,jp_yorkBar_askCathedral_opts,JP_YorkBar_Cmd hasSP 3,,,jp_yorkBar_spendCathedral:Confront the spacer with your vision of a free haven beyond the Core [3 Story Points],
+jp_yorkBar_noSPCathedral,jp_yorkBar_askCathedral_opts,!JP_YorkBar_Cmd hasSP 3,,,jp_yorkBar_noSP_CathDummy:Confront the spacer with your vision of a free haven beyond the Core [Requires 3 Story Points],
 jp_yorkBar_spendCathedral,DialogOptionSelected,"$option == jp_yorkBar_spendCathedral
 JP_YorkBar_Cmd hasSP 3",JP_YorkBar_Cmd spendSP_Cathedral,"You outline your plans for the frontier—not another corporate tech-mine or bloody warlord fief, but a genuine sanctuary where crews can build a future.
 
@@ -374,12 +367,13 @@ jp_yorkBar_finalReward,DialogOptionSelected,$option == jp_yorkBar_finalReward,JP
 ""You really did it. You actually built something real out there."" They reach into their satchel and pull out a glowing, impossibly complex mechanism. ""I found this a long time ago. I was saving it, but I think you've earned it.",jp_yorkBar_leave:Leave,
 jp_yorkBar_noSP_CathDummy_handler,DialogOptionSelected,$option == jp_yorkBar_noSP_CathDummy,,You do not have enough Story Points to convince the spacer.,jp_yorkBar_hub:Return to previous topics,
 jp_yorkBar_noSP_HypDummy_handler,DialogOptionSelected,$option == jp_yorkBar_noSP_HypDummy,,You do not have enough Story Points to convince the spacer.,jp_yorkBar_hub:Return to previous topics,
-jp_yorkBar_hypDone,DialogOptionSelected score:10,"$option == jp_yorkBar_hub
+jp_yorkBar_hypDone,DialogOptionSelected,"$option == jp_yorkBar_hub
 JP_YorkBar_Cmd hasHypercube
-!JP_YorkBar_Cmd isHypercubeSolved",,"You have the coordinates for the anomaly, captain. Come back when you crack it.",jp_yorkBar_leave:Leave,
+!JP_YorkBar_Cmd isHypercubeSolved score:10",,"You have the coordinates for the anomaly, captain. Come back when you crack it.",jp_yorkBar_leave:Leave,
 
-jp_yorkBar_questDoneHub,DialogOptionSelected score:10,"$option == jp_yorkBar_hub
-JP_YorkBar_Cmd isQuestComplete",,You've returned. What did you find out there?,jp_yorkBar_finalReward:Tell the spacer the Cathedral is secure, jp_yorkBar_leave:Leave,
+jp_yorkBar_questDoneHub,DialogOptionSelected,"$option == jp_yorkBar_hub
+JP_YorkBar_Cmd isQuestComplete score:10",,You've returned. What did you find out there?,"jp_yorkBar_finalReward:Tell the spacer the Cathedral is secure
+jp_yorkBar_leave:Leave",
 
 jp_yorkBar_leave,DialogOptionSelected,$option == jp_yorkBar_leave,"FireBest BarPrintDesc
 BarCMD showOptions",,,

@@ -86,6 +86,7 @@ public final class JunkExplorerDecisionIntel extends BaseIntelPlugin {
         setPostingLocation(fromEntity);
         
         Global.getSector().getIntelManager().queueIntel(this, 15);
+        Global.getSector().addScript(this);
     }
     
     protected final void initTransientData() {
@@ -278,6 +279,9 @@ public final class JunkExplorerDecisionIntel extends BaseIntelPlugin {
 
     protected Object readResolve() {
         initTransientData();
+        if (!isDone() && Global.getSector() != null && !Global.getSector().getScripts().contains(this)) {
+            Global.getSector().addScript(this);
+        }
         return this;
     }
 }

@@ -38,14 +38,14 @@ public final class SyndicateAspHitSquadFleetAssignmentAI implements EveryFrameSc
         if (fleet == null || data == null || data.from == null || data.to == null) return;
         
         if (fleet.getAI() != null && fleet.getAI().getCurrentAssignment() != null) { // there is a command to action
-            if (data.to == null || data.to.getPrimaryEntity() == null) { // nowhere to go
-                fleet.clearAssignments();
-                orderedEscape = true;
-            } else
-            
-            if (!orderedEscape && fleet.getFleetPoints() < data.startingFP / 2 ) { // severely damaged
-                fleet.clearAssignments();
-                orderedEscape = true;
+            if (!orderedEscape) {
+                if (data.to == null || data.to.getPrimaryEntity() == null) { // nowhere to go
+                    fleet.clearAssignments();
+                    orderedEscape = true;
+                } else if (fleet.getFleetPoints() < data.startingFP / 2 ) { // severely damaged
+                    fleet.clearAssignments();
+                    orderedEscape = true;
+                }
             }
         } else {
             if (orderedEscape) {

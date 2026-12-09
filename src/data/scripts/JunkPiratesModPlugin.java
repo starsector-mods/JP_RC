@@ -2,7 +2,10 @@ package data.scripts;
 
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignEventListener;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import java.util.ArrayList;
+import java.util.List;
 import com.fs.starfarer.api.impl.campaign.procgen.themes.SectorThemeGenerator;
 import data.scripts.campaign.fleets.JunkPiratesExplorerFleetManager;
 import data.scripts.campaign.fleets.SyndicateAspFleetManager;
@@ -134,6 +137,20 @@ public class JunkPiratesModPlugin extends BaseModPlugin
         Global.getSector().addScript(new data.scripts.campaign.SpineretteRespawnManager());
                          
     }
+    public static void removeFleetManager(Class<?> clazz) {
+        if (Global.getSector() == null) return;
+        Global.getSector().removeScriptsOfClass(clazz);
+        List<CampaignEventListener> toRemove = new ArrayList<>();
+        for (CampaignEventListener l : Global.getSector().getAllListeners()) {
+            if (clazz.isInstance(l)) {
+                toRemove.add(l);
+            }
+        }
+        for (CampaignEventListener l : toRemove) {
+            Global.getSector().removeListener(l);
+        }
+    }
+
     @Override
     public void onGameLoad(boolean newGame) {
         getProcGenSettings();
@@ -143,23 +160,25 @@ public class JunkPiratesModPlugin extends BaseModPlugin
             Global.getSector().addScript(new data.scripts.campaign.SpineretteRespawnManager());
         }
         if (!enableASPCourierFleets) {
-            Global.getSector().removeScriptsOfClass(SyndicateAspFleetManager.class);
+            removeFleetManager(SyndicateAspFleetManager.class);
         } else if (!Global.getSector().hasScript(SyndicateAspFleetManager.class)) {
             Global.getSector().addScript(new SyndicateAspFleetManager());
         }
         if (!enableASPCourierFleets || !enableASPHitSquads) {
-            Global.getSector().removeScriptsOfClass(SyndicateAspHitSquadFleetManager.class);
+            removeFleetManager(SyndicateAspHitSquadFleetManager.class);
         } else if (!Global.getSector().hasScript(SyndicateAspHitSquadFleetManager.class)) {
             Global.getSector().addScript(new SyndicateAspHitSquadFleetManager());
         }
         if (!enableJunkExplorers) {
-            Global.getSector().removeScriptsOfClass(JunkPiratesExplorerFleetManager.class);
+            removeFleetManager(JunkPiratesExplorerFleetManager.class);
         } else if (!Global.getSector().hasScript(JunkPiratesExplorerFleetManager.class)) {
             Global.getSector().addScript(new JunkPiratesExplorerFleetManager());
         }
 
-        retrofitHypercube();
-        retrofitYork();
+        if (!isExerelin || JP_NexIntegration.isCorvusMode()) {
+            retrofitHypercube();
+            retrofitYork();
+        }
 
         if (com.fs.starfarer.api.impl.campaign.intel.bar.events.BarEventManager.getInstance() != null) {
             // YorkBarEvent removed; now uses rules.csv
@@ -211,10 +230,9 @@ public class JunkPiratesModPlugin extends BaseModPlugin
     }
     @Override
     public void onNewGame() {
-        // if (isExerelin && !JP_NexIntegration.isCorvusMode())
-            {
-                // return;
-            }
+        if (isExerelin && !JP_NexIntegration.isCorvusMode()) {
+            return;
+        }
         initJunkPirates();
     }
     

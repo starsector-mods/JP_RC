@@ -47,7 +47,7 @@ public class JunkPiratesWibbleWobble extends BaseHullMod {
     }
 
     public void advanceInCombat(ShipAPI ship, float amount) {
-        if (Global.getCombatEngine().isPaused() || ship.isHulk()) {
+        if (Global.getCombatEngine() == null || Global.getCombatEngine().isPaused() || ship == null || ship.isHulk()) {
             return;
         }
 
@@ -60,16 +60,18 @@ public class JunkPiratesWibbleWobble extends BaseHullMod {
 
             ship.setCollisionClass(com.fs.starfarer.api.combat.CollisionClass.SHIP);
             WeaponSlotAPI slot = ship.getStationSlot();
-            //for (ShipAPI slot : face) {
-            //    if (slot.equals(ship)) {
-                    initialModuleFacing = slot.getAngle() + ship.getParentStation().getFacing();
-                    
-                    Vector2f speeed = ship.getParentStation().getVelocity();
-                    
-                    float speeeed = speeed.length() / TOP_SPEED_BASIS;
-                    
-                    float directionTravel = VectorUtils.getFacing(speeed);
-                    float directionPointing = ship.getParentStation().getFacing();
+            ShipAPI parent = ship.getParentStation();
+            if (slot == null || parent == null) {
+                return;
+            }
+            initialModuleFacing = slot.getAngle() + parent.getFacing();
+            
+            Vector2f speeed = parent.getVelocity();
+            
+            float speeeed = speeed.length() / TOP_SPEED_BASIS;
+            
+            float directionTravel = VectorUtils.getFacing(speeed);
+            float directionPointing = parent.getFacing();
                     
                     if (directionTravel > directionPointing) {
                         forwardOrBackward = 360 - directionTravel + directionPointing;

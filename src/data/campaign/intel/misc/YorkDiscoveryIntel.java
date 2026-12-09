@@ -39,6 +39,7 @@ public class YorkDiscoveryIntel extends BaseIntelPlugin {
         if (hasIntel()) return;
         YorkDiscoveryIntel intel = new YorkDiscoveryIntel(source);
         Global.getSector().getIntelManager().addIntel(intel, false, textPanel);
+        Global.getSector().addScript(intel);
     }
 
     public static void markCoreSlotted(TextPanelAPI textPanel) {
@@ -242,5 +243,12 @@ public class YorkDiscoveryIntel extends BaseIntelPlugin {
     @Override
     public IntelSortTier getSortTier() {
         return IntelSortTier.TIER_2;
+    }
+
+    protected Object readResolve() {
+        if (!isDone() && Global.getSector() != null && !Global.getSector().getScripts().contains(this)) {
+            Global.getSector().addScript(this);
+        }
+        return this;
     }
 }

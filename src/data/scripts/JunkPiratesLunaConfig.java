@@ -35,21 +35,21 @@ public class JunkPiratesLunaConfig implements LunaSettingsListener {
 
         // Courier Fleets
         if (!JunkPiratesModPlugin.enableASPCourierFleets) {
-            Global.getSector().removeScriptsOfClass(SyndicateAspFleetManager.class);
+            JunkPiratesModPlugin.removeFleetManager(SyndicateAspFleetManager.class);
         } else if (!Global.getSector().hasScript(SyndicateAspFleetManager.class)) {
             Global.getSector().addScript(new SyndicateAspFleetManager());
         }
 
         // Hit Squads
         if (!JunkPiratesModPlugin.enableASPCourierFleets || !JunkPiratesModPlugin.enableASPHitSquads) {
-            Global.getSector().removeScriptsOfClass(SyndicateAspHitSquadFleetManager.class);
+            JunkPiratesModPlugin.removeFleetManager(SyndicateAspHitSquadFleetManager.class);
         } else if (!Global.getSector().hasScript(SyndicateAspHitSquadFleetManager.class)) {
             Global.getSector().addScript(new SyndicateAspHitSquadFleetManager());
         }
 
         // Explorers
         if (!JunkPiratesModPlugin.enableJunkExplorers) {
-            Global.getSector().removeScriptsOfClass(JunkPiratesExplorerFleetManager.class);
+            JunkPiratesModPlugin.removeFleetManager(JunkPiratesExplorerFleetManager.class);
         } else if (!Global.getSector().hasScript(JunkPiratesExplorerFleetManager.class)) {
             Global.getSector().addScript(new JunkPiratesExplorerFleetManager());
         }

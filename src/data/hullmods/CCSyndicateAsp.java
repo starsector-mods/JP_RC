@@ -17,8 +17,8 @@ public class CCSyndicateAsp extends BaseHullMod{
             
                 float fluxMult = (FLUX_MULT - 1f) * (100f);
                 
-		if (index == 0) return "" + (int) CR_BONUS + "%";
-		if (index == 1) return "" + (int) fluxMult + "%";
+		if (index == 0) return "" + Math.round(CR_BONUS) + "%";
+		if (index == 1) return "" + Math.round(fluxMult) + "%";
 		//if (index == 1) return "" + (int) STRENGTH_DECREASE;
 		return null;
 	}

@@ -73,35 +73,28 @@ public class JunkPiratesKrakenRetreatSystem extends BaseShipSystemScript {
 			return;
 		}
             
-		//So we need to get the ships facing, then apply the thrust in reverse
-            
-		//target a vector directly behind the ship
-		Vector2f dir;
-		Vector2f point = new Vector2f(-50f, 0f);
-		VectorUtils.rotate(point, ship.getFacing(), point);
-		Vector2f.add(point, ship.getLocation(), point);
-            
-		dir = (Vector2f) VectorUtils.getDirectionalVector(ship.getLocation(), point).scale(50f);
-		Vector2f.add(ship.getVelocity(), dir, ship.getVelocity());
-            
+		// Apply frame-rate-independent reverse thrust while powering up / active
+		float amount = combatEngine.getElapsedInLastFrame();
 		if (state == ShipSystemStatsScript.State.OUT) {
 			stats.getMaxSpeed().unmodify(id); // to slow down ship to its regular top speed while powering drive down
+			stats.getAcceleration().unmodify(id);
+			float maxSpeed = stats.getMaxSpeed().getModifiedValue();
 			float speed = ship.getVelocity().length();
-			if (speed > 0.001f) {
+			if (speed > maxSpeed && speed > 0.001f) {
 				ship.getVelocity().normalise();
-				ship.getVelocity().scale(stats.getMaxSpeed().getModifiedValue());
+				ship.getVelocity().scale(maxSpeed);
 			}
-		} else {
+		} else if (state == ShipSystemStatsScript.State.IN || state == ShipSystemStatsScript.State.ACTIVE) {
 			stats.getMaxSpeed().modifyFlat(id, REVERSE_SPEED_BONUS * effectLevel);
 			stats.getAcceleration().modifyFlat(id, REVERSE_ACCEL_BONUS * effectLevel);
+			Vector2f backwardDir = Misc.getUnitVectorAtDegreeAngle(ship.getFacing() + 180f);
+			backwardDir.scale(400f * effectLevel * amount);
+			Vector2f.add(ship.getVelocity(), backwardDir, ship.getVelocity());
+			float maxSpeed = stats.getMaxSpeed().getModifiedValue();
 			float speed = ship.getVelocity().length();
-			if (speed <= 0.5f) {
-				//point the ships vector behind it
-				Vector2f backwardDir = Misc.getUnitVectorAtDegreeAngle(ship.getFacing() + 180f);
-				ship.getVelocity().set(backwardDir).scale(stats.getMaxSpeed().getModifiedValue());
-			} else {
+			if (speed > maxSpeed && speed > 0.001f) {
 				ship.getVelocity().normalise();
-				ship.getVelocity().scale(stats.getMaxSpeed().getModifiedValue());
+				ship.getVelocity().scale(maxSpeed);
 			}
 		}
                 

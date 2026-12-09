@@ -18,7 +18,7 @@ public class OverclockedRH extends BaseHullMod {
 	}
 	
 	public String getDescriptionParam(int index, HullSize hullSize) {
-		if (index == 0) return "" + (int)((SUPPLY_USE_MULT - 1f) * 100f);
+		if (index == 0) return "" + Math.round((SUPPLY_USE_MULT - 1f) * 100f);
 		//if (index == 1) return "" + (int) PEAK_BONUS_PERCENT + "%";
 		//if (index == 2) return "" + (int) DEGRADE_REDUCTION_PERCENT + "%";
 		return null;

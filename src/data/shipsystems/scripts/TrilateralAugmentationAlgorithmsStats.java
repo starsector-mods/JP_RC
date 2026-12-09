@@ -44,24 +44,25 @@ public class TrilateralAugmentationAlgorithmsStats extends BaseShipSystemScript 
 			float jitterLevel = effectLevel;
 			float maxRangeBonus = 5f;
 			float jitterRangeBonus = jitterLevel * maxRangeBonus;
-			for (ShipAPI fighter : getFighters(ship)) {
-				if (fighter.isHulk()) continue;
+			List<ShipAPI> fighters = getFighters(ship);
+			boolean hasLiveFighter = false;
+			for (ShipAPI fighter : fighters) {
+				if (fighter.isHulk() || !fighter.isAlive()) continue;
+				hasLiveFighter = true;
 				MutableShipStatsAPI fStats = fighter.getMutableStats();
-				//fStats.getMaxSpeed().modifyFlat(id, SPEED_INCREASE);
-				//fStats.getAcceleration().modifyFlat(id, ACCEL_INCREASE);
-				//fStats.getDeceleration().modifyFlat(id, DECEL_INCREASE);
 				fStats.getBallisticWeaponDamageMult().modifyPercent(id, DAMAGE_INCREASE_PERCENT * effectLevel);
 				fStats.getEnergyWeaponDamageMult().modifyPercent(id, DAMAGE_INCREASE_PERCENT * effectLevel);
 				fStats.getMissileWeaponDamageMult().modifyPercent(id, MISSILE_DAMAGE_INCREASE_PERCENT * effectLevel);
                                 
 				if (jitterLevel > 0) {
-					//fighter.setWeaponGlow(effectLevel, new Color(255,50,0,125), EnumSet.allOf(WeaponType.class));
 					fighter.setWeaponGlow(effectLevel, Misc.setAlpha(JITTER_UNDER_COLOR, 255), EnumSet.allOf(WeaponType.class));
 					
 					fighter.setJitterUnder(KEY_JITTER, JITTER_COLOR, jitterLevel, 5, 0f, jitterRangeBonus);
 					fighter.setJitter(KEY_JITTER, JITTER_UNDER_COLOR, jitterLevel, 2, 0f, 0 + jitterRangeBonus * 1f);
-					Global.getSoundPlayer().playLoop("system_targeting_feed_loop", ship, 1f, 1f, fighter.getLocation(), fighter.getVelocity());
 				}
+			}
+			if (hasLiveFighter && Global.getCombatEngine() != null && !Global.getCombatEngine().isPaused()) {
+				Global.getSoundPlayer().playLoop("system_targeting_feed_loop", ship, 1f, 1f, ship.getLocation(), ship.getVelocity());
 			}
 		}
 	}
@@ -69,9 +70,17 @@ public class TrilateralAugmentationAlgorithmsStats extends BaseShipSystemScript 
 	private List<ShipAPI> getFighters(ShipAPI carrier) {
 		List<ShipAPI> result = new ArrayList<ShipAPI>();
 		
-		for (com.fs.starfarer.api.combat.FighterLaunchBayAPI bay : carrier.getLaunchBaysCopy()) {
-			if (bay.getWing() == null) continue;
-			result.addAll(bay.getWing().getWingMembers());
+		if (Global.getCombatEngine() != null) {
+			for (ShipAPI s : Global.getCombatEngine().getShips()) {
+				if (s != null && s.isFighter() && s.getWing() != null && s.getWing().getSourceShip() == carrier) {
+					result.add(s);
+				}
+			}
+		} else {
+			for (com.fs.starfarer.api.combat.FighterLaunchBayAPI bay : carrier.getLaunchBaysCopy()) {
+				if (bay.getWing() == null) continue;
+				result.addAll(bay.getWing().getWingMembers());
+			}
 		}
 		
 		return result;
@@ -86,12 +95,7 @@ public class TrilateralAugmentationAlgorithmsStats extends BaseShipSystemScript 
 			return;
 		}
 		for (ShipAPI fighter : getFighters(ship)) {
-			if (fighter.isHulk()) continue;
 			MutableShipStatsAPI fStats = fighter.getMutableStats();
-                        
-			//fStats.getMaxSpeed().unmodify(id);
-			//fStats.getAcceleration().unmodify(id);
-			//fStats.getDeceleration().unmodify(id);
 			fStats.getBallisticWeaponDamageMult().unmodify(id);
 			fStats.getEnergyWeaponDamageMult().unmodify(id);
 			fStats.getMissileWeaponDamageMult().unmodify(id);

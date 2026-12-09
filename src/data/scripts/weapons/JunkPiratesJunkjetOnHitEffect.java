@@ -48,7 +48,7 @@ public class JunkPiratesJunkjetOnHitEffect implements OnHitEffectPlugin {
         if (shieldHit && target instanceof ShipAPI) {
             // roll for shield-piercing
             float pierceChance = ((ShipAPI) target).getHardFluxLevel() - 0.1f;
-            pierceChance *= ship.getMutableStats().getDynamic().getValue(Stats.SHIELD_PIERCED_MULT);
+            pierceChance *= ((ShipAPI) target).getMutableStats().getDynamic().getValue(Stats.SHIELD_PIERCED_MULT);
             piercedShield = (float) Math.random() < pierceChance;
         }
 

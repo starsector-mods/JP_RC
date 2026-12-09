@@ -48,7 +48,11 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
 //    protected TimeoutTracker<String> recentlySentAspCourierFleet = new TimeoutTracker<String>();
     
     public SyndicateAspHitSquadFleetManager() {
-        super(true);
+        super(false);
+        if (Global.getSector() != null) {
+            Global.getSector().removeListener(this);
+            Global.getSector().addTransientListener(this);
+        }
     }
     
     public IntervalUtil getTracker() {
@@ -60,7 +64,10 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
     }
     
     protected Object readResolve() {
-        Global.getSector().addTransientListener(this);
+        if (Global.getSector() != null) {
+            Global.getSector().removeListener(this);
+            Global.getSector().addTransientListener(this);
+        }
         getTracker();
         
         if (activeAspHitFleets == null) activeAspHitFleets = new java.util.LinkedList<>();
@@ -71,7 +78,6 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
     @Override
     public void advance(float amount) {
         if (!hasRunSweep) {
-            Global.getSector().addTransientListener(this);
             if (activeAspHitFleets == null) activeAspHitFleets = new java.util.LinkedList<>();
             if (activeAspHitFleets.isEmpty()) {
                 for (com.fs.starfarer.api.campaign.LocationAPI loc : Global.getSector().getAllLocations()) {

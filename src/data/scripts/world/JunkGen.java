@@ -210,13 +210,13 @@ public class JunkGen implements SectorGeneratorPlugin{
 
             for (Object faction : makeArrayList(FriendlyPack)) {
                 if (Global.getSector().getFaction((String) faction) != null) {  
-                    pack.setRelationship((String) faction, RepLevel.WELCOMING);
+                    pack.setRelationship((String) faction, RepLevel.FRIENDLY);
                 }
             }
 
             for (Object faction : makeArrayList(WelcomingPack)) {
                 if (Global.getSector().getFaction((String) faction) != null) {  
-                    pack.setRelationship((String) faction, RepLevel.FRIENDLY);
+                    pack.setRelationship((String) faction, RepLevel.WELCOMING);
                 }
             }
 

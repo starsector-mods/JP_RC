@@ -36,7 +36,6 @@
     }
   ],
   "wings": [
-    "pack_shock_gunship_wing",
-    "pack_drone_gunship_wing"
+    "pack_shock_gunship_wing"
   ]
 }

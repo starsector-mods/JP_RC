@@ -13,6 +13,6 @@
 	"removeEngineSlots":[], 		
 	"removeBuiltInMods":["pack_mesh"], 		
 	"removeBuiltInWeapons":[], 		
-	"builtInMods":["frontemitter","hardenedshieldemitter","extendedshieldemitter", "pack_overclocked_cb"]
+	"builtInMods":["hardenedshieldemitter","extendedshieldemitter", "pack_overclocked_cb"]
 	
 }

@@ -64,6 +64,7 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
             Global.getCombatEngine().getCustomData().put(targetDataKey, targetData);
         } else if (state == State.IDLE && targetData != null) {
             Global.getCombatEngine().getCustomData().remove(targetDataKey);
+            targetData = null;
         }
 
         if (targetData == null || targetData.target == null) {
@@ -75,7 +76,7 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
 
 
         // Trigger the 360-degree shield prison when fully charged
-        if (effectLevel >= 1f && !targetData.triggered) {
+        if (effectLevel >= 1f && !targetData.triggered && mainTarget.isAlive()) {
             targetData.triggered = true;
 
             // 1. Spawn a dummy drone to project the shield bubble, and disable their native defenses
@@ -176,8 +177,10 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
                         }
                         if (mainTarget != null) {
                             mainTarget.removeListener(prisonDamageListener);
-                            Color color = Misc.setAlpha(SHIELD_COLOR, 255);
-                            mainTarget.getFluxTracker().showOverloadFloatyIfNeeded("Shield Prison Collapsed", color, 4f, true);
+                            if (mainTarget.isAlive()) {
+                                Color color = Misc.setAlpha(SHIELD_COLOR, 255);
+                                mainTarget.getFluxTracker().showOverloadFloatyIfNeeded("Shield Prison Collapsed", color, 4f, true);
+                            }
                         }
                         Global.getCombatEngine().removePlugin(this);
                         return;
@@ -261,9 +264,11 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
                         }
                     }
 
-                    // Suppress weapons on the trapped ship during containment
+                    // Suppress weapons on the trapped ship during containment without shortening longer cooldowns
                     for (WeaponAPI w : mainTarget.getAllWeapons()) {
-                        w.setRemainingCooldownTo(0.8f);
+                        if (w.getCooldownRemaining() < 0.8f) {
+                            w.setRemainingCooldownTo(0.8f);
+                        }
                     }
 
                     // A. Block Outside Projectiles (iterate over snapshot list to avoid CME on removeEntity)
@@ -294,32 +299,45 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
     public void unapply(MutableShipStatsAPI stats, String id) {
     }
 
+    protected boolean isValidTarget(ShipAPI ship, ShipAPI targetShip) {
+        if (targetShip == null || targetShip == ship || !targetShip.isAlive() || targetShip.isHulk()
+                || targetShip.isShuttlePod() || targetShip.isFighter()
+                || targetShip.getOwner() == ship.getOwner() || targetShip.getOwner() == 100) {
+            return false;
+        }
+        if (targetShip.getHullSize() == HullSize.CAPITAL_SHIP) return false; // Capital ships are too large to trap
+        return true;
+    }
+
     protected ShipAPI findTarget(final ShipAPI ship) {
         FindShipFilter filter = new FindShipFilter() {
             public boolean matches(ShipAPI targetShip) {
-                if (targetShip == null || !targetShip.isAlive() || targetShip.isFighter() || targetShip.getOwner() == ship.getOwner()) return false;
-                if (targetShip.getHullSize() == HullSize.CAPITAL_SHIP) return false; // Capital ships are too large to trap
-                return true;
+                return isValidTarget(ship, targetShip);
             }
         };
 
-        float range = RANGE;
+        float range = ship.getMutableStats() != null
+                ? ship.getMutableStats().getSystemRangeBonus().computeEffective(RANGE)
+                : RANGE;
         boolean player = ship == Global.getCombatEngine().getPlayerShip();
         ShipAPI target = ship.getShipTarget();
 
-        if (target != null) {
+        if (target != null && filter.matches(target)) {
             float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
-            if (dist > range || !filter.matches(target)) {
-                target = null;
+            float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
+            if (dist <= range + radSum) {
+                return target;
+            }
+            if (player) {
+                return null;
             }
         }
 
-        if (target == null) {
-            if (player) {
-                target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), HullSize.FRIGATE, range, true, filter);
-            } else {
-                target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), HullSize.FRIGATE, range, true, filter);
-            }
+        target = null;
+        if (player) {
+            target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), HullSize.FRIGATE, range, true, filter);
+        } else {
+            target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), HullSize.FRIGATE, range, true, filter);
         }
         return target;
     }
@@ -344,7 +362,7 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
         if (target != null && target != ship) {
             return "READY";
         }
-        if (target == null && ship.getShipTarget() != null) {
+        if (target == null && isValidTarget(ship, ship.getShipTarget())) {
             return "OUT OF RANGE";
         }
         return "NO TARGET";

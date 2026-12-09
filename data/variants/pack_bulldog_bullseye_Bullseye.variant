@@ -7,10 +7,7 @@
     "quality": 0.5,
         "goalVariant": true,
     "variantId": "pack_bulldog_bullseye_Bullseye",
-    "wings": [
-        "pack_gunship_wing",
-        "pack_gunship_wing"
-    ],
+    "wings": [],
     "weaponGroups": [
         {
             "autofire": false,

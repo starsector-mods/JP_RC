@@ -29,6 +29,7 @@ public class HypercubeDiscoveryIntel extends BaseIntelPlugin {
         if (!hasIntel()) {
             HypercubeDiscoveryIntel intel = new HypercubeDiscoveryIntel(source);
             Global.getSector().getIntelManager().addIntel(intel, false, text);
+            Global.getSector().addScript(intel);
         }
     }
     
@@ -157,5 +158,12 @@ public class HypercubeDiscoveryIntel extends BaseIntelPlugin {
     @Override
     public IntelSortTier getSortTier() {
         return IntelSortTier.TIER_2;
+    }
+
+    protected Object readResolve() {
+        if (!isDone() && Global.getSector() != null && !Global.getSector().getScripts().contains(this)) {
+            Global.getSector().addScript(this);
+        }
+        return this;
     }
 }

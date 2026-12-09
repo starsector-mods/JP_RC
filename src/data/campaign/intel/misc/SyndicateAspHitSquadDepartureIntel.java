@@ -64,6 +64,7 @@ public final class SyndicateAspHitSquadDepartureIntel extends BaseIntelPlugin {
         
         this.hitSquad = data.fleet;
         Global.getSector().getIntelManager().addIntel(this);
+        Global.getSector().addScript(this);
     }
     
     protected com.fs.starfarer.api.campaign.CampaignFleetAPI hitSquad;
@@ -222,6 +223,9 @@ public final class SyndicateAspHitSquadDepartureIntel extends BaseIntelPlugin {
 
     protected Object readResolve() {
         initTransientData();
+        if (!isDone() && Global.getSector() != null && !Global.getSector().getScripts().contains(this)) {
+            Global.getSector().addScript(this);
+        }
         return this;
     }
 }

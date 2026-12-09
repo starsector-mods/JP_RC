@@ -7,7 +7,7 @@
 	"statsScript":"data.shipsystems.scripts.PackTriOverchargeStats",
 	
 	"useSound":"system_ammo_feeder",
-	"loopSound":"maneuvering_jets_loop",
+	"loopSound":"system_maneuvering_jets_loop",
 	"outOfUsesSound":"gun_out_of_ammo",
 	
 	"aiHints":{

@@ -91,6 +91,7 @@ public final class SyndicateAspCourierDepartureIntel extends BaseIntelPlugin {
         setPostingLocation(fromEntity);
         
         Global.getSector().getIntelManager().queueIntel(this, 20);
+        Global.getSector().addScript(this);
     }
     
     protected final void initTransientData() {
@@ -276,6 +277,9 @@ public final class SyndicateAspCourierDepartureIntel extends BaseIntelPlugin {
 
     protected Object readResolve() {
         initTransientData();
+        if (!isDone() && Global.getSector() != null && !Global.getSector().getScripts().contains(this)) {
+            Global.getSector().addScript(this);
+        }
         return this;
     }
     

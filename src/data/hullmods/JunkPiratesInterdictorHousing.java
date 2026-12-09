@@ -12,7 +12,7 @@ public class JunkPiratesInterdictorHousing extends BaseHullMod {
     
     @Override
     public String getDescriptionParam(int index, HullSize hullSize) {
-        if (index == 0) return "85%";
+        if (index == 0) return "15%";
         return null;
     }
 }

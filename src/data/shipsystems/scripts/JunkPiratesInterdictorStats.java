@@ -71,6 +71,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 			Global.getCombatEngine().getCustomData().put(targetDataKey, targetDataObj);
 		} else if (state == State.IDLE && targetDataObj != null) {
 			Global.getCombatEngine().getCustomData().remove(targetDataKey);
+			targetDataObj = null;
 		}
 		if (targetDataObj == null || ((TargetData) targetDataObj).target == null) return;
 		
@@ -121,11 +122,12 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 			// 3. Disable & Lock Out Target Ship System for the 3.0s duration (does not disable phase cloak or shields)
 			if (mainTarget.getSystem() != null) {
 				ShipSystemAPI targetSys = mainTarget.getSystem();
+				float prevCooldown = targetSys.getCooldownRemaining();
 				if (targetSys.isActive() || targetSys.isOn()) {
 					targetSys.deactivate();
 				}
-				targetSys.forceState(SystemState.COOLDOWN, DEBUFF_DURATION);
-				targetSys.setCooldownRemaining(Math.max(targetSys.getCooldownRemaining(), DEBUFF_DURATION));
+				targetSys.forceState(SystemState.COOLDOWN, 0f);
+				targetSys.setCooldownRemaining(Math.max(prevCooldown, DEBUFF_DURATION));
 			}
 
 			// 4. Register EveryFrame plugin for the 3.0s debuff duration, cleanly recovering afterwards
@@ -148,19 +150,21 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 								mainTarget.getMutableStats().getDeceleration().unmodify(debuffId);
 								mainTarget.getMutableStats().getAcceleration().unmodify(debuffId);
 							}
-							// Explicitly repair and reignite all engine thrusters
+							// Explicitly repair and reignite non-permanently-disabled engine thrusters
 							ShipEngineControllerAPI ec = mainTarget.getEngineController();
 							if (ec != null) {
 								for (ShipEngineAPI engine : ec.getShipEngines()) {
-									engine.repair();
+									if (!engine.isPermanentlyDisabled()) {
+										engine.repair();
+									}
 								}
 								ec.computeEffectiveStats(mainTarget == Global.getCombatEngine().getPlayerShip());
 							}
 							
-							// Explicitly repair PD weapons
+							// Explicitly repair non-permanently-disabled PD weapons
 							for (WeaponAPI w : mainTarget.getAllWeapons()) {
 								if (w.hasAIHint(AIHints.PD) || w.hasAIHint(AIHints.PD_ALSO)) {
-									if (w.isDisabled()) {
+									if (w.isDisabled() && !w.isPermanentlyDisabled()) {
 										w.repair();
 									}
 								}
@@ -228,7 +232,7 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 					jitterLevel, 6, 0f, jitterRangeBonus);
 		}
 
-		if (ship == Global.getCombatEngine().getPlayerShip() && ship.getSystem() != null) {
+		if (state != State.IDLE && effectLevel > 0f && ship == Global.getCombatEngine().getPlayerShip() && ship.getSystem() != null) {
 			Global.getCombatEngine().maintainStatusForPlayerShip(
 				SHIP_KEY,
 				ship.getSystem().getSpecAPI().getIconSpriteName(),

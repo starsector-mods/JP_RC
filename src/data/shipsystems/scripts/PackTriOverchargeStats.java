@@ -90,9 +90,8 @@ public class PackTriOverchargeStats extends BaseShipSystemScript {
         stats.getTurnAcceleration().modifyPercent(id, TURN_BONUS_PERCENT * effectLevel);
 
         // 5. Escort Drone / Wing Overdrive
-        List<ShipAPI> nearbyFighters = CombatUtils.getShipsWithinRange(ship.getLocation(), 3000f);
-        for (ShipAPI drone : nearbyFighters) {
-            if (drone.isFighter() && drone.getWing() != null && drone.getWing().getSourceShip() == ship) {
+        for (ShipAPI drone : engine.getShips()) {
+            if (drone != null && drone.isFighter() && drone.getWing() != null && drone.getWing().getSourceShip() == ship) {
                 if (drone.isHulk() || !drone.isAlive()) continue;
                 MutableShipStatsAPI dStats = drone.getMutableStats();
                 dStats.getMaxSpeed().modifyPercent(id, DRONE_SPEED_BONUS * effectLevel);
@@ -145,9 +144,8 @@ public class PackTriOverchargeStats extends BaseShipSystemScript {
         CombatEngineAPI engine = Global.getCombatEngine();
         if (engine != null && stats.getEntity() instanceof ShipAPI) {
             ShipAPI ship = (ShipAPI) stats.getEntity();
-            List<ShipAPI> fighters = CombatUtils.getShipsWithinRange(ship.getLocation(), 4000f);
-            for (ShipAPI drone : fighters) {
-                if (drone.isFighter() && drone.getWing() != null && drone.getWing().getSourceShip() == ship) {
+            for (ShipAPI drone : engine.getShips()) {
+                if (drone != null && drone.isFighter() && drone.getWing() != null && drone.getWing().getSourceShip() == ship) {
                     drone.getMutableStats().getMaxSpeed().unmodify(id);
                     drone.getMutableStats().getAcceleration().unmodify(id);
                     drone.getMutableStats().getEnergyRoFMult().unmodify(id);

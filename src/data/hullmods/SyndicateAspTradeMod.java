@@ -22,9 +22,9 @@ public class SyndicateAspTradeMod extends BaseHullMod{
 	}
 
 	public String getDescriptionParam(int index, HullSize hullSize) {
-		if (index == 0) return "" + (int)((CAPACITY_MULT - 1f) * 100f) + "%";
-		if (index == 1) return "" + (int)((1f - SHIELD_DAMAGE_MULT) * 100f) + "%";
-		if (index == 2) return "" + (int)((1f - DISSIPATION_MULT) * 100f) + "%";
+		if (index == 0) return "" + Math.round((CAPACITY_MULT - 1f) * 100f) + "%";
+		if (index == 1) return "" + Math.round((1f - SHIELD_DAMAGE_MULT) * 100f) + "%";
+		if (index == 2) return "" + Math.round((1f - DISSIPATION_MULT) * 100f) + "%";
 		return null;
 	}
 

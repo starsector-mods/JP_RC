@@ -18,8 +18,8 @@ public class OverclockedCB extends BaseHullMod {
 	}
 	
 	public String getDescriptionParam(int index, HullSize hullSize) {
-		if (index == 0) return "" + (int)((SUPPLY_USE_MULT - 1f) * 100f);
-		if (index == 1) return "" + (int)((1f - PEAK_MULT) * 100f);
+		if (index == 0) return "" + Math.round((SUPPLY_USE_MULT - 1f) * 100f);
+		if (index == 1) return "" + Math.round((1f - PEAK_MULT) * 100f);
 		//if (index == 2) return "" + (int) DEGRADE_REDUCTION_PERCENT + "%";
 		return null;
 	}

@@ -82,7 +82,7 @@ public class JP_YorkBar_Cmd extends BaseCommandPlugin {
             int amount = (int) params.get(1).getFloat(memoryMap);
             Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(amount);
             AddRemoveCommodity.addCreditsLossText(amount, dialog.getTextPanel());
-            Global.getSector().getMemoryWithoutUpdate().set("$global.jp_yorkBar_mealBought", true);
+            Global.getSector().getMemoryWithoutUpdate().set("$jp_yorkBar_mealBought", true);
             return true;
         }
         

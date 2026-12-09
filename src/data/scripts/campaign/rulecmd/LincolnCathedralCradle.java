@@ -31,7 +31,7 @@ import data.campaign.intel.misc.YorkDiscoveryIntel;
 
 public class LincolnCathedralCradle extends BaseCommandPlugin {
 
-    public static final String MEMORY_KEY_SLOTTED = "alphaCoreSlotted";
+    public static final String MEMORY_KEY_SLOTTED = "$alphaCoreSlotted";
 
     @Override
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Token> params, Map<String, MemoryAPI> memoryMap) {

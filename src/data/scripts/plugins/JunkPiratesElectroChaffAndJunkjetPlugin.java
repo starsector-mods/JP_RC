@@ -88,8 +88,14 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
         }
 
         // triggers our fading chaff to EMP nearby missiles and add itself to the "spent" list
-        // and removes spent chaff from the "active" list
-        for (MissileAPI missile : CHAFF) {
+        // and removes spent or removed chaff from the "active" and "spent" sets
+        java.util.Iterator<MissileAPI> chaffIter = CHAFF.iterator();
+        while (chaffIter.hasNext()) {
+            MissileAPI missile = chaffIter.next();
+            if (missile == null || !engine.isEntityInPlay(missile)) {
+                chaffIter.remove();
+                continue;
+            }
             if (missile.isFading() && !missile.getEngineController().isFlamedOut()) {
                 if (JP_DEBUG) {
                     log.info("chaff expiring, triggering arc for missiles");
@@ -97,8 +103,13 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 expendChaff(missile, null, false);
             }
         }
-        for (MissileAPI missile : CHAFF_SPENT) {
-            if (CHAFF.contains(missile)) {
+        java.util.Iterator<MissileAPI> spentIter = CHAFF_SPENT.iterator();
+        while (spentIter.hasNext()) {
+            MissileAPI missile = spentIter.next();
+            if (missile == null || !engine.isEntityInPlay(missile)) {
+                CHAFF.remove(missile);
+                spentIter.remove();
+            } else if (CHAFF.contains(missile)) {
                 if (JP_DEBUG) {
                     log.info("found spent chaff in chaff list, removing");
                 }
@@ -125,8 +136,10 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 if (ELECTROCHAFF_PROJ_BASE_ID.equals(proj.getProjectileSpecId())) {
 
                     engine.removeEntity(proj);
-                    MissileAPI chaff = (MissileAPI) engine.spawnProjectile(source, weapon, ELECTROCHAFF_LAUNCHER_ID, loc, angle, shipVelocity);
-                    CHAFF.add(chaff);
+                    CombatEntityAPI spawned = engine.spawnProjectile(source, weapon, ELECTROCHAFF_LAUNCHER_ID, loc, angle, shipVelocity);
+                    if (spawned instanceof MissileAPI) {
+                        CHAFF.add((MissileAPI) spawned);
+                    }
 
                     if (JP_DEBUG) {
                         log.info("replaced fake chaff particle from launcher with real chaff");
@@ -243,7 +256,11 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 // if we don't find a percentage, default to 25%
                 subString = "25";
             }
-            baseSpawnChance = Integer.valueOf(subString);
+            try {
+                baseSpawnChance = Integer.valueOf(subString);
+            } catch (NumberFormatException ex) {
+                baseSpawnChance = 25;
+            }
             WEAPON_CHAFF_DATA.put(weaponId + "_spawnChance", baseSpawnChance);
             if (JP_DEBUG) {
                 log.info(String.format("loaded spawnChance [%s] percent for [%s] from weapon_data.csv, saving it to the list", baseSpawnChance, weaponId));
@@ -269,13 +286,13 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 log.info(String.format("didn't find a min/max chaff for [%s] in the list, loading from weapon_data.csv", weaponId));
             }
             String weaponData = actualWeapon.getSpec().getCustomPrimaryHL();
-            int splitIndex = weaponData.indexOf("Electrostatic Chaff");
+            int splitIndex = (weaponData != null) ? weaponData.indexOf("Electrostatic Chaff") : -1;
             if (JP_DEBUG) {
                 log.info(String.format("loaded splitIndex [%s]", splitIndex));
             }
             String subString = null;
             if (splitIndex > 0) {
-                subString = weaponData.substring(splitIndex - 4, splitIndex).trim();
+                subString = weaponData.substring(Math.max(0, splitIndex - 4), splitIndex).trim();
             }
             if (subString != null && !subString.isEmpty()) {
                 try {
@@ -376,8 +393,10 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                     }
                 }
 
-                MissileAPI chaff = (MissileAPI) Global.getCombatEngine().spawnProjectile(actualWeapon.getShip(), null, ELECTROCHAFF_LAUNCHER_ID, loc, angle, target.getVelocity());
-                CHAFF.add(chaff);
+                CombatEntityAPI spawned = Global.getCombatEngine().spawnProjectile(actualWeapon.getShip(), null, ELECTROCHAFF_LAUNCHER_ID, loc, angle, target.getVelocity());
+                if (spawned instanceof MissileAPI) {
+                    CHAFF.add((MissileAPI) spawned);
+                }
             }
 
             if (JP_DEBUG) {
@@ -392,6 +411,12 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
     // triggers an EMP arc dealing EMP and Energy damage as set in weapon_data.csv under the chaff projectile
     // targets a ship or, if a null target is passed, a nearby enemy missile (if available)
     public static void expendChaff(MissileAPI chaff, CombatEntityAPI targetShip, boolean piercedShield) {
+        if (chaff == null || CHAFF_SPENT.contains(chaff)) {
+            if (JP_DEBUG) {
+                log.info("chaff was null or spent, returning");
+            }
+            return;
+        }
         if (JP_DEBUG) {
             log.info(String.format("plugin trying to expend chaff [%s] for EMP arc to target [%s]", chaff, targetShip == null ? "missile" : targetShip));
         }
@@ -418,13 +443,6 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 log.info("no target found");
             }
         } else {
-
-            if (chaff == null || CHAFF_SPENT.contains(chaff)) {
-                if (JP_DEBUG) {
-                    log.info("chaff was null or spent, returning");
-                }
-                return;
-            }
 
             float dam = chaff.getDamageAmount();
             float emp = chaff.getEmpAmount();

@@ -42,7 +42,11 @@ public class JunkPiratesExplorerFleetManager extends BaseCampaignEventListener i
     public static final Logger log = Global.getLogger(JunkPiratesExplorerFleetManager.class);
     
     public JunkPiratesExplorerFleetManager() {
-        super(true);
+        super(false);
+        if (Global.getSector() != null) {
+            Global.getSector().removeListener(this);
+            Global.getSector().addTransientListener(this);
+        }
     }
 
     public IntervalUtil getTracker() {
@@ -54,7 +58,10 @@ public class JunkPiratesExplorerFleetManager extends BaseCampaignEventListener i
     }
 
     protected Object readResolve() {
-        Global.getSector().addTransientListener(this);
+        if (Global.getSector() != null) {
+            Global.getSector().removeListener(this);
+            Global.getSector().addTransientListener(this);
+        }
         getTracker();
         
         if (activeJunkFleets == null) activeJunkFleets = new java.util.LinkedList<>();
@@ -65,7 +72,6 @@ public class JunkPiratesExplorerFleetManager extends BaseCampaignEventListener i
     @Override
     public void advance(float amount) {
         if (!hasRunSweep) {
-            Global.getSector().addTransientListener(this);
             if (activeJunkFleets == null) activeJunkFleets = new java.util.LinkedList<>();
             if (activeJunkFleets.isEmpty()) {
                 for (com.fs.starfarer.api.campaign.LocationAPI loc : Global.getSector().getAllLocations()) {
