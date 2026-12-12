@@ -67,10 +67,12 @@ public class PlugJetsAI implements ShipSystemAIScript {
                 // 2. Chaff defensive deployment against incoming missiles
                 // 3. Fast tactical disengage if retreating
                 boolean hasTargetEnemy = target != null && target.isAlive() && !target.isHulk() && target.getOwner() != ship.getOwner();
-                if ((hasTargetEnemy && !ship.areAnyEnemiesInRange()) || 
+                boolean facingTarget = hasTargetEnemy && Math.abs(MathUtils.getShortestRotation(ship.getFacing(),
+                        VectorUtils.getAngle(shipLoc, target.getLocation()))) <= 60f;
+                if ((facingTarget && !ship.areAnyEnemiesInRange()) ||
                     nearbyMissiles.size() > 2 ||
                     ship.isRetreating() ||
-                    (hasTargetEnemy && target.isRetreating())) {
+                    (facingTarget && target.isRetreating())) {
                     shouldUseSystem = true;
                 }
             } else { 
