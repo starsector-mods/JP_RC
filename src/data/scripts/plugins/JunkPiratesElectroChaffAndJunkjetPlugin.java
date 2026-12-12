@@ -260,20 +260,9 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 log.info(String.format("didn't find a spawnChance for [%s] in the list, loading from weapon_data.csv", weaponId));
             }
             String weaponData = actualWeapon.getSpec().getCustomPrimaryHL();
-            int splitIndex = (weaponData != null) ? weaponData.indexOf("%") : -1;
-            String subString;
-            if (splitIndex > 0) {
-                int start = Math.max(0, splitIndex - 2);
-                subString = weaponData.substring(start, splitIndex).trim();
-            } else {
-                // if we don't find a percentage, default to 25%
-                subString = "25";
-            }
-            try {
-                baseSpawnChance = Integer.valueOf(subString);
-            } catch (NumberFormatException ex) {
-                baseSpawnChance = 25;
-            }
+            java.util.regex.Matcher chance = java.util.regex.Pattern.compile("(\\d+)\\s*%").matcher(weaponData != null ? weaponData : "");
+            baseSpawnChance = chance.find() ? Integer.parseInt(chance.group(1)) : 100;
+            baseSpawnChance = Math.max(0, Math.min(100, baseSpawnChance));
             WEAPON_CHAFF_DATA.put(weaponId + "_spawnChance", baseSpawnChance);
             if (JP_DEBUG) {
                 log.info(String.format("loaded spawnChance [%s] percent for [%s] from weapon_data.csv, saving it to the list", baseSpawnChance, weaponId));
@@ -291,39 +280,26 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
         if (JP_DEBUG) {
             log.info(String.format("min/max chaff for [%s] is [%s]-[%s]", weaponId, min, max));
         }
-        // if not, load one from the primary highlights in weapon_data.csv
-        // note this will break with multi-digit chaff min/max values
-        // but you wouldn't do that... would you?
+        // if not, load the particle range from the primary highlights in weapon_data.csv
         if (max == null) {
             if (JP_DEBUG) {
                 log.info(String.format("didn't find a min/max chaff for [%s] in the list, loading from weapon_data.csv", weaponId));
             }
             String weaponData = actualWeapon.getSpec().getCustomPrimaryHL();
-            int splitIndex = (weaponData != null) ? weaponData.indexOf("Electrostatic Chaff") : -1;
-            if (JP_DEBUG) {
-                log.info(String.format("loaded splitIndex [%s]", splitIndex));
-            }
-            String subString = null;
-            if (splitIndex > 0) {
-                subString = weaponData.substring(Math.max(0, splitIndex - 4), splitIndex).trim();
-            }
-            if (subString != null && !subString.isEmpty()) {
-                try {
-                    min = Integer.valueOf(subString.substring(0, 1));
-                    max = Integer.valueOf(subString.substring(subString.length() - 1, subString.length()));
-                } catch (Exception ex) {
-                    min = 1;
-                    max = 1;
-                }
+            java.util.regex.Matcher range = java.util.regex.Pattern.compile("(\\d+)(?:\\s*[-–]\\s*(\\d+))?\\s+Electrostatic Chaff")
+                    .matcher(weaponData != null ? weaponData : "");
+            if (range.find()) {
+                min = Integer.parseInt(range.group(1));
+                max = range.group(2) != null ? Integer.parseInt(range.group(2)) : min;
             } else {
                 min = 1;
                 max = 1;
             }
             if (JP_DEBUG) {
-                log.info(String.format("loaded subString [%s], min = [%s], max = [%s]", subString, min, max));
+                log.info(String.format("loaded min = [%s], max = [%s]", min, max));
             }
             // if we fucked up and its way out of bounds, use 1-1
-            if (min > 9 || max < 1) {
+            if (min < 1 || max < min || max > 100) {
                 min = 1;
                 max = 1;
             }

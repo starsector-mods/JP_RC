@@ -11,7 +11,7 @@
 	"weaponGroups":[
 		{"mode":"LINKED",
 		 "weapons":{
-		 			"WS 001":"ioncannon_fighter"
+				"WS 001":"junk_pirates_ioncannon_fighter"
 		 		   }
 		}
 	]
