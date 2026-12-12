@@ -30,7 +30,7 @@ public class JunkPiratesCruiserBurstJets extends BaseShipSystemScript {
     private float timestamp = 0f;
     private int flareLimit = 0;
     public static final float TIME_BETWEEN_FLARES = 0.18f;
-    public static final int MAX_FLARES = 9;
+    public static final int CHAFF_PER_ENGINE = 4;
     public static final String ELECTRO_FLARE_WEAPON_ID = "junk_pirates_electrochafflauncher";
     public static final float SPEED_BONUS = 70f;
     public static final float ACCEL_BONUS = 200f;
@@ -60,23 +60,29 @@ public class JunkPiratesCruiserBurstJets extends BaseShipSystemScript {
 		}
 
 		if (flareLimit == 0) {
-			flareLimit = MathUtils.getRandomNumberInRange(6, MAX_FLARES);
+			flareLimit = CHAFF_PER_ENGINE;
 			timestamp = Global.getCombatEngine().getTotalElapsedTime(false);
 		}
 		float time = Global.getCombatEngine().getTotalElapsedTime(false) - timestamp;
 		while (time >= flaresLaunched * TIME_BETWEEN_FLARES && flaresLaunched < flareLimit) {
-			int index = flaresLaunched++;
+			flaresLaunched++;
 			if (Global.getSoundPlayer() != null && ship.getLocation() != null && ship.getVelocity() != null) {
 				Global.getSoundPlayer().playSound("system_flare_launcher_active", 1f, 1f, ship.getLocation(), ship.getVelocity());
 			}
 			java.util.List<ShipEngineAPI> engines = ship.getEngineController() != null
 					? ship.getEngineController().getShipEngines() : null;
-			ShipEngineAPI engine = engines != null && !engines.isEmpty() ? engines.get(index % engines.size()) : null;
-			if (engine != null && engine.getEngineSlot() != null && engine.getLocation() != null) {
-				float angle = Misc.normalizeAngle(ship.getFacing() + engine.getEngineSlot().getAngle() + MathUtils.getRandomNumberInRange(-10f, 10f));
-				Vector2f location = MathUtils.getPointOnCircumference(engine.getLocation(), 4f, angle);
-				Global.getCombatEngine().spawnProjectile(ship, null, ELECTRO_FLARE_WEAPON_ID, location, angle, ship.getVelocity());
-			} else if (ship.getLocation() != null) {
+			boolean emitted = false;
+			if (engines != null) {
+				for (ShipEngineAPI engine : engines) {
+					if (engine != null && engine.getEngineSlot() != null && engine.getLocation() != null) {
+						float angle = Misc.normalizeAngle(ship.getFacing() + engine.getEngineSlot().getAngle() + MathUtils.getRandomNumberInRange(-10f, 10f));
+						Vector2f location = MathUtils.getPointOnCircumference(engine.getLocation(), 4f, angle);
+						Global.getCombatEngine().spawnProjectile(ship, null, ELECTRO_FLARE_WEAPON_ID, location, angle, ship.getVelocity());
+						emitted = true;
+					}
+				}
+			}
+			if (!emitted && ship.getLocation() != null) {
 				float angle = Misc.normalizeAngle(ship.getFacing() + 180f + MathUtils.getRandomNumberInRange(-15f, 15f));
 				Vector2f location = MathUtils.getPointOnCircumference(ship.getLocation(), ship.getCollisionRadius() * 0.6f, angle);
 				Global.getCombatEngine().spawnProjectile(ship, null, ELECTRO_FLARE_WEAPON_ID, location, angle, ship.getVelocity());

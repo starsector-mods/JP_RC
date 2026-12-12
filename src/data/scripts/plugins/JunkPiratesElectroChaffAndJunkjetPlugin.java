@@ -13,6 +13,7 @@ import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -34,6 +35,7 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
 
     // spread arc in degrees (width, not radius) for spawned chaff
     public static final float CHAFF_SPAWN_ARC = 130f;
+    public static final int MAX_WEAPON_CHAFF_PER_HIT = 8;
 
     // colors for EMP arcs (should ideally match the shock beam and other weapon/proj stuff)
     private static final Color FRINGE_COLOR = new Color(135, 190, 150, 225);
@@ -120,7 +122,8 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
         }
 
         // replaces scrapjet missiles and fake electrochaff
-        List<DamagingProjectileAPI> projectiles = engine.getProjectiles();
+        // Replacement removes and spawns projectiles, so iterate a stable snapshot.
+        List<DamagingProjectileAPI> projectiles = new ArrayList<>(engine.getProjectiles());
         int size = projectiles.size();
         for (int i = 0; i < size; i++) {
             DamagingProjectileAPI proj = projectiles.get(i);
@@ -303,6 +306,8 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 min = 1;
                 max = 1;
             }
+            max = Math.min(max, MAX_WEAPON_CHAFF_PER_HIT);
+            min = Math.min(min, max);
             WEAPON_CHAFF_DATA.put(weaponId + "_chaffMin", min);
             WEAPON_CHAFF_DATA.put(weaponId + "_chaffMax", max);
             if (JP_DEBUG) {

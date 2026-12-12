@@ -121,6 +121,8 @@ This skill captures comprehensive knowledge, design patterns, and debugging solu
 
 ## 8. Git & Mod Repository Management
 
+* When asked to commit all changes, include modified and untracked CSV files. Do not ask for confirmation to include them; ask for a commit message only when the user has not supplied one.
+
 * **Standard Mod `.gitignore`:**
   ```gitignore
   # Java / IDE
