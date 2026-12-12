@@ -13,6 +13,8 @@ import java.util.Iterator;
 import java.util.List;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lazywizard.lazylib.combat.CombatUtils;
+import org.lazywizard.lazylib.MathUtils;
+import org.lazywizard.lazylib.VectorUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 public class PlugJetsAI implements ShipSystemAIScript {
@@ -81,6 +83,19 @@ public class PlugJetsAI implements ShipSystemAIScript {
                 }
             }
                 
+            // The jets always accelerate forwards; do not boost into a pursuer while retreating.
+            if (shouldUseSystem && ship.isRetreating()) {
+                ShipAPI threat = target != null && target.isAlive() && !target.isHulk()
+                        && target.getOwner() != ship.getOwner() ? target : null;
+                if (threat == null && !nearbyEnemies.isEmpty()) threat = nearbyEnemies.get(0);
+                if (threat != null) {
+                    float direction = VectorUtils.getAngle(shipLoc, threat.getLocation());
+                    if (Math.abs(MathUtils.getShortestRotation(ship.getFacing(), direction)) < 90f) {
+                        shouldUseSystem = false;
+                    }
+                }
+            }
+
             // Non-toggle burst system: only activate if currently idle/inactive
             if (!ship.getSystem().isActive() && shouldUseSystem) {
                 ship.useSystem();

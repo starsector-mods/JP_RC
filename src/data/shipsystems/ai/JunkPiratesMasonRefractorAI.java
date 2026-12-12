@@ -5,8 +5,10 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipSystemAIScript;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipwideAIFlags;
+import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
+import data.shipsystems.scripts.JunkPiratesMasonRefractorStats;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -18,7 +20,7 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
     private CombatEngineAPI engine;
     private final IntervalUtil tracker = new IntervalUtil(0.25f, 0.40f);
 
-    public static final float RANGE = 900f;
+    public static final float RANGE = JunkPiratesMasonRefractorStats.RANGE;
 
     @Override
     public void init(ShipAPI ship, ShipSystemAPI system, ShipwideAIFlags flags, CombatEngineAPI engine) {
@@ -30,12 +32,15 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
 
     @Override
     public void advance(float amount, Vector2f missileDangerDir, Vector2f collisionDangerDir, ShipAPI target) {
+        if (engine == null || engine.isPaused() || ship == null || !ship.isAlive() || ship.isHulk() || system == null) {
+            return;
+        }
         tracker.advance(amount);
         if (!tracker.intervalElapsed()) {
             return;
         }
 
-        if (engine == null || ship == null || !ship.isAlive() || system == null || !AIUtils.canUseSystemThisFrame(ship)) {
+        if (!AIUtils.canUseSystemThisFrame(ship)) {
             return;
         }
 
@@ -43,8 +48,10 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
             return;
         }
 
-        // Avoid firing if ship is already high on flux (costs 1500 flux)
-        if (ship.getFluxTracker().getFluxLevel() > 0.75f) {
+        // Keep some flux headroom after paying the actual activation cost.
+        if (ship.getFluxTracker().getMaxFlux() <= 0f
+                || (ship.getFluxTracker().getCurrFlux() + system.getFluxPerUse())
+                        / ship.getFluxTracker().getMaxFlux() > 0.9f) {
             return;
         }
 
@@ -64,11 +71,6 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
                 continue;
             }
 
-            // Capitals cannot be trapped
-            if (enemy.isCapital()) {
-                continue;
-            }
-
             float dist = Misc.getDistance(shipLoc, enemy.getLocation());
             if (dist > maxRange + ship.getCollisionRadius() + enemy.getCollisionRadius()) {
                 continue;
@@ -79,11 +81,11 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
             if (enemy.isCruiser()) threat *= 2.0f;
             else if (enemy.isDestroyer()) threat *= 1.4f;
 
-            // Target ships that are not overloaded and have flux headroom to shoot
+            // Flux pressure makes a target more likely to overload during containment.
             if (enemy.getFluxTracker().isOverloaded()) {
-                threat *= 0.2f;
-            } else if (enemy.getFluxTracker().getFluxLevel() < 0.65f) {
-                threat *= 1.5f;
+                threat *= 0.5f;
+            } else {
+                threat *= 1f + enemy.getFluxTracker().getFluxLevel();
             }
 
             if (threat > highestThreatScore) {
@@ -92,8 +94,9 @@ public class JunkPiratesMasonRefractorAI implements ShipSystemAIScript {
             }
         }
 
-        if (bestTarget != null && highestThreatScore >= 10f) {
-            ship.setShipTarget(bestTarget);
+        if (bestTarget != null) {
+            if (flags != null) flags.setFlag(AIFlags.TARGET_FOR_SHIP_SYSTEM, 1f, bestTarget);
+            else ship.setShipTarget(bestTarget);
             ship.useSystem();
         }
     }

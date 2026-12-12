@@ -22,6 +22,8 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI.SystemState;
+import com.fs.starfarer.api.combat.ShipwideAIFlags;
+import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.combat.listeners.DamageTakenModifier;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
@@ -305,7 +307,6 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
                 || targetShip.getOwner() == ship.getOwner() || targetShip.getOwner() == 100) {
             return false;
         }
-        if (targetShip.getHullSize() == HullSize.CAPITAL_SHIP) return false; // Capital ships are too large to trap
         return true;
     }
 
@@ -321,6 +322,16 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
                 : RANGE;
         boolean player = ship == Global.getCombatEngine().getPlayerShip();
         ShipAPI target = ship.getShipTarget();
+
+        if (!player) {
+            ShipwideAIFlags flags = ship.getAIFlags();
+            Object selected = flags != null ? flags.getCustom(AIFlags.TARGET_FOR_SHIP_SYSTEM) : null;
+            if (selected instanceof ShipAPI && filter.matches((ShipAPI) selected)) {
+                ShipAPI selectedShip = (ShipAPI) selected;
+                float dist = Misc.getDistance(ship.getLocation(), selectedShip.getLocation());
+                if (dist <= range + ship.getCollisionRadius() + selectedShip.getCollisionRadius()) return selectedShip;
+            }
+        }
 
         if (target != null && filter.matches(target)) {
             float dist = Misc.getDistance(ship.getLocation(), target.getLocation());

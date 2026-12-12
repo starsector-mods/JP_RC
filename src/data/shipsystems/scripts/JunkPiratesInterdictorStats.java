@@ -2,6 +2,8 @@ package data.shipsystems.scripts;
 
 import java.awt.Color;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
@@ -27,6 +29,76 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 	public static final float RANGE = 1000f;
 	public static final float DEBUFF_DURATION = 3.0f;
 	public static final Color EFFECT_COLOR = new Color(100, 165, 255, 120);
+	private static final String DEBUFF_KEY = "jp_interdictor_debuff_";
+
+	/** One controller per target so overlapping pulses extend the same lockout. */
+	private static class InterdictionEffect extends BaseEveryFrameCombatPlugin {
+		private final ShipAPI target;
+		private final String key;
+		private final Set<WeaponAPI> lockedWeapons = new HashSet<>();
+		private float remaining = DEBUFF_DURATION;
+
+		private InterdictionEffect(ShipAPI target, String key) {
+			this.target = target;
+			this.key = key;
+		}
+
+		private void refresh() { remaining = DEBUFF_DURATION; }
+
+		@Override
+		public void advance(float amount, List<InputEventAPI> events) {
+			com.fs.starfarer.api.combat.CombatEngineAPI engine = Global.getCombatEngine();
+			if (engine == null || engine.isPaused()) return;
+			remaining -= amount;
+			if (remaining <= 0f || !target.isAlive() || !engine.isEntityInPlay(target)) {
+				MutableShipStatsAPI stats = target.getMutableStats();
+				if (stats != null) {
+					stats.getMaxSpeed().unmodify(key);
+					stats.getMaxTurnRate().unmodify(key);
+					stats.getTurnAcceleration().unmodify(key);
+					stats.getDeceleration().unmodify(key);
+					stats.getAcceleration().unmodify(key);
+				}
+				for (WeaponAPI weapon : lockedWeapons) weapon.setForceDisabled(false);
+				engine.getCustomData().remove(key);
+				if (target.isAlive() && engine.isEntityInPlay(target)) {
+					target.getFluxTracker().showOverloadFloatyIfNeeded("Ship systems restored", EFFECT_COLOR, 4f, true);
+				}
+				engine.removePlugin(this);
+				return;
+			}
+			MutableShipStatsAPI stats = target.getMutableStats();
+			stats.getMaxSpeed().modifyMult(key, 0.50f);
+			stats.getMaxTurnRate().modifyMult(key, 0.40f);
+			stats.getTurnAcceleration().modifyMult(key, 0.40f);
+			stats.getDeceleration().modifyMult(key, 0.50f);
+			stats.getAcceleration().modifyMult(key, 0.50f);
+			ShipEngineControllerAPI engines = target.getEngineController();
+			if (engines != null) {
+				boolean reDisabled = false;
+				for (ShipEngineAPI shipEngine : engines.getShipEngines()) {
+					if (!shipEngine.isDisabled() && !shipEngine.isPermanentlyDisabled()) {
+						shipEngine.disable(false);
+						reDisabled = true;
+					}
+				}
+				if (reDisabled) engines.forceFlameout(false);
+			}
+			if (target.getSystem() != null && target.getSystem().getCooldownRemaining() < remaining) {
+				target.getSystem().setCooldownRemaining(remaining);
+			}
+			for (WeaponAPI weapon : target.getAllWeapons()) {
+				if ((weapon.hasAIHint(AIHints.PD) || weapon.hasAIHint(AIHints.PD_ALSO)) && !weapon.isForceDisabled()) {
+					weapon.setForceDisabled(true);
+					lockedWeapons.add(weapon);
+				}
+			}
+			if (target == engine.getPlayerShip()) {
+				engine.maintainStatusForPlayerShip(TARGET_KEY, "graphics/icons/hullsys/interdictor_array.png",
+						"Ship systems interdicted", "engines and navigation disrupted", true);
+			}
+		}
+	}
 	
 	public static class TargetData {
 		public ShipAPI target;
@@ -130,90 +202,17 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 				targetSys.setCooldownRemaining(Math.max(prevCooldown, DEBUFF_DURATION));
 			}
 
-			// 4. Register EveryFrame plugin for the 3.0s debuff duration, cleanly recovering afterwards
-			final String debuffId = "jp_interdictor_" + sourceShip.getId() + "_" + System.nanoTime();
-			Global.getCombatEngine().addPlugin(new BaseEveryFrameCombatPlugin() {
-				private float elapsed = 0f;
-				
-				@Override
-				public void advance(float amount, List<InputEventAPI> events) {
-					if (Global.getCombatEngine().isPaused()) return;
-					elapsed += amount;
-					
-					// 3.0-second recovery: unmodify stats and REIGNITE ENGINES
-					if (elapsed >= DEBUFF_DURATION || mainTarget == null || !mainTarget.isAlive()) {
-						if (mainTarget != null) {
-							if (mainTarget.getMutableStats() != null) {
-								mainTarget.getMutableStats().getMaxSpeed().unmodify(debuffId);
-								mainTarget.getMutableStats().getMaxTurnRate().unmodify(debuffId);
-								mainTarget.getMutableStats().getTurnAcceleration().unmodify(debuffId);
-								mainTarget.getMutableStats().getDeceleration().unmodify(debuffId);
-								mainTarget.getMutableStats().getAcceleration().unmodify(debuffId);
-							}
-							// Explicitly repair and reignite non-permanently-disabled engine thrusters
-							ShipEngineControllerAPI ec = mainTarget.getEngineController();
-							if (ec != null) {
-								for (ShipEngineAPI engine : ec.getShipEngines()) {
-									if (!engine.isPermanentlyDisabled()) {
-										engine.repair();
-									}
-								}
-								ec.computeEffectiveStats(mainTarget == Global.getCombatEngine().getPlayerShip());
-							}
-							
-							// Explicitly repair non-permanently-disabled PD weapons
-							for (WeaponAPI w : mainTarget.getAllWeapons()) {
-								if (w.hasAIHint(AIHints.PD) || w.hasAIHint(AIHints.PD_ALSO)) {
-									if (w.isDisabled() && !w.isPermanentlyDisabled()) {
-										w.repair();
-									}
-								}
-							}
-						}
-						
-						if (mainTarget != null && mainTarget.isAlive()) {
-							Color color = getEffectColor(mainTarget);
-							color = Misc.setAlpha(color, 255);
-							mainTarget.getFluxTracker().showOverloadFloatyIfNeeded("Ship systems restored", color, 4f, true);
-						}
-						
-						Global.getCombatEngine().removePlugin(this);
-						return;
-					}
-					
-					// Agility suppression during 3.0s
-					mainTarget.getMutableStats().getMaxSpeed().modifyMult(debuffId, 0.50f);
-					mainTarget.getMutableStats().getMaxTurnRate().modifyMult(debuffId, 0.40f);
-					mainTarget.getMutableStats().getTurnAcceleration().modifyMult(debuffId, 0.40f);
-					mainTarget.getMutableStats().getDeceleration().modifyMult(debuffId, 0.50f);
-					mainTarget.getMutableStats().getAcceleration().modifyMult(debuffId, 0.50f);
-					
-					// Lock target ship system during the 3.0s duration
-					if (mainTarget.getSystem() != null && mainTarget.getSystem().getCooldownRemaining() < (DEBUFF_DURATION - elapsed)) {
-						mainTarget.getSystem().setCooldownRemaining(DEBUFF_DURATION - elapsed);
-					}
-					
-					// Disable target PD weapons for 3.0s
-					for (WeaponAPI w : mainTarget.getAllWeapons()) {
-						if (w.hasAIHint(AIHints.PD) || w.hasAIHint(AIHints.PD_ALSO)) {
-							if (!w.isDisabled()) {
-								w.disable(false);
-							}
-						}
-					}
+			// Refresh one shared controller when several pulses strike the same ship.
+			String debuffKey = DEBUFF_KEY + mainTarget.getId();
+			Object existing = Global.getCombatEngine().getCustomData().get(debuffKey);
+			if (existing instanceof InterdictionEffect) {
+				((InterdictionEffect) existing).refresh();
+			} else {
+			InterdictionEffect effect = new InterdictionEffect(mainTarget, debuffKey);
+				Global.getCombatEngine().getCustomData().put(debuffKey, effect);
+				Global.getCombatEngine().addPlugin(effect);
+			}
 
-					// Maintain HUD debuff status for player ship with vanilla interdictor icon
-					if (mainTarget == Global.getCombatEngine().getPlayerShip()) {
-						Global.getCombatEngine().maintainStatusForPlayerShip(
-							TARGET_KEY,
-							"graphics/icons/hullsys/interdictor_array.png",
-							"Ship systems interdicted",
-							"engines and navigation disrupted",
-							true
-						);
-					}
-				}
-			});
 		}
 
 		if (effectLevel > 0) {
