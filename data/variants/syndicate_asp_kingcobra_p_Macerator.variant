@@ -10,9 +10,14 @@
     "magazines",
     "turretgyros",
     "armoredweapons",
-    "missleracks"
+    "missleracks",
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ],
-  "permaMods": [],
+  "permaMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
   "quality": 0,
   "variantId": "syndicate_asp_kingcobra_p_Macerator",
   "weaponGroups": [
@@ -64,5 +69,9 @@
     "syndicate_asp_death_rattle_wing",
     "syndicate_asp_venom_wing",
     "syndicate_asp_bite_wing"
+  ],
+  "sMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ]
 }

@@ -8,9 +8,14 @@
     "targetingunit",
     "hardenedshieldemitter",
     "magazines",
-    "fluxbreakers"
+    "fluxbreakers",
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ],
-  "permaMods": [],
+  "permaMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
   "quality": 0,
   "variantId": "syndicate_asp_kingcobra_Standard",
   "weaponGroups": [
@@ -61,5 +66,9 @@
     "syndicate_asp_constrictor_wing",
     "syndicate_asp_venom_wing",
     "syndicate_asp_bite_wing"
+  ],
+  "sMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ]
 }

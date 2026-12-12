@@ -8,9 +8,14 @@
     "targetingunit",
     "hardenedshieldemitter",
     "pointdefenseai",
-    "turretgyros"
+    "turretgyros",
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ],
-  "permaMods": [],
+  "permaMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
   "quality": 0,
   "variantId": "syndicate_asp_kingcobra_p_PD",
   "weaponGroups": [
@@ -56,5 +61,9 @@
     "syndicate_asp_death_rattle_wing",
     "syndicate_asp_death_rattle_wing",
     "syndicate_asp_death_rattle_wing"
+  ],
+  "sMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ]
 }

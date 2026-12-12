@@ -7,9 +7,14 @@
   "hullMods": [
     "missleracks",
     "hardenedshieldemitter",
-    "armoredweapons"
+    "armoredweapons",
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ],
-  "permaMods": [],
+  "permaMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
   "quality": 0,
   "variantId": "syndicate_asp_hognose_p_Strike",
   "weaponGroups": [
@@ -46,5 +51,9 @@
   "wings": [
     "syndicate_asp_constrictor_wing",
     "syndicate_asp_bite_wing"
+  ],
+  "sMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ]
 }

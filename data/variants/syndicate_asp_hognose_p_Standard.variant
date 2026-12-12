@@ -6,9 +6,14 @@
   "hullId": "syndicate_asp_hognose_p",
   "hullMods": [
     "hardenedshieldemitter",
-    "turretgyros"
+    "turretgyros",
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ],
-  "permaMods": [],
+  "permaMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
   "quality": 0,
   "variantId": "syndicate_asp_hognose_p_Standard",
   "weaponGroups": [
@@ -45,5 +50,9 @@
   "wings": [
     "syndicate_asp_death_rattle_wing",
     "syndicate_asp_venom_wing"
+  ],
+  "sMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
   ]
 }
