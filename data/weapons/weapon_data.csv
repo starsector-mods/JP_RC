@@ -13,7 +13,7 @@ Stygian Drill,junk_pirates_welder,1,,7500,800,1000,,50,,,20,,,,FRAGMENTATION,,12
 Ripsaw,pack_ripsaw,0,,1500,700,,45,,3,10,,,,,KINETIC,32,,0,0.5,4,0.1,0,10,2,9,,950,,,20,,,SYSTEM,"no_drop, no_sell",,,,Anti Shield,,,,,,,,,,691901
 Ripsaw (Mini),pack_mini_ripsaw,0,,1500,550,,45,,3,10,10,,,,KINETIC,32,,0,0.5,2,0.1,0,10,2,9,,950,,,20,,,SYSTEM,"kinetic9, no_drop, no_sell",,,,Anti Shield,,,,,,,,,,
 Typewriter,syndicate_asp_typewriter,0,,1500,550,,25,,3,80,,,,,KINETIC,20,,0,0.8,6,0.05,2,8,1,15,,800,,,30,,,"SYSTEM, PD","no_drop, no_sell, pd",,,,Point Defense,,,,,,,,,,3.85
-Affenpinscher,pack_affenpinscher,,,2500,650,440,,,0,50,,6,0.3,,ENERGY,,300,0.05,0.05,0.25,0.1,,,,,10000,,,,,,,"SYSTEM, PD, ANTI_FTR","no_drop, no_sell, pd",,,,Point Defense,,,,,High-energy point-defense pulse beam.,,"%s to force guidance failure, engine flameout, and erratic tumbling on intercepted missiles.","Up to 60% chance, decreasing with missile durability",,691902
+Affenpinscher,pack_affenpinscher,,,2500,800,440,,,0,50,,6,0.3,,ENERGY,,300,0.05,0.05,0.25,0.1,,,,,10000,,,,,,,"SYSTEM, PD, ANTI_FTR","no_drop, no_sell, pd",,,,Point Defense,,,,,High-energy point-defense pulse beam.,,"%s to force guidance failure, engine flameout, and erratic tumbling on intercepted missiles.","Up to 60% chance, decreasing with missile durability",,691902
 Swarmer SRM Launcher,pack_swarmer_gunship,0,,250,1000,,75,,5,50,4,,,,HIGH_EXPLOSIVE,0,,0,5,2,0.2,0,0,0,0,,300,100,5,50,,,"ANTI_FTR, DO_NOT_AIM, DO_NOT_CONSERVE, SYSTEM","utility8, missile0, no_drop, no_sell",,,,,,,,,,,,,,10
 Light Assault Gun,pack_lightag,1,,300,600,,40,,3,40,5,,,,HIGH_EXPLOSIVE,40,,0,0.25,1,,0,10,2,10,,800,,,30,,,"PD, PD_ALSO, SYSTEM","he6, pd, no_drop, no_sell",,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
