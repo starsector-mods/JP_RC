@@ -66,19 +66,16 @@
 		"fighters":[
 		]},
 	"knownWeapons":{
-		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "hightech_bp", "junk_pirates_junk_bp", "junk_pirates_junkprime_bp"],
+		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "junk_pirates_junk_bp", "junk_pirates_junkprime_bp"],
 		"weapons":[
 			"railgun",
 			"dualflak",
 			"heavymauler",
 			"hveldriver",
-			"gauss",
-			"mjolnir",
 			"sabotpod",
-			"phasecl",
 			"cyclone",
-			"hurricane",
-			"junk_pirates_grapeshot"]},
+			"junk_pirates_grapeshot"
+		]},
 	"priorityWeapons":{
 		"tags":["junk_pirates_junk_bp", "junk_pirates_junkprime_bp"],
 		"weapons":[

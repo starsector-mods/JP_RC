@@ -30,10 +30,10 @@ public class PackTriOverchargeStats extends BaseShipSystemScript {
     // 1. Tripartite Firepower
     public static final float ROF_BONUS_PERCENT = 20f;
     public static final float MISSILE_ROF_PERCENT = 20f;
-    public static final float WEAPON_FLUX_REDUCTION = 25f;
+    public static final float WEAPON_FLUX_REDUCTION = 10f;
 
     // 2. Thermal Shunt
-    public static final float DISSIPATION_BONUS_PERCENT = 40f;
+    public static final float DISSIPATION_BONUS_PERCENT = 20f;
 
     // 3. Mobility & Agility
     public static final float SPEED_BONUS_PERCENT = 15f;

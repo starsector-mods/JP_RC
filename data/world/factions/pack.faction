@@ -86,32 +86,24 @@
 		"fighters":[
 		]},
 	"knownWeapons":{
-		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "hightech_bp", "junk_pirates_pack_bp", "junk_pirates_packprime_bp"],
+		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "junk_pirates_pack_bp", "junk_pirates_packprime_bp"],
 		"weapons":[
 			"railgun",
+			"heavyac",
 			"heavymauler",
 			"hveldriver",
 			"gauss",
-			"mjolnir",
+			"mark9",
 			"sabotpod",
-			"phasecl",
 			"cyclone",
-			"hurricane",
 			"squall",
 			"locust",
 			"pdburst",
-			"amblaster",
-			"phasebeam",
-			"heavyblaster",
-			"heavyburst",
-			"ionpulser",
-			"ionbeam",
-			"plasma",
-			"guardian"]},
-	"priorityWeapons":{
-		"tags":[],
-		"weapons":[
+			"ionpulser"
 		]},
+	"priorityWeapons":{
+		"tags":["junk_pirates_pack_bp", "junk_pirates_packprime_bp"],
+		"weapons":["railgun", "heavyac", "heavymauler", "mark9", "squall"]},
 	"knownHullMods":{
 		"tags":["base_bp"],
 		"hullMods":[

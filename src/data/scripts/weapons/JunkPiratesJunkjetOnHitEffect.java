@@ -16,7 +16,10 @@ import data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin;
 import static data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin.EMP_ARC_RANGE;
 import static data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin.log;
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.combat.CombatUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -80,10 +83,19 @@ public class JunkPiratesJunkjetOnHitEffect implements OnHitEffectPlugin {
 
                     // consume previously existing chaff particles for bonus arcs
                     List<MissileAPI> missiles = CombatUtils.getMissilesWithinRange(target.getLocation(), target.getCollisionRadius() + EMP_ARC_RANGE);
+                    List<MissileAPI> nearbyChaff = new ArrayList<>();
                     for (MissileAPI missile : missiles) {
-                        if (missile.getOwner() == ship.getOwner() && JunkPiratesElectroChaffAndJunkjetPlugin.getChaff().contains(missile) && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
-                            JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(missile, target, true);
+                        if (missile.getOwner() == ship.getOwner() && engine.isEntityInPlay(missile)
+                                && JunkPiratesElectroChaffAndJunkjetPlugin.getChaff().contains(missile)
+                                && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
+                            nearbyChaff.add(missile);
                         }
+                    }
+                    nearbyChaff.sort(Comparator.comparingDouble(missile ->
+                            MathUtils.getDistanceSquared(missile.getLocation(), target.getLocation())));
+                    int consumeCount = (int) Math.ceil(nearbyChaff.size() * 0.75);
+                    for (int i = 0; i < consumeCount; i++) {
+                        JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(nearbyChaff.get(i), target, true);
                     }
                 }
             }

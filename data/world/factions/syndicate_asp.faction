@@ -49,18 +49,12 @@
 			"syndicate_asp_death_rattle_wing"
 		]},
 	"knownWeapons":{
-		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "hightech_bp", "junk_pirates_asp_bp"],
+		"tags":["base_bp", "midline_bp", "missile_bp", "hightech_bp", "junk_pirates_asp_bp"],
 		"weapons":[
 			"railgun",
-			"heavymauler",
 			"hveldriver",
-			"gauss",
-			"mjolnir",
 			"sabotpod",
 			"phasecl",
-			"cyclone",
-			"hurricane",
-			"squall",
 			"locust",
 			"pdburst",
 			"amblaster",
@@ -70,11 +64,11 @@
 			"ionpulser",
 			"ionbeam",
 			"plasma",
-			"guardian"]},
-	"priorityWeapons":{
-		"tags":[],
-		"weapons":[
+			"guardian"
 		]},
+	"priorityWeapons":{
+		"tags":["junk_pirates_asp_bp"],
+		"weapons":["irpulse", "pulselaser", "ionbeam", "heavyblaster", "sabotpod"]},
 	"knownHullMods":{
 		"tags":["base_bp"],
 		"hullMods":[
