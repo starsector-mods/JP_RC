@@ -44,13 +44,22 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
             boolean shieldHit = targetShip.getShield() != null && targetShip.getShield().isOn()
                     && targetShip.getShield().isWithinArc(beam.getTo());
 
-            if (!shieldHit) {
+            if (!shieldHit && !targetShip.isHulk()) {
+                // Chaff reacts to an exposed hit independently of the beam's random arc.
+                for (MissileAPI missile : JunkPiratesElectroChaffAndJunkjetPlugin.getChaff()) {
+                    if (beam.getSource() != null && missile.getOwner() == beam.getSource().getOwner()
+                            && engine.isEntityInPlay(missile)
+                            && MathUtils.isWithinRange(missile.getLocation(), target.getLocation(), target.getCollisionRadius() + CHAFF_SEARCH_RANGE)
+                            && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
+                        JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(missile, target, false);
+                    }
+                }
                 // Advance in combat time while the beam is actually hitting exposed armor or hull.
                 fireInterval.advance(amount);
 
                 // trigger every <interval> seconds
                 // don't trigger if we're hitting a hulk (don't wanna waste chaff)
-                if (fireInterval.intervalElapsed() && !targetShip.isHulk() && Math.random() < critChance) {
+                if (fireInterval.intervalElapsed() && Math.random() < critChance) {
                     // spawn own pathetic arc
                     Vector2f dir = Vector2f.sub(beam.getTo(), beam.getFrom(), new Vector2f());
                     if (dir.lengthSquared() > 0) {
@@ -71,18 +80,6 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
                             beam.getFringeColor(),
                             beam.getCoreColor());
 
-                    // consume previously existing chaff particles for bonus arcs
-                    if (JP_DEBUG) {
-                        log.info("electrobeam hit nonhulk ship, triggering chaff");
-                    }
-                    for (MissileAPI missile : JunkPiratesElectroChaffAndJunkjetPlugin.getChaff()) {
-                        if (beam.getSource() != null && missile.getOwner() == beam.getSource().getOwner()
-                                && engine.isEntityInPlay(missile)
-                                && MathUtils.isWithinRange(missile.getLocation(), target.getLocation(), target.getCollisionRadius() + CHAFF_SEARCH_RANGE)
-                                && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
-                            JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(missile, target, false);
-                        }
-                    }
                 }
             }
         }
