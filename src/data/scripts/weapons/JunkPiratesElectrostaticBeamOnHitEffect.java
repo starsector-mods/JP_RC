@@ -10,6 +10,9 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import static data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin.JP_DEBUG;
 import data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import org.lazywizard.lazylib.MathUtils;
 import static data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin.log;
 import org.lwjgl.util.vector.Vector2f;
@@ -21,9 +24,13 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
     private static final float CHAFF_SEARCH_RANGE = 600f;
 
     private IntervalUtil fireInterval = null;
+    private boolean chaffConsumedThisPulse = false;
 
     public void advance(float amount, CombatEngineAPI engine, BeamAPI beam) {
         CombatEntityAPI target = beam.getDamageTarget();
+        if (beam.getBrightness() < 1f) {
+            chaffConsumedThisPulse = false;
+        }
 
         // initialize crit stuff
         float burstLength = beam.getWeapon().getSpec().getDerivedStats().getBurstFireDuration();
@@ -46,13 +53,23 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
 
             if (!shieldHit && !targetShip.isHulk()) {
                 // Chaff reacts to an exposed hit independently of the beam's random arc.
-                for (MissileAPI missile : JunkPiratesElectroChaffAndJunkjetPlugin.getChaff()) {
-                    if (beam.getSource() != null && missile.getOwner() == beam.getSource().getOwner()
-                            && engine.isEntityInPlay(missile)
-                            && MathUtils.isWithinRange(missile.getLocation(), target.getLocation(), target.getCollisionRadius() + CHAFF_SEARCH_RANGE)
-                            && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
-                        JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(missile, target, false);
+                List<MissileAPI> nearbyChaff = new ArrayList<>();
+                if (!chaffConsumedThisPulse) {
+                    for (MissileAPI missile : JunkPiratesElectroChaffAndJunkjetPlugin.getChaff()) {
+                        if (beam.getSource() != null && missile.getOwner() == beam.getSource().getOwner()
+                                && engine.isEntityInPlay(missile)
+                                && MathUtils.isWithinRange(missile.getLocation(), target.getLocation(), target.getCollisionRadius() + CHAFF_SEARCH_RANGE)
+                                && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
+                            nearbyChaff.add(missile);
+                        }
                     }
+                    nearbyChaff.sort(Comparator.comparingDouble(missile ->
+                            MathUtils.getDistanceSquared(missile.getLocation(), target.getLocation())));
+                    int consumeCount = (int) Math.ceil(nearbyChaff.size() * 0.75);
+                    for (int i = 0; i < consumeCount; i++) {
+                        JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(nearbyChaff.get(i), target, false);
+                    }
+                    chaffConsumedThisPulse = consumeCount > 0;
                 }
                 // Advance in combat time while the beam is actually hitting exposed armor or hull.
                 fireInterval.advance(amount);
