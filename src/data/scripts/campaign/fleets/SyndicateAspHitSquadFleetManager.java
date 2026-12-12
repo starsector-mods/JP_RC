@@ -56,9 +56,17 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
     }
     
     public IntervalUtil getTracker() {
+        float frequency = Math.max(0.01f, junkPiratesFleetFrequencyModifier);
+        float interval = Global.getSettings().getFloat("averagePatrolSpawnInterval");
+        float min = interval * 0.5f / frequency;
+        float max = interval * 0.75f / frequency;
         if (tracker == null) {
-            float interval = Global.getSettings().getFloat("averagePatrolSpawnInterval");
-            tracker = new IntervalUtil(interval * 0.5f / junkPiratesFleetFrequencyModifier, interval * .75f / junkPiratesFleetFrequencyModifier);
+            tracker = new IntervalUtil(min, max);
+        } else if (Math.abs(tracker.getMinInterval() - min) > 0.0001f || Math.abs(tracker.getMaxInterval() - max) > 0.0001f) {
+            float duration = tracker.getIntervalDuration();
+            float progress = duration > 0f ? Math.min(1f, tracker.getElapsed() / duration) : 0f;
+            tracker.setInterval(min, max);
+            tracker.setElapsed(progress * tracker.getIntervalDuration());
         }
         return tracker;
     }
@@ -153,8 +161,9 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
     protected int getMaxFleets() {
         int numMarkets = 0; for(com.fs.starfarer.api.campaign.econ.MarketAPI m : Global.getSector().getEconomy().getMarketsCopy()) { if("syndicate_asp".equals(m.getFactionId())) numMarkets++; }
         if (numMarkets == 0) return 0;
-        int maxBasedOnMarket = (int) ( numMarkets * junkPiratesMaxFleetModifier / 6 ); //numMarkets * 2 is vanilla equivalent for Economy fleets. We want to be well below this.
-        return Math.max(3, maxBasedOnMarket ); // probably want to externalise this in mendoncaModSettings? 3, or more in huge world
+        if (junkPiratesMaxFleetModifier <= 0f) return 0;
+        int baseCap = Math.max(3, numMarkets / 6);
+        return Math.max(1, Math.round(baseCap * junkPiratesMaxFleetModifier));
     }
     
     protected void addHitFleetIfPossible() {

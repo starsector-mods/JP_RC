@@ -167,8 +167,8 @@ public final class SyndicateAspCourierFleetAssignmentAI implements EveryFrameScr
                 if ("vip".equals(data.mission)) {
                     data.addDeliver(Commodities.LOBSTER, (int) tier * 5);
                     data.addDeliver(Commodities.LUXURY_GOODS, (int) tier * 10);
-                    if (isExerelin) { // Nex is enabled and we can stick a VIP in the cargo hold
-                            data.addDeliver("agent", (int) tier);
+                    data.addDeliver(Commodities.CREW, (int) tier * 5);
+                    if (isExerelin) { // VIP passengers are represented by crew in all configurations
                             float creds = (float) Math.random() * 3 + tier;
                             data.addDeliver("syndicate_asp_credit_chip", Math.max(1, (int) (tier * 2)));
                     } else {

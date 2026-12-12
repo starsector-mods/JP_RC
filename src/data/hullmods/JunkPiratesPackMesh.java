@@ -155,6 +155,8 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                         HashMap<String, Integer> friendly_frigates = new HashMap<String, Integer>();
                         HashMap<String, Integer> friendly_destroyers = new HashMap<String, Integer>();
                         HashMap<String, Integer> friendly_cruisers = new HashMap<String, Integer>();
+                        java.util.Set<String> uniqueHulls = new java.util.HashSet<>();
+                        int meshShips = 0;
 
                         friendly_frigates.clear();
                         friendly_destroyers.clear();
@@ -169,8 +171,11 @@ public class JunkPiratesPackMesh extends BaseHullMod {
 //                        float damage_malus = 0f;                    
 
                         for (ShipAPI woof : Global.getCombatEngine().getShips()) {
-                            if (woof != null && woof.isAlive() && woof.getOwner() == ship.getOwner() && woof != ship
+                            if (woof != null && woof.isAlive() && !woof.isHulk() && woof.getOwner() == ship.getOwner()
+                                    && !woof.isFighter() && woof.getHullSpec() != null
                                     && woof.getVariant() != null && woof.getVariant().hasHullMod("pack_mesh")) {
+                                meshShips++;
+                                uniqueHulls.add(woof.getHullSpec().getHullName());
                                 if (woof.isFrigate()) {
                                     String hullKey = woof.getHullSpec().getHullName();
                                     if (friendly_frigates.containsKey(hullKey)) {
@@ -200,11 +205,11 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                             }
                         }
 
-                        range_bonus = friendly_frigates.size();
-                        damage_bonus = friendly_destroyers.size();
-                        speed_bonus = friendly_cruisers.size();
+                        range_bonus = meshShips > 1 ? friendly_frigates.size() : 0f;
+                        damage_bonus = meshShips > 1 ? friendly_destroyers.size() : 0f;
+                        speed_bonus = meshShips > 1 ? friendly_cruisers.size() : 0f;
                         
-                        float total_other_friendly_ships = range_bonus + damage_bonus + speed_bonus;
+                        float total_other_friendly_ships = meshShips > 1 ? uniqueHulls.size() : 0f;
                         
                         if ( total_other_friendly_ships >= 1 ) {
                             packMeshCombatData.put("meshActive" + ship.getId(), true);
@@ -268,11 +273,11 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                     packMeshCombatData.put("bonusONE" + ship.getId(), false);
                     packMeshCombatData.put("bonusTWO" + ship.getId(), false);
 
-                    if (total_other_friendly_ships >= 4) {
+                    if (total_other_friendly_ships >= 5) {
                         packMeshCombatData.put("bonusONE" + ship.getId(), true);
                     }
 
-                    if (total_other_friendly_ships >= 9) {
+                    if (total_other_friendly_ships >= 10) {
                         packMeshCombatData.put("bonusTWO" + ship.getId(), true);
                     }
                     
@@ -301,7 +306,6 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                     stats.getAcceleration().modifyMult(id, TOTAL_SPEED_BOOST / 100);
                     stats.getDeceleration().modifyMult(id, TOTAL_SPEED_BOOST / 100);
                     stats.getBallisticWeaponRangeBonus().modifyPercent(id, range_bonus * RANGE_BONUS_MULT);
-                    stats.getBeamWeaponRangeBonus().modifyPercent(id, range_bonus * RANGE_BONUS_MULT);
                     stats.getEnergyWeaponRangeBonus().modifyPercent(id, range_bonus * RANGE_BONUS_MULT);
 //                    stats.getBeamWeaponDamageMult().modifyMult(id, TOTAL_DAMAGE_MULT / 100);
 //                    stats.getBallisticWeaponDamageMult().modifyMult(id, TOTAL_DAMAGE_MULT / 100);

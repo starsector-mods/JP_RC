@@ -96,6 +96,8 @@
   "style": "HIGH_TECH",
   "viewOffset": 0,
   "weaponSlots": [
+    {"id": "CHAFF_SYS_1", "type": "SYSTEM", "size": "SMALL", "mount": "HIDDEN", "angle": 220, "arc": 20, "locations": [-48, -30]},
+    {"id": "CHAFF_SYS_2", "type": "SYSTEM", "size": "SMALL", "mount": "HIDDEN", "angle": 140, "arc": 20, "locations": [-48, 30]},
     {
       "angle": 0,
       "arc": 5.01,

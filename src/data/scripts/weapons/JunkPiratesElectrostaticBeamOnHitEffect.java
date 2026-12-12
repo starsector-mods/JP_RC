@@ -44,7 +44,8 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
         // don't trigger on hits to things that aren't ships, or hits to shield
         if (target instanceof ShipAPI && beam.getBrightness() >= 1f) {
             ShipAPI targetShip = (ShipAPI) target;
-            boolean shieldHit = targetShip.getShield() != null && targetShip.getShield().isWithinArc(beam.getTo());
+            boolean shieldHit = targetShip.getShield() != null && targetShip.getShield().isOn()
+                    && targetShip.getShield().isWithinArc(beam.getTo());
 
             if (!shieldHit) {
                 // needed because when the ship is in fast-time, dpsDuration will not be reset every frame as it should be
@@ -84,7 +85,8 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
                     }
                     List<MissileAPI> missiles = CombatUtils.getMissilesWithinRange(target.getLocation(), target.getCollisionRadius() + EMP_ARC_RANGE);
                     for (MissileAPI missile : missiles) {
-                        if (JunkPiratesElectroChaffAndJunkjetPlugin.getChaff().contains(missile) && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
+                        if (beam.getSource() != null && missile.getOwner() == beam.getSource().getOwner()
+                                && JunkPiratesElectroChaffAndJunkjetPlugin.getChaff().contains(missile) && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
                             JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(missile, target, false);
                         }
                     }

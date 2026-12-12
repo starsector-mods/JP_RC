@@ -229,6 +229,13 @@ public class JunkPiratesLostTechSalvageGen extends BaseCommandPlugin {
 				//fParams.allowEmptyFleet = true;
 				
 				CampaignFleetAPI defenders = FleetFactoryV3.createFleet(fParams);
+				if (defenders == null) {
+					defenders = FleetFactoryV3.createEmptyFleet(factionId, FleetTypes.PATROL_SMALL, null);
+				}
+				if (defenders == null || defenders.getFleetData() == null) {
+					memory.set("$hasDefenders", false, 0);
+					return false;
+				}
                                 defenders.getFleetData().clear();
                                 com.fs.starfarer.api.fleet.FleetMemberAPI spinerette = defenders.getFleetData().addFleetMember("junk_pirates_spinerette_base_Standard");
                                 if (spinerette != null) {

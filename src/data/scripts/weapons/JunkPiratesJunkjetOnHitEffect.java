@@ -81,7 +81,7 @@ public class JunkPiratesJunkjetOnHitEffect implements OnHitEffectPlugin {
                     // consume previously existing chaff particles for bonus arcs
                     List<MissileAPI> missiles = CombatUtils.getMissilesWithinRange(target.getLocation(), target.getCollisionRadius() + EMP_ARC_RANGE);
                     for (MissileAPI missile : missiles) {
-                        if (JunkPiratesElectroChaffAndJunkjetPlugin.getChaff().contains(missile) && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
+                        if (missile.getOwner() == ship.getOwner() && JunkPiratesElectroChaffAndJunkjetPlugin.getChaff().contains(missile) && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
                             JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(missile, target, true);
                         }
                     }

@@ -33,7 +33,7 @@ public class JunkPiratesKrakenRetreatSystem extends BaseShipSystemScript {
     private float timestamp = 0f;
     public static final float TIME_BETWEEN_FLARES = 0.12f;
     public static final int MAX_FLARES = 8;
-    public static final int CHAFF_PER_BURST = 3;
+    public static final int CHAFF_PER_BURST = 5;
     public static final String ELECTRO_FLARE_WEAPON_ID = "junk_pirates_electrochafflauncher";
     private static final Set<String> FLARE_SLOT_IDS = new HashSet<>(8);
     public static final Color EXPLOSION_COLOR_RED = new Color(255, 60, 40, 200);
