@@ -10,9 +10,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import static data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin.JP_DEBUG;
 import data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin;
-import java.util.List;
-import org.lazywizard.lazylib.combat.CombatUtils;
-import static data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin.EMP_ARC_RANGE;
+import org.lazywizard.lazylib.MathUtils;
 import static data.scripts.plugins.JunkPiratesElectroChaffAndJunkjetPlugin.log;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -20,10 +18,9 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
 
     // amount to reduce burst length by for calculating crit interval, and increase it by for calculating crit chance
     private static final float TIME_MOD = 0.05f;
+    private static final float CHAFF_SEARCH_RANGE = 600f;
 
     private IntervalUtil fireInterval = null;
-
-    private boolean wasZero = true;
 
     public void advance(float amount, CombatEngineAPI engine, BeamAPI beam) {
         CombatEntityAPI target = beam.getDamageTarget();
@@ -48,13 +45,8 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
                     && targetShip.getShield().isWithinArc(beam.getTo());
 
             if (!shieldHit) {
-                // needed because when the ship is in fast-time, dpsDuration will not be reset every frame as it should be
-                float dur = beam.getDamage().getDpsDuration();
-                if (!wasZero) {
-                    dur = 0;
-                }
-                wasZero = beam.getDamage().getDpsDuration() <= 0;
-                fireInterval.advance(dur);
+                // Advance in combat time while the beam is actually hitting exposed armor or hull.
+                fireInterval.advance(amount);
 
                 // trigger every <interval> seconds
                 // don't trigger if we're hitting a hulk (don't wanna waste chaff)
@@ -83,10 +75,11 @@ public class JunkPiratesElectrostaticBeamOnHitEffect implements BeamEffectPlugin
                     if (JP_DEBUG) {
                         log.info("electrobeam hit nonhulk ship, triggering chaff");
                     }
-                    List<MissileAPI> missiles = CombatUtils.getMissilesWithinRange(target.getLocation(), target.getCollisionRadius() + EMP_ARC_RANGE);
-                    for (MissileAPI missile : missiles) {
+                    for (MissileAPI missile : JunkPiratesElectroChaffAndJunkjetPlugin.getChaff()) {
                         if (beam.getSource() != null && missile.getOwner() == beam.getSource().getOwner()
-                                && JunkPiratesElectroChaffAndJunkjetPlugin.getChaff().contains(missile) && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
+                                && engine.isEntityInPlay(missile)
+                                && MathUtils.isWithinRange(missile.getLocation(), target.getLocation(), target.getCollisionRadius() + CHAFF_SEARCH_RANGE)
+                                && !JunkPiratesElectroChaffAndJunkjetPlugin.getChaffSpent().contains(missile)) {
                             JunkPiratesElectroChaffAndJunkjetPlugin.expendChaff(missile, target, false);
                         }
                     }
