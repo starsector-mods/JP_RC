@@ -18,7 +18,7 @@ public class JunkPiratesHeavyBurstJets extends BaseShipSystemScript {
     public static final float TIME_BETWEEN_FLARES = 0.25f;
     public static final int MAX_FLARES = 9;
     public static final String ELECTRO_FLARE_WEAPON_ID = "junk_pirates_electrochafflauncher";
-    public static final float SPEED_BONUS = 40f;
+    public static final float SPEED_BONUS = 35f;
     public static final float ACCEL_BONUS = 200f;
     public static final float DECEL_BONUS = 100f;
     public static final float TURN_ACCEL_BONUS = 80f;

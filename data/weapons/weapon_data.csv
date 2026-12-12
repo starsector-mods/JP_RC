@@ -23,7 +23,7 @@ Plan-D,junk_pirates_bangpod,1,,200,1400,,1300,250,200,10,2,1,,,HIGH_EXPLOSIVE,0,
 Mag Bomb,pack_torp,0,,400,1100,,1100,300,200,10,2,1,,,HIGH_EXPLOSIVE,0,,0,5,1,,0,0,0,0,,200,400,4,500,,,"STRIKE, SYSTEM","strike8, rocket3",,,,Torpedo,Medium,None,,,,,,,TRUE,63
 Mini Vulcan Cannon,pack_mini_vulcan,0,,0,250,,25,,1,75,2,,,,FRAGMENTATION,1,,0,1.05,20,0.05,0,15,1,15,,800,,,10,,,"PD, SYSTEM","pd5, SR, no_drop, no_sell",,,,,,,,,,,,,,64
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Electrostatic Chaff Dispenser,junk_pirates_electrochafflauncher,,,,400,,10,100,,,,,0,,ENERGY,0,0,0,0.1,5,0.1,60,60,0,0,,50,150,18,1,,,SYSTEM,,,,,,,,,,,,,,,ZZ System
+Electrostatic Chaff Dispenser,junk_pirates_electrochafflauncher,,,,400,,10,100,,,,,0,,ENERGY,0,0,0,0.1,1,0.1,60,60,0,0,,50,150,18,1,,,SYSTEM,,,,,,,,,,,,,,,ZZ System
 Electrostatic Chaff Dispenser,junk_pirates_electrochafflauncher_copy,,,,400,,10,100,,,,,0,,ENERGY,0,0,0,0.1,5,0.1,60,60,0,0,,50,150,18,1,,,SYSTEM,,,,,,,,,,,,,,,ZZ Copy System
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Electrostatic Shock Beam,junk_pirates_electrobeam,2,,1000,1000,166,,78,45,20,9,8,0.35,1,ENERGY,,190,0.1,0.1,0.25,0.1,,,,,6000,,,,,,,FIRE_WHEN_INEFFICIENT,"beam13, LR, junk_pirates_junkprime_bp",,Junk Pirates,,Suppression,,,,,"Hits on hull or armor occasionally arc to weapons and engines, dealing extra EMP and energy damage and consuming nearby %s for additional arcs.",Electrostatic Chaff,,,,5 Medium Energy

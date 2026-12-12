@@ -71,6 +71,7 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
     private static HashMap<WeaponAPI, WeightedRandomPicker<Integer>> CHAFF_SPAWN_ROLLERS = new HashMap<>();
     private static Set<MissileAPI> CHAFF = new HashSet<>();
     private static Set<MissileAPI> CHAFF_SPENT = new HashSet<>();
+    private static final HashMap<ShipAPI, Float> LAST_LAUNCHER_BURST = new HashMap<>();
 
     @Override
     public void init(CombatEngineAPI engine) {
@@ -78,6 +79,7 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
         CHAFF_SPAWN_ROLLERS.clear();
         CHAFF.clear();
         CHAFF_SPENT.clear();
+        LAST_LAUNCHER_BURST.clear();
         this.engine = engine;
     }
 
@@ -136,9 +138,20 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                 if (ELECTROCHAFF_PROJ_BASE_ID.equals(proj.getProjectileSpecId())) {
 
                     engine.removeEntity(proj);
-                    CombatEntityAPI spawned = engine.spawnProjectile(source, weapon, ELECTROCHAFF_LAUNCHER_ID, loc, angle, shipVelocity);
-                    if (spawned instanceof MissileAPI) {
-                        CHAFF.add((MissileAPI) spawned);
+                    int count = 1;
+                    if (weapon != null && source != null) {
+                        float now = engine.getTotalElapsedTime(false);
+                        Float last = LAST_LAUNCHER_BURST.get(source);
+                        if (last != null && now - last < 0.25f) continue;
+                        LAST_LAUNCHER_BURST.put(source, now);
+                        count = MathUtils.getRandomNumberInRange(6, 9);
+                    }
+                    for (int n = 0; n < count; n++) {
+                        float spreadAngle = count > 1 ? angle + MathUtils.getRandomNumberInRange(-30f, 30f) : angle;
+                        CombatEntityAPI spawned = engine.spawnProjectile(source, weapon, ELECTROCHAFF_LAUNCHER_ID, loc, spreadAngle, shipVelocity);
+                        if (spawned instanceof MissileAPI) {
+                            CHAFF.add((MissileAPI) spawned);
+                        }
                     }
 
                     if (JP_DEBUG) {
