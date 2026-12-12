@@ -12,7 +12,7 @@ Faction weapon pools now have clearer preferences: Junk Pirates and P.A.C.K. no 
 
 1. **Scrap weapons:** The rack and pod retain 48 missiles at 200 nominal damage each. The medium pod now has a six-second chargedown rather than the rack's eight seconds. Both the Shock Beam and qualifying EMP Scrapjets consume 75% of eligible nearby chaff, rounded up; the beam does so once per full-brightness pulse. Live combat must establish whether the pod's faster cycle justifies its larger slot and OP cost and whether the chaff effects are visually and tactically balanced.
 2. **Faction weapon pools:** Junk Pirates retain low-tech, midline, missile, base, and faction-specific blueprint access. P.A.C.K. has the same broad categories with its own faction tags and explicit ballistic and missile priorities. ASP retains base, midline, missile, high-tech and faction access, with energy and support priorities. These describe configuration, not guaranteed generated loadouts or exclusive player access.
-3. **P.A.C.K. stacking:** Triforce Overdrive now grants 20% flux dissipation and 10% weapon flux reduction at full effect, down from 40% and 25%. Its firing, handling, mobility and drone bonuses remain. Mesh and Alpha Call still provide complementary fleet bonuses. Test all three together before concluding the stacking problem is solved.
+3. **P.A.C.K. stacking:** Mesh provides formation mobility, shield and range bonuses and increases fighter fire rate by 10%; Alpha Call provides 10% ballistic and energy damage to up to ten ships including its source, excludes fighters, and disrupts a quarry; Triforce Overdrive provides weapon fire rate, weapon handling and flux bonuses. Multiple Alpha Calls use the strongest damage bonus rather than stacking. Test their combined combat effect in live battles.
 4. **Overclocked descriptions:** The text now attributes maintenance and readiness penalties to the hullmod and explains that other hull refit changes supply any performance differences. The scripts did not receive new combat bonuses.
 5. **Carrier and prototype identities:** Junk Pirates' improvised wings, P.A.C.K.'s screen and strike craft, and ASP's interceptor and support wings remain unchanged. Orca, Turbot, Kraken, The Reaper, Bulldog and King Cobra variants also remain unchanged pending live comparison of their strengths, costs and counterplay.
 6. **Presentation and performance:** Plug Jets emit four particles per configured engine location, which can scale sharply with decorative slots. Test large fleets and check current CSV and scripts rather than using historical changelog values.
@@ -143,10 +143,10 @@ The inventory below lists repository rows. Built-in or hidden equipment is inclu
 - **junk_pirates_cleat_wing** — Role: BOMBER; Craft: 2; OP: 8; Refit: 15; Variant weapons: junk_pirates_bangpod, junk_pirates_scatterpd.
 - **junk_pirates_spike_wing** — Role: FIGHTER; Craft: 3; OP: 7; Refit: 15; Variant weapons: lightmortar, pack_mini_vulcan, swarmer_fighter.
 - **junk_pirates_splinter_wing** — Role: INTERCEPTOR; Craft: 4; OP: 8; Refit: 15; Variant weapons: pack_mini_vulcan, pack_mini_vulcan, lightmortar.
-- **syndicate_asp_constrictor_wing** — Role: FIGHTER; Craft: 2; OP: 12; Refit: 15; Variant weapons: swarmer_fighter, swarmer_fighter, pack_mini_vulcan, irpulse.
-- **syndicate_asp_venom_wing** — Role: INTERCEPTOR; Craft: 3; OP: 8; Refit: 10; Variant weapons: swarmer_fighter, syndicate_asp_taclaser_f, syndicate_asp_taclaser_f.
-- **syndicate_asp_bite_wing** — Role: INTERCEPTOR; Craft: 4; OP: 8; Refit: 9; Variant weapons: lrpdlaser.
-- **syndicate_asp_death_rattle_wing** — Role: SUPPORT; Craft: 2; OP: 12; Refit: 15; Variant weapons: flak, pdlaser.
+- **syndicate_asp_constrictor_wing** — Role: FIGHTER; Craft: 2; OP: 10; Refit: 12; Variant weapons: swarmer_fighter, swarmer_fighter, pack_mini_vulcan, irpulse.
+- **syndicate_asp_venom_wing** — Role: INTERCEPTOR; Craft: 3; OP: 8; Refit: 8; Variant weapons: swarmer_fighter, syndicate_asp_taclaser_f, syndicate_asp_taclaser_f.
+- **syndicate_asp_bite_wing** — Role: INTERCEPTOR; Craft: 4; OP: 8; Refit: 7; Variant weapons: lrpdlaser.
+- **syndicate_asp_death_rattle_wing** — Role: SUPPORT; Craft: 2; OP: 10; Refit: 12; Variant weapons: flak, pdlaser.
 - **junk_pirates_phase_drone** — Role: INTERCEPTOR; Craft: 3; OP: 0; Refit: 5; Variant weapons: junk_pirates_ioncannon_fighter.
 - **pack_drone_ion** — Role: FIGHTER; Craft: 1; OP: 0; Refit: 20; Variant weapons: ioncannon.
 - **junk_pirates_tnt_drone** — Role: FIGHTER; Craft: 5; OP: 0; Refit: 10; Variant weapons: lightag.

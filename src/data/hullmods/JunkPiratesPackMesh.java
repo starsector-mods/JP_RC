@@ -17,6 +17,11 @@ import java.util.Map;
  * @author paul
  */
 public class JunkPiratesPackMesh extends BaseHullMod {
+
+        private static String hullClassKey(ShipAPI ship) {
+            String baseId = ship.getHullSpec().getBaseHullId();
+            return baseId != null && !baseId.isEmpty() ? baseId : ship.getHullSpec().getHullId();
+        }
         
         public static final float UPDATE_FREQUENCY_MINOR = 0.6f;
         public static final float UPDATE_FREQUENCY_MAJOR = 3.6f;
@@ -27,8 +32,6 @@ public class JunkPiratesPackMesh extends BaseHullMod {
         private static final float RANGE_BONUS_MULT = 3f;
         private static final float DAMAGE_BONUS_MULT = 4f;
         
-        private static final float WEAPON_FLUX_MULT = 10f; // this is weapon flux cost reduction pc
-        private static final float SHIP_FLUX_MULT = 10f; // this is flux / cap increase pc
         
 //        private static final float SPEED_MALUS_MULT = 10f;
 //        private static final float RANGE_MALUS_MULT = 4f;
@@ -41,14 +44,11 @@ public class JunkPiratesPackMesh extends BaseHullMod {
         public static String PM_NAME = "PACK Mesh";
              
         public static final float SMOD_SPEED_BONUS = 5f;
-        public static final float SMOD_FLUX_COST_BONUS = 5f;
 
         @Override
         public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
 		if (isSMod(stats)) {
 			stats.getMaxSpeed().modifyPercent(id, SMOD_SPEED_BONUS);
-			stats.getBallisticWeaponFluxCostMod().modifyMult(id, (100f - SMOD_FLUX_COST_BONUS) / 100f);
-			stats.getEnergyWeaponFluxCostMod().modifyMult(id, (100f - SMOD_FLUX_COST_BONUS) / 100f);
 		}
 	}
 
@@ -57,15 +57,13 @@ public class JunkPiratesPackMesh extends BaseHullMod {
 		if (index == 0) return "" + (int) RANGE_BONUS_MULT + "%";
 		if (index == 1) return "" + (int) DAMAGE_BONUS_MULT + "%";
 		if (index == 2) return "" + (int) SPEED_BONUS_MULT + "%";
-		if (index == 3) return "" + (int) WEAPON_FLUX_MULT + "%";
-		if (index == 4) return "" + (int) SHIP_FLUX_MULT + "%";
+		if (index == 3) return "" + (int) PackMeshFighterPlugin.FIRE_RATE_BONUS + "%";
 		return null;
 	}
 
 	@Override
 	public String getSModDescriptionParam(int index, HullSize hullSize) {
 		if (index == 0) return "" + (int) SMOD_SPEED_BONUS + "%";
-		if (index == 1) return "" + (int) SMOD_FLUX_COST_BONUS + "%";
 		return null;
 	}
 
@@ -79,6 +77,11 @@ public class JunkPiratesPackMesh extends BaseHullMod {
             
 //            super.advanceInCombat(ship, amount);
             Map<String, Object> packMeshCombatData = Global.getCombatEngine().getCustomData();
+            if (!packMeshCombatData.containsKey(PackMeshFighterPlugin.KEY)) {
+                PackMeshFighterPlugin plugin = new PackMeshFighterPlugin();
+                packMeshCombatData.put(PackMeshFighterPlugin.KEY, plugin);
+                Global.getCombatEngine().addPlugin(plugin);
+            }
             
             if ( packMeshCombatData.get("timestamp_minor" + ship.getId()) instanceof Float ) { // it's an ... object?
                 
@@ -175,9 +178,9 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                                     && !woof.isFighter() && woof.getHullSpec() != null
                                     && woof.getVariant() != null && woof.getVariant().hasHullMod("pack_mesh")) {
                                 meshShips++;
-                                uniqueHulls.add(woof.getHullSpec().getHullName());
+                                uniqueHulls.add(hullClassKey(woof));
                                 if (woof.isFrigate()) {
-                                    String hullKey = woof.getHullSpec().getHullName();
+                                    String hullKey = hullClassKey(woof);
                                     if (friendly_frigates.containsKey(hullKey)) {
                                         friendly_frigates.put(hullKey, friendly_frigates.get(hullKey) + 1);
                                     } else {
@@ -186,7 +189,7 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                                 }
 
                                 if (woof.isDestroyer()) {
-                                    String hullKey = woof.getHullSpec().getHullName();
+                                    String hullKey = hullClassKey(woof);
                                     if (friendly_destroyers.containsKey(hullKey)) {
                                         friendly_destroyers.put(hullKey, friendly_destroyers.get(hullKey) + 1);
                                     } else {
@@ -195,7 +198,7 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                                 }
 
                                 if (woof.isCruiser()) {
-                                    String hullKey = woof.getHullSpec().getHullName();
+                                    String hullKey = hullClassKey(woof);
                                     if (friendly_cruisers.containsKey(hullKey)) {
                                         friendly_cruisers.put(hullKey, friendly_cruisers.get(hullKey) + 1);
                                     } else {
@@ -245,7 +248,7 @@ public class JunkPiratesPackMesh extends BaseHullMod {
     //                    }
 
                     MutableShipStatsAPI stats = ship.getMutableStats();
-                    String id = ship.getId();
+                    String id = "pack_mesh_combat_" + ship.getId();
 
                     float TOTAL_SPEED_BOOST = ( 100f + ( speed_bonus * SPEED_BONUS_MULT ) );
                     float TOTAL_RANGE_BOOST = ( 100f + ( range_bonus * RANGE_BONUS_MULT ) );
@@ -270,36 +273,6 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                     int rngBonus = (int) (range_bonus * RANGE_BONUS_MULT);
                     int shdBonus = (int) (damage_bonus * DAMAGE_BONUS_MULT);
                     packMeshCombatData.put("reportText" + ship.getId(), "Speed +" + spdBonus + "%, Range +" + rngBonus + "%, Shield Dmg -" + shdBonus + "%");
-                    packMeshCombatData.put("bonusONE" + ship.getId(), false);
-                    packMeshCombatData.put("bonusTWO" + ship.getId(), false);
-
-                    if (total_other_friendly_ships >= 5) {
-                        packMeshCombatData.put("bonusONE" + ship.getId(), true);
-                    }
-
-                    if (total_other_friendly_ships >= 10) {
-                        packMeshCombatData.put("bonusTWO" + ship.getId(), true);
-                    }
-                    
-                    if ((boolean) packMeshCombatData.get("bonusONE" + ship.getId())) {
-                        // do stuff here with low level upgrade
-                        stats.getBallisticWeaponFluxCostMod().modifyMult(id, (100 - WEAPON_FLUX_MULT) / 100);
-                        stats.getEnergyWeaponFluxCostMod().modifyMult(id, (100 - WEAPON_FLUX_MULT) / 100);
-                    } else {
-                        stats.getBallisticWeaponFluxCostMod().unmodify(id);
-                        stats.getEnergyWeaponFluxCostMod().unmodify(id);
-                    }
-                    
-                    if ((boolean) packMeshCombatData.get("bonusTWO" + ship.getId())) {
-                        // do stuff here with high level upgrade
-                        stats.getFluxCapacity().modifyMult(id, (100 + SHIP_FLUX_MULT) / 100);
-                        stats.getFluxDissipation().modifyMult(id, (100 + SHIP_FLUX_MULT) / 100);
-                    } else {
-                        stats.getFluxCapacity().unmodify(id);
-                        stats.getFluxDissipation().unmodify(id);
-                    }
-                    
-                    
                     stats.getMaxSpeed().modifyMult(id, TOTAL_SPEED_BOOST / 100);
                     stats.getMaxTurnRate().modifyMult(id, TOTAL_SPEED_BOOST / 100);
                     stats.getTurnAcceleration().modifyMult(id, TOTAL_SPEED_BOOST / 100);
@@ -327,13 +300,6 @@ public class JunkPiratesPackMesh extends BaseHullMod {
                 Global.getCombatEngine().maintainStatusForPlayerShip(PM_ID, PM_ICON, PM_NAME, (String) packMeshCombatData.get("reportText" + ship.getId()), false);
             }
 
-            if (ship == Global.getCombatEngine().getPlayerShip() && (boolean) packMeshCombatData.get("bonusONE" + ship.getId())) {
-                Global.getCombatEngine().maintainStatusForPlayerShip(PM_ID5, PM_ICON, PM_NAME + " (5 Nodes)", "weapon flux cost -" + (int) WEAPON_FLUX_MULT + "%", false);
-            }
-
-            if (ship == Global.getCombatEngine().getPlayerShip() && (boolean) packMeshCombatData.get("bonusTWO" + ship.getId())) {
-                Global.getCombatEngine().maintainStatusForPlayerShip(PM_ID10, PM_ICON, PM_NAME + " (10 Nodes)", "flux capacity & dissipation +" + (int) SHIP_FLUX_MULT + "%", false);
-            }
 //        	void maintainStatusForPlayerShip(Object key, String spriteName, String title, String data, boolean isDebuff);
         }
     
@@ -359,7 +325,7 @@ public class JunkPiratesPackMesh extends BaseHullMod {
     
     public static void turnOffBonus(ShipAPI ship) {
                 MutableShipStatsAPI stats = ship.getMutableStats();
-                String id = ship.getId();
+                String id = "pack_mesh_combat_" + ship.getId();
                 
                 stats.getMaxSpeed().unmodify(id);
 		stats.getMaxTurnRate().unmodify(id);

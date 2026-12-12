@@ -12,6 +12,8 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.FindShipFilter;
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
@@ -28,14 +30,9 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
     public static final float AURA_RANGE = 1500f;
     public static final float TARGET_MAX_RANGE = 2000f;
 
-    public static final float LEAD_DISSIPATION_PERCENT = 15f;
-    public static final float LEAD_RECOIL_REDUCTION = 30f;
+    public static final float ALLY_DAMAGE_PERCENT = 10f;
+    public static final int MAX_AFFECTED_SHIPS = 10;
 
-    public static final float ALLY_SPEED_PERCENT = 20f;
-    public static final float ALLY_ACCEL_PERCENT = 25f;
-    public static final float ALLY_ROF_PERCENT = 15f;
-    public static final float ALLY_DISSIPATION_PERCENT = 15f;
-    public static final float ALLY_FIGHTER_SPEED_PERCENT = 25f;
 
     public static final float TARGET_WEAPON_TURN_PENALTY = 20f;
     public static final float TARGET_SHIELD_TURN_PENALTY = 10f;
@@ -66,19 +63,15 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
     private void unmodifyAlly(ShipAPI other, String modId) {
         if (other == null || other.getMutableStats() == null) return;
         MutableShipStatsAPI oStats = other.getMutableStats();
-        oStats.getMaxSpeed().unmodify(modId);
-        oStats.getAcceleration().unmodify(modId);
-        oStats.getDeceleration().unmodify(modId);
-        oStats.getTurnAcceleration().unmodify(modId);
-        oStats.getMaxTurnRate().unmodify(modId);
-        oStats.getBallisticRoFMult().unmodify(modId);
-        oStats.getEnergyRoFMult().unmodify(modId);
-        oStats.getFluxDissipation().unmodify(modId);
+        PackAlphaCallBonus.set(oStats.getBallisticWeaponDamageMult(), modId, 0f);
+        PackAlphaCallBonus.set(oStats.getEnergyWeaponDamageMult(), modId, 0f);
     }
 
     private void unmodifyQuarry(ShipAPI other, String modId) {
         if (other == null || other.getMutableStats() == null) return;
         MutableShipStatsAPI oStats = other.getMutableStats();
+        PackAlphaCallBonus.set(oStats.getBallisticWeaponDamageMult(), modId, 0f);
+        PackAlphaCallBonus.set(oStats.getEnergyWeaponDamageMult(), modId, 0f);
         oStats.getWeaponTurnRateBonus().unmodify(modId);
         oStats.getShieldTurnRateMult().unmodify(modId);
     }
@@ -103,7 +96,7 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
         // Acquire or resolve quarry (do not re-roll during State.OUT or State.IDLE)
         ShipAPI quarry = null;
         Object storedTarget = engine.getCustomData().get(targetKey);
-        if (storedTarget instanceof ShipAPI && ((ShipAPI) storedTarget).isAlive()) {
+        if (storedTarget instanceof ShipAPI && isValidQuarry(ship, (ShipAPI) storedTarget)) {
             quarry = (ShipAPI) storedTarget;
         } else if (state == State.IN || state == State.ACTIVE) {
             quarry = findQuarry(ship);
@@ -134,10 +127,8 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
         }
 
         // 3. Buff the Lead Ship (The Alpha)
-        stats.getFluxDissipation().modifyPercent(modId, LEAD_DISSIPATION_PERCENT * effectLevel);
-        stats.getMaxRecoilMult().modifyMult(modId, 1f - (LEAD_RECOIL_REDUCTION * 0.01f * effectLevel));
-        stats.getRecoilPerShotMult().modifyMult(modId, 1f - (LEAD_RECOIL_REDUCTION * 0.01f * effectLevel));
-        stats.getRecoilDecayMult().modifyPercent(modId, LEAD_RECOIL_REDUCTION * effectLevel);
+        PackAlphaCallBonus.set(stats.getBallisticWeaponDamageMult(), modId, ALLY_DAMAGE_PERCENT * effectLevel);
+        PackAlphaCallBonus.set(stats.getEnergyWeaponDamageMult(), modId, ALLY_DAMAGE_PERCENT * effectLevel);
 
         if (effectLevel > 0) {
             // Clean, understated weapon mount glow and subtle engine flare
@@ -151,36 +142,25 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
         arcInterval.advance(engine.getElapsedInLastFrame());
         boolean triggerArcs = arcInterval.intervalElapsed() && effectLevel >= 0.4f;
 
-        // 5. Buff Allied Escorts in the 1500 su coordination aura, and strip buffs from allies that left the aura
-        List<ShipAPI> nearbyShips = CombatUtils.getShipsWithinRange(ship.getLocation(), AURA_RANGE);
+        // 5. Coordinate allied fire within the aura and remove bonuses when allies leave.
+        List<ShipAPI> nearbyShips = new ArrayList<>();
+        for (ShipAPI candidate : CombatUtils.getShipsWithinRange(ship.getLocation(), AURA_RANGE)) {
+            if (candidate != ship && candidate.isAlive() && !candidate.isHulk()
+                    && !candidate.isFighter() && candidate.getOwner() == ship.getOwner()) {
+                nearbyShips.add(candidate);
+            }
+        }
+        Vector2f sourceLocation = ship.getLocation();
+        nearbyShips.sort(Comparator.comparingDouble(ally ->
+                MathUtils.getDistanceSquared(sourceLocation, ally.getLocation())));
         Set<ShipAPI> currentAllies = new HashSet<>();
         for (ShipAPI ally : nearbyShips) {
-            if (ally == ship || ally.isHulk() || !ally.isAlive() || ally.getOwner() != ship.getOwner()) {
-                continue;
-            }
+            if (currentAllies.size() >= MAX_AFFECTED_SHIPS - 1) break;
             currentAllies.add(ally);
 
             MutableShipStatsAPI aStats = ally.getMutableStats();
-
-            if (ally.isFighter()) {
-                aStats.getMaxSpeed().modifyPercent(modId, ALLY_FIGHTER_SPEED_PERCENT * effectLevel);
-                aStats.getAcceleration().modifyPercent(modId, ALLY_FIGHTER_SPEED_PERCENT * effectLevel);
-                if (effectLevel > 0) {
-                    ally.setWeaponGlow(effectLevel, WEAPON_ACCENT, EnumSet.allOf(WeaponType.class));
-                    if (ally.getEngineController() != null) {
-                        ally.getEngineController().extendFlame(KEY_JITTER, 1.25f * effectLevel, 1.25f * effectLevel, 1.25f * effectLevel);
-                    }
-                }
-            } else {
-                aStats.getMaxSpeed().modifyPercent(modId, ALLY_SPEED_PERCENT * effectLevel);
-                aStats.getAcceleration().modifyPercent(modId, ALLY_ACCEL_PERCENT * effectLevel);
-                aStats.getDeceleration().modifyPercent(modId, ALLY_ACCEL_PERCENT * effectLevel);
-                aStats.getTurnAcceleration().modifyPercent(modId, ALLY_ACCEL_PERCENT * effectLevel);
-                aStats.getMaxTurnRate().modifyPercent(modId, ALLY_ACCEL_PERCENT * effectLevel);
-
-                aStats.getBallisticRoFMult().modifyPercent(modId, ALLY_ROF_PERCENT * effectLevel);
-                aStats.getEnergyRoFMult().modifyPercent(modId, ALLY_ROF_PERCENT * effectLevel);
-                aStats.getFluxDissipation().modifyPercent(modId, ALLY_DISSIPATION_PERCENT * effectLevel);
+            PackAlphaCallBonus.set(aStats.getBallisticWeaponDamageMult(), modId, ALLY_DAMAGE_PERCENT * effectLevel);
+            PackAlphaCallBonus.set(aStats.getEnergyWeaponDamageMult(), modId, ALLY_DAMAGE_PERCENT * effectLevel);
 
                 if (effectLevel > 0) {
                     ally.setWeaponGlow(effectLevel, WEAPON_ACCENT, EnumSet.of(WeaponType.BALLISTIC, WeaponType.ENERGY));
@@ -201,7 +181,6 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
                             ARC_CORE
                     );
                 }
-            }
         }
         for (ShipAPI prevAlly : buffedAllies) {
             if (!currentAllies.contains(prevAlly)) {
@@ -256,18 +235,15 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
 
         // 1. Direct target lock
         ShipAPI target = ship.getShipTarget();
-        if (target != null && target.isAlive() && target.getOwner() != ship.getOwner() && !target.isHulk()) {
-            float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
-            if (dist <= TARGET_MAX_RANGE) {
-                return target;
-            }
+        if (isValidQuarry(ship, target)) {
+            return target;
         }
 
         // 2. Player mouse target or closest enemy to cursor
         boolean isPlayer = (ship == engine.getPlayerShip());
         if (isPlayer && ship.getMouseTarget() != null) {
             target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), HullSize.FIGHTER, TARGET_MAX_RANGE, true);
-            if (target != null && target.isAlive() && !target.isHulk()) {
+            if (isValidQuarry(ship, target)) {
                 return target;
             }
         }
@@ -277,22 +253,25 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
             Object aiTarget = ship.getAIFlags().getCustom(AIFlags.MANEUVER_TARGET);
             if (aiTarget instanceof ShipAPI) {
                 ShipAPI candidate = (ShipAPI) aiTarget;
-                if (candidate.isAlive() && candidate.getOwner() != ship.getOwner() && !candidate.isHulk()) {
-                    float dist = Misc.getDistance(ship.getLocation(), candidate.getLocation());
-                    if (dist <= TARGET_MAX_RANGE) {
-                        return candidate;
-                    }
+                if (isValidQuarry(ship, candidate)) {
+                    return candidate;
                 }
             }
         }
 
         // 4. Closest enemy to flagship within range
         target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), HullSize.FIGHTER, TARGET_MAX_RANGE, true);
-        if (target != null && target.isAlive() && !target.isHulk()) {
+        if (isValidQuarry(ship, target)) {
             return target;
         }
 
         return null;
+    }
+
+    private boolean isValidQuarry(ShipAPI source, ShipAPI target) {
+        return target != null && target.isAlive() && !target.isHulk()
+                && target.getOwner() != source.getOwner() && target.getOwner() != 100
+                && Misc.getDistance(source.getLocation(), target.getLocation()) <= TARGET_MAX_RANGE;
     }
 
     private void spawnExpandingSonarWave(CombatEngineAPI engine, Vector2f center) {
@@ -351,10 +330,8 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
         targetTagged = false;
 
         // Clean up Lead Ship
-        stats.getFluxDissipation().unmodify(modId);
-        stats.getMaxRecoilMult().unmodify(modId);
-        stats.getRecoilPerShotMult().unmodify(modId);
-        stats.getRecoilDecayMult().unmodify(modId);
+        PackAlphaCallBonus.set(stats.getBallisticWeaponDamageMult(), modId, 0f);
+        PackAlphaCallBonus.set(stats.getEnergyWeaponDamageMult(), modId, 0f);
 
         for (ShipAPI prevAlly : buffedAllies) {
             unmodifyAlly(prevAlly, modId);
@@ -384,9 +361,9 @@ public class PackAlphaCallStats extends BaseShipSystemScript {
     public StatusData getStatusData(int index, State state, float effectLevel) {
         if (state == State.IDLE || effectLevel <= 0f) return null;
         if (index == 0) {
-            return new StatusData("alpha command: +" + (int) ALLY_ROF_PERCENT + "% fleet fire rate & dissipation", false);
+            return new StatusData("alpha command: +" + (int) ALLY_DAMAGE_PERCENT + "% ballistic & energy damage", false);
         } else if (index == 1) {
-            return new StatusData("escorts +" + (int) ALLY_SPEED_PERCENT + "% speed & maneuvering", false);
+            return new StatusData("nearby allies receive coordinated fire", false);
         } else if (index == 2) {
             return new StatusData("quarry weapon tracking -" + (int) TARGET_WEAPON_TURN_PENALTY + "%", false);
         }
