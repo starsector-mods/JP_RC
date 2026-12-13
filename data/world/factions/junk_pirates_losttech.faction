@@ -8,7 +8,7 @@
 	"personNamePrefix":"Shaman",
 	"personNamePrefixAOrAn":"a",
 	"displayNameIsOrAre":"are",
-	"description":"The Lost-Tech shamans are a reclusive, monastic order of cybernetic hermit-engineers who dwell within the quiet depths of Glory's orbital automata clouds and forgotten Domain conduit vaults. They obsessively guard the mysterious Spinerette and uncatalogued pre-Collapse artifacts, treating salvaged AI cores, esoteric logic crystals, and ancient blueprints with liturgical reverence. Chanting mathematical mantras over flickering green diagnostic arrays and burning synthetic lubricants as ritual incense, they seek to commune with the sleeping machine spirits of the Old Domain.",
+	"description":"The Lost-Tech shamans tend ancient machinery and guard the Spinerette's strange automata. Their rituals preserve practical maintenance alongside beliefs about voices in old circuitry. They protect their relics and unusual fighter craft; their ties to the other scavenger communities remain obscure.",
 	
 	"logo":"graphics/factions/nrk_logo.png",
 	"crest":"graphics/factions/nrk_crest.png",
@@ -54,13 +54,21 @@
 		"hulls":[
 		]},
 	"knownFighters":{
-		"tags":["junk_pirates_losttech"],
-		"fighters":[
-		]},
+	"tags": [
+		"junk_pirates_losttech"
+	],
+	"fighters": [
+		"junk_pirates_orbweaver_wing",
+		"junk_pirates_latrodectus_wing"
+	]
+},
 	"priorityFighters":{
-		"tags":[],
-		"fighters":[
-		]},
+	"tags": [],
+	"fighters": [
+		"junk_pirates_orbweaver_wing",
+		"junk_pirates_latrodectus_wing"
+	]
+},
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "hightech_bp", "junk_pirates_junk_bp", "junk_pirates_junkprime_bp"],
 		"weapons":[

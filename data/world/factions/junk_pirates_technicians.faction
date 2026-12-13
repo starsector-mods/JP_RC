@@ -8,7 +8,7 @@
 	"personNamePrefix":"Technician",
 	"personNamePrefixAOrAn":"a",
 	"displayNameIsOrAre":"are",
-	"description":"The Technicians are the master welders, structural architects, and forge-philosophers who form the industrial heart of the Breh'Inni system. Stationed in the cavernous, zero-gravity orbital drydocks of Glory and Backspin, these proud heavy-metal craftsmen view the pristine, nanofabricated warships of the Core Worlds as sterile and structurally timid. To a Technician, true engineering genius lies in the violent, harmonious marriage of mismatched hulls, industrial structural integrity fields, and high-energy mining drills—forging legendary behemoths like The Reaper and the heavy interdiction cruiser Turbot.",
+	"description":"The Technicians maintain the stations, reactors and battered ships of the old anarchist enclaves. Their workshops turn salvaged machinery into working equipment, while guard fleets defend the people and supplies needed to keep their stations running. Their ships include shared industrial designs and unusual local refits.",
 	
 	"logo":"graphics/factions/nrk_logo.png",
 	"crest":"graphics/factions/nrk_crest.png",
@@ -45,22 +45,34 @@
 		"hulls":[
 		]},
 	"knownShips":{
-		"tags":["junk_hounds", "junk_technicians"],
-		"hulls":[
-		]},
+	"tags": [
+		"junk_hounds",
+		"junk_technicians"
+	],
+	"hulls": []
+},
 	
 	"priorityShips":{
-		"tags":["junk_hounds", "junk_technicians"],
-		"hulls":[
-		]},
+	"tags": [
+		"junk_technicians"
+	],
+	"hulls": []
+},
 	"knownFighters":{
-		"tags":["junk_pirates_pack_bp", "junk_pirates_packprime_bp"],
-		"fighters":[
-		]},
+	"tags": [
+		"junk_pirates_pack_bp",
+		"junk_pirates_packprime_bp",
+		"junk_pirates_junkprime_bp"
+	],
+	"fighters": []
+},
 	"priorityFighters":{
-		"tags":[],
-		"fighters":[
-		]},
+	"tags": [],
+	"fighters": [
+		"pack_drone_gunship_wing",
+		"pack_pressure_gunship_wing"
+	]
+},
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "hightech_bp", "missile_bp"],
 		"weapons":[
@@ -90,9 +102,12 @@
 			"guardian",
 			"tachyonlance"]},
 	"priorityWeapons":{
-		"tags":[],
-		"weapons":[
-		]},
+	"tags": [
+		"junk_pirates_junk_bp",
+		"junk_pirates_junkprime_bp"
+	],
+	"weapons": []
+},
 	"knownHullMods":{
 		"tags":["base_bp"],
 		"hullMods":[

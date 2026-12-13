@@ -534,13 +534,13 @@ public class JunkPiratesAnarchistThemeGenerator extends BaseThemeGenerator {
 		
 		
 		addShipGraveyard(data, 0.05f, 1, 1,
-				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_technicians", 3f));
+				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_hounds", 7f, "junk_pirates_technicians", 3f));
 		
 		//addDebrisFields(data, 0.25f, 1, 2, Factions.REMNANTS, 0.1f, 1, 1);
 		addDebrisFields(data, 0.25f, 1, 2);
 
 		addDerelictShips(data, 0.5f, 0, 3, 
-				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_technicians", 3f));
+				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_hounds", 7f, "junk_pirates_technicians", 3f));
 		
 		addCaches(data, 0.25f, 0, 2, createStringPicker( 
 				JunkPiratesEntities.WEAPONS_CACHE_ANARCHISTS, 4f,
@@ -680,7 +680,7 @@ public class JunkPiratesAnarchistThemeGenerator extends BaseThemeGenerator {
 		//		createStringPicker(Factions.TRITACHYON, 10f, Factions.HEGEMONY, 7f, Factions.INDEPENDENT, 3f));
 		
 		addShipGraveyard(data, 0.5f, 1, 1,
-				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_technicians", 3f));
+				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_hounds", 7f, "junk_pirates_technicians", 3f));
 		
 		addMiningStations(data, probMining, 1, 1, createStringPicker(JunkPiratesEntities.STATION_MINING_ANARCHISTS, 10f));
 		
@@ -698,7 +698,7 @@ public class JunkPiratesAnarchistThemeGenerator extends BaseThemeGenerator {
 //		}
 		
 		addDerelictShips(data, 0.75f, 0, 7, 
-				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_technicians", 3f));
+				createStringPicker("junk_pirates", 10f, "junk_pirates_junkboys", 7f, "junk_pirates_hounds", 7f, "junk_pirates_technicians", 3f));
 		
 		addCaches(data, 0.75f, 0, 3, createStringPicker( 
 				JunkPiratesEntities.WEAPONS_CACHE_ANARCHISTS, 10f,

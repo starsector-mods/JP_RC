@@ -8,7 +8,7 @@
 	"personNamePrefix":"Junkboy",
 	"personNamePrefixAOrAn":"a",
 	"displayNameIsOrAre":"are",
-	"description":"The Junkboys are the daredevil shock raiders and reckless youth spawned from the freezing, uninsulated fringe-tubes of Glory. Driven by adrenaline, hyper-caffeine, and a fierce hunger to earn prestige and scrap-titles before the King on Glory, these young spacers pilot dangerously overclocked light craft. Relying on erratic, overpowered Plug-Jet engines that vent raw hypergolic thrust directly across their hull plates, the Junkboys treat space combat as high-velocity melee jousting, diving recklessly through point-defense fire to punch holes through enemy armor.",
+	"description":"The Junkboys are independent raiders and scavengers from the old anarchist enclaves. They favor quick approaches, light ships and whatever salvage can be carried away before the shooting gets serious. Their fleets mix shared industrial designs with the occasional improvised raider; their ambition often exceeds their maintenance budget.",
 	
 	"logo":"graphics/factions/nrk_logo.png",
 	"crest":"graphics/factions/nrk_crest.png",
@@ -45,22 +45,40 @@
 		"hulls":[
 		]},
 	"knownShips":{
-		"tags":["junk_boys"],
-		"hulls":[
-		]},
+	"tags": [
+		"junk_boys"
+	],
+	"hulls": [
+		"junk_pirates_clementine",
+		"junk_pirates_satsuma"
+	]
+},
 	
 	"priorityShips":{
-		"tags":["junk_boys"],
-		"hulls":[
-		]},
+	"tags": [],
+	"hulls": [
+		"junk_pirates_sickle",
+		"junk_pirates_hammer",
+		"junk_pirates_clementine",
+		"junk_pirates_satsuma",
+		"junk_pirates_octopus"
+	]
+},
 	"knownFighters":{
-		"tags":["junk_pirates_pack_bp"],
-		"fighters":[
-		]},
+	"tags": [
+		"junk_pirates_pack_bp",
+		"junk_pirates_junk_bp",
+		"junk_pirates_junkprime_bp"
+	],
+	"fighters": []
+},
 	"priorityFighters":{
-		"tags":[],
-		"fighters":[
-		]},
+	"tags": [],
+	"fighters": [
+		"junk_pirates_spike_wing",
+		"junk_pirates_splinter_wing"
+	]
+},
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "hightech_bp", "missile_bp"],
 		"weapons":[
@@ -90,9 +108,11 @@
 			"guardian",
 			"tachyonlance"]},
 	"priorityWeapons":{
-		"tags":[],
-		"weapons":[
-		]},
+	"tags": [
+		"junk_pirates_junk_bp"
+	],
+	"weapons": []
+},
 	"knownHullMods":{
 		"tags":["base_bp"],
 		"hullMods":[

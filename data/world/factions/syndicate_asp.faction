@@ -12,7 +12,7 @@
 	"shipNameSources":{
 		"GREEK":3,
 		"CELTIC":1},
-	"description":"The Associated Starline Parcels Syndicate was once a simple corporate courier that grew massive through aggressive mergers, acquisitions, and backroom deals. Though its home world of Paddington in the Ursulo system is haunted by a pervasive criminal underworld, the Syndicate's indispensable commercial and express logistics services leave them in positive standing with most major Sector factions. Beneath their polite corporate guarantees, bonded couriers, and prompt transit schedules lies a chilling reality: a ruthless debt-enforcement cartel and privateer syndicate that deploys high-speed carrier strike forces and customized combat freighters to eliminate competitors with clinical precision, liquidate debtors, and safeguard their monopoly over the Sector's shadow trade lanes.",
+	"description":"The Associated Starline Parcels Syndicate grew from a courier company into a network of bonded carriers, warehouses and discreet financial services. Its usefulness keeps ports open across the Sector, despite the criminal interests surrounding Paddington. ASP escort fleets are built to keep shipments moving: fighters screen freighters, while armed escorts discourage pursuit. For disputes that cannot be settled on a ledger, the Familia maintains a less public fleet.",
 	"names":{
 		"old english":1},
 	"variantOverrides":{
@@ -44,10 +44,14 @@
 			"syndicate_asp_death_rattle_wing"
 		]},
 	"priorityFighters":{
-		"tags":["junk_pirates_asp_bp"],
-		"fighters":[
-			"syndicate_asp_death_rattle_wing"
-		]},
+	"tags": [],
+	"fighters": [
+		"syndicate_asp_constrictor_wing",
+		"syndicate_asp_venom_wing",
+		"syndicate_asp_bite_wing",
+		"syndicate_asp_death_rattle_wing"
+	]
+},
 	"knownWeapons":{
 		"tags":["base_bp", "midline_bp", "missile_bp", "hightech_bp", "junk_pirates_asp_bp"],
 		"weapons":[

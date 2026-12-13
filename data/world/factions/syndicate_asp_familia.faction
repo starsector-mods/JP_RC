@@ -12,7 +12,7 @@
 	"shipNameSources":{
 		"GREEK":3,
 		"CELTIC":1},
-	"description":"The Familia is the untouchable executive council and private enforcement armada of the ASP Syndicate, ruling the criminal underworld of Paddington from fortified orbital sanctuaries. Where ordinary corporate couriers deliver parcels, the Familia's capos and debt-enforcers dispense lethal boardroom justice and violent debt collection. Operating within a cold-blooded Sicilian mafia hierarchy disguised as corporate directorship, they take personal command of high-stakes gang wars and contract liquidations. Their strike armadas are spearheaded by terrifying, heavily customized warships—most notoriously the lethal 3-Large-Missile King Cobra (F) command flagships and Copperhead (F) strike carriers—utilizing devastating missile salvos and carrier-borne fighter swarms to eliminate competitors and traitors with merciless, calculated finality.",
+	"description":"The Familia manages the business that the ASP Syndicate prefers not to record. Its directors settle debts, protect sensitive routes and deal with rivals through intermediaries whenever possible. Their private fleets use modified ASP hulls, including the missile-armed King Cobra (F) and the Copperhead (F), supported by the same supply network that serves ordinary couriers.",
 	"names":{
 		"old english":1},
 	
@@ -49,9 +49,13 @@
 			"claw_wing",
 			"longbow_wing"]},
 	"priorityFighters":{
-		"tags":[ "junk_pirates_asp_bp"],
-		"fighters":[
-		]},
+	"tags": [],
+	"fighters": [
+		"syndicate_asp_venom_wing",
+		"syndicate_asp_constrictor_wing",
+		"longbow_wing"
+	]
+},
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "hightech_bp", "missile_bp", "sindrian_diktat", "lions_guard"],
 		"weapons":[
@@ -81,9 +85,15 @@
 			"guardian",
 			"tachyonlance"]},
 	"priorityWeapons":{
-		"tags":[],
-		"weapons":[
-		]},
+	"tags": [
+		"missile_bp"
+	],
+	"weapons": [
+		"sabotpod",
+		"harpoon",
+		"squall"
+	]
+},
 	"knownHullMods":{
 		"tags":["base_bp", "sindrian_diktat", "lions_guard"],
 		"hullMods":[

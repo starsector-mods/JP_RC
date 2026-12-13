@@ -8,7 +8,7 @@
 	"personNamePrefix":"Hound",
 	"personNamePrefixAOrAn":"a",
 	"displayNameIsOrAre":"are",
-	"description":"The Hounds are the ruthless border skirmishers and salvage retrievers of the Junk Pirate kingdom. Operating in the harsh radiation shadows of Breh'Inni's outer planetoids and dense asteroid belts, they hunt in coordinated, aggressive packs to stalk and isolate trespassing fleets. Piloting stripped-down, heavily armored brawlers with exposed structural frames, reinforced ram prows, and brutal point-blank kinetics, the Hounds live by an uncompromising frontier creed: what drifts alone is legitimate salvage, what resists is crushed, and the first to taste vacuum claims the prize.",
+	"description":"The Hounds hunt among the old anarchist enclaves and their surrounding debris fields. Crews track isolated ships, recover valuable wreckage and fight in coordinated packs when a claim is contested. Their rugged industrial hulls share a heritage with designs used by the P.A.C.K., though each enclave answers to its own crews.",
 	
 	"logo":"graphics/factions/nrk_logo.png",
 	"crest":"graphics/factions/nrk_crest.png",
@@ -45,22 +45,42 @@
 		"hulls":[
 		]},
 	"knownShips":{
-		"tags":["junk_boys", "junk_hounds"],
-		"hulls":[
-		]},
+	"tags": [
+		"junk_boys",
+		"junk_hounds"
+	],
+	"hulls": [
+		"junk_pirates_scythe",
+		"junk_pirates_boxer",
+		"junk_pirates_jackdaw"
+	]
+},
 	
 	"priorityShips":{
-		"tags":["junk_boys", "junk_hounds"],
-		"hulls":[
-		]},
+	"tags": [
+		"junk_hounds"
+	],
+	"hulls": [
+		"junk_pirates_scythe",
+		"junk_pirates_boxer",
+		"junk_pirates_jackdaw"
+	]
+},
 	"knownFighters":{
-		"tags":["junk_pirates_pack_bp", "junk_pirates_packprime_bp"],
-		"fighters":[
-		]},
+	"tags": [
+		"junk_pirates_pack_bp",
+		"junk_pirates_packprime_bp",
+		"junk_pirates_junk_bp"
+	],
+	"fighters": []
+},
 	"priorityFighters":{
-		"tags":[],
-		"fighters":[
-		]},
+	"tags": [],
+	"fighters": [
+		"pack_drone_gunship_wing",
+		"pack_pressure_gunship_wing"
+	]
+},
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "hightech_bp", "missile_bp"],
 		"weapons":[
