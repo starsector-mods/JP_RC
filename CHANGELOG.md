@@ -2,14 +2,34 @@
 
 ## [3.6.3] - 2026-12-13
 
-- Decoupled chaff spawn profiles from tooltip highlight text while preserving the current JP weapon values; unrecognized weapons use the existing 100% / one-particle fallback.
+### Ships and combat systems
 
-- P.A.C.K. Mesh now uses one combat-scoped controller and one shared battlefield scan per update. Bonuses remain based on friendly, distinct Mesh hull classes; fighter bonuses clear when their carrier loses an active Mesh.
-- Interdiction suppresses point-defense fire per frame without clearing a persistent disable flag owned by another effect.
-- Updated Orcenstein's Hijacking Suite, Scrapjet balance, Cutlass burst fire, faction descriptions, salvage pools, ship stats, and King Cobra variants. See the current data files for exact values.
-- Matched the mod and version-checker metadata. Existing-save migration remains unverified; back up saves before updating.
+- Replaced the Orcenstein's maneuvering jets with the Hijacking Suite. It temporarily turns up to two frigates, or one destroyer and one cruiser, against their fleet for up to 30 seconds. The cooldown is 90 seconds; control ends early if the source or target becomes invalid. The Turbot retains its Heavy Interdiction Suite.
+- Added target countdowns, combat feedback, AI targeting and projectile-ownership handling for hijacked ships.
+- Consolidated P.A.C.K. Mesh into a shared combat controller. Mixed friendly Mesh hull classes provide fleet bonuses; the controller also applies and clears the fighter fire-rate bonus. The latest refactor reuses tracking sets.
+- Changed Interdiction's point-defense suppression to a one-frame firing restriction so it does not clear another effect's persistent weapon-disable flag.
 
-Historical notes below describe the implementation at their respective release and may have been superseded by later changes. They have not all been independently revalidated.
+### Weapons and loadouts
+
+- Reduced Scrapjet Rack and Pod damage to 100 per missile and the built-in Micro Scrapjet MLRS to 75; reduced their EMP effects and updated descriptions and replacement warheads.
+- Reworked the Cutlass into an eight-shot burst, with 30 energy damage and 30 flux per shot and no EMP.
+- Moved chaff spawn parameters from weapon tooltip highlights into explicit profiles while preserving the current JP weapon values. Unrecognized weapons use a 100% chance of one particle.
+- Filled the four supplied King Cobra loadouts to their configured OP budgets with flux and, for the Support variant, Turret Gyros.
+
+### Balance, factions and campaign
+
+- Updated ship flux, hull, armor, shields, OP and fleet-point values across the three faction rosters. Fleet points and combat deployment costs are separate; several older fleet-point changes did not change base combat DP.
+- Set the King Cobra and King Cobra (F) base recovery/deployment costs to 38 and 40. Effective costs may vary with skills or other modifiers.
+- Clarified Junkboys, Hounds, Technicians, Lost-Tech Shamans, ASP and Familia descriptions and adjusted equipment preferences. Added Hounds to anarchist graveyard and derelict selection pools.
+- Aligned the Breh'Inni hand-placed wreck with Survival Mode recovery rules.
+
+### Compatibility and verification
+
+- Synchronized mod and version-checker metadata at 3.6.3 and rebuilt the JAR for Java 17.
+- API-mock checks covered Mesh activation and cleanup, Interdictor disable ownership and chaff profiles. They do not replace live combat, fleet balance or performance testing.
+- Existing-save migration has not been verified with an old campaign save. Back up saves before updating.
+
+Historical entries below describe their respective releases and can be superseded by later changes. Some historical claims have not been independently revalidated.
 
 ## [3.6.2] - 2026-09-06
 
@@ -32,7 +52,7 @@ Historical notes below describe the implementation at their respective release a
 
 **Bugfixes, Audits & Polish**
 - **LunaLib / IndEvo Crash Fix:** Fixed a critical `NullPointerException` crash during game startup (involving `Industrial.Evolution`'s rules parser) caused by a multi-threading race condition in LunaLib. `LunaSettings` initialization is now safely forced on the main thread during ModPlugin classloading. Formatted `LunaSettings.csv` to match strict standard specifications.
-- **JSON Parser Stability:** Stripped all inline comments, block comments, and float suffixes from every `.wpn`, `.ship`, `.proj`, and JSON file in the mod to prevent engine-level JSON parser crashes.
+- **JSON Parser Stability:** Historical entry reported parser cleanup. Some weapon specifications still use comments or relaxed JSON; compatibility must be checked with Starsector-compatible parsing.
 - **Rules.csv Stability:** Fixed syntax issues with inline score tags and option commas in `rules.csv` to prevent `NumberFormatException` and `IndexOutOfBoundsException` during campaign dialogues. Fixed Hypercube dialog truncation.
 - **Campaign Layer Audit:** Performed a comprehensive audit of worldgen, procgen themes, fleet managers, and assignment AI. Fixed `MemoryAPI` key prefix bugs (`$`), concurrent modification risks, and NPEs across the campaign codebase.
 - **Asset Audit & Fixes:** Audited all asset references to ensure sprites, ring textures, and intel icons correctly use vanilla IDs to prevent missing asset crashes. Fixed missing sound reference for story point expenditures.

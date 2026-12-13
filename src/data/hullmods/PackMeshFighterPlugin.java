@@ -4,6 +4,8 @@ import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipHullSpecAPI;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,9 +21,10 @@ public class PackMeshFighterPlugin extends BaseEveryFrameCombatPlugin {
     private static final String FIGHTER_MODIFIER = "pack_mesh_fighter_rate";
     private static final float UPDATE_INTERVAL = 0.6f;
     private static final Object STATUS_KEY = new Object();
-    private final Set<ShipAPI> boostedFighters = new HashSet<>();
-    private final Set<ShipAPI> boostedShips = new HashSet<>();
-    private final Set<ShipAPI> activeCarriers = new HashSet<>();
+    private Set<ShipAPI> boostedFighters = new HashSet<>();
+    private Set<ShipAPI> currentFighters = new HashSet<>();
+    private Set<ShipAPI> boostedShips = new HashSet<>();
+    private Set<ShipAPI> currentShips = new HashSet<>();
     private CombatEngineAPI engine;
     private float elapsed = UPDATE_INTERVAL;
     private String playerStatus;
@@ -64,18 +67,19 @@ public class PackMeshFighterPlugin extends BaseEveryFrameCombatPlugin {
         for (ShipAPI ship : engine.getShips()) {
             if (ship == null || !ship.isAlive() || ship.isHulk() || !engine.isEntityInPlay(ship)) continue;
             if (ship.isFighter()) { fighters.add(ship); continue; }
-            if (ship.getHullSpec() == null || ship.getVariant() == null || !ship.getVariant().hasHullMod("pack_mesh")) continue;
+            ShipHullSpecAPI hullSpec = ship.getHullSpec();
+            ShipVariantAPI variant = ship.getVariant();
+            if (hullSpec == null || variant == null || !variant.hasHullMod("pack_mesh")) continue;
             meshShips.add(ship);
             FleetMesh fleet = fleets.computeIfAbsent(ship.getOwner(), ignored -> new FleetMesh());
             fleet.ships++;
-            String hull = ship.getHullSpec().getBaseHullId();
-            if (hull == null || hull.isEmpty()) hull = ship.getHullSpec().getHullId();
+            String hull = hullSpec.getBaseHullId();
+            if (hull == null || hull.isEmpty()) hull = hullSpec.getHullId();
             if (ship.isFrigate()) fleet.frigates.add(hull);
             else if (ship.isDestroyer()) fleet.destroyers.add(hull);
             else if (ship.isCruiser()) fleet.cruisers.add(hull);
         }
-        Set<ShipAPI> currentShips = new HashSet<>();
-        activeCarriers.clear();
+        currentShips.clear();
         playerStatus = null;
         for (ShipAPI ship : meshShips) {
             FleetMesh fleet = fleets.get(ship.getOwner());
@@ -92,20 +96,24 @@ public class PackMeshFighterPlugin extends BaseEveryFrameCombatPlugin {
             stats.getBallisticWeaponRangeBonus().modifyPercent(id, range);
             stats.getEnergyWeaponRangeBonus().modifyPercent(id, range);
             stats.getShieldDamageTakenMult().modifyMult(id, 1f - shield / 100f);
-            currentShips.add(ship); activeCarriers.add(ship);
+            currentShips.add(ship);
             if (ship == engine.getPlayerShip()) playerStatus =
                     "Speed +" + speed + "%, Range +" + range + "%, Shield Dmg -" + shield + "%";
         }
         for (ShipAPI ship : boostedShips) if (!currentShips.contains(ship)) clearShip(ship);
-        boostedShips.clear(); boostedShips.addAll(currentShips);
-        Set<ShipAPI> currentFighters = new HashSet<>();
+        Set<ShipAPI> previousShips = boostedShips;
+        boostedShips = currentShips;
+        currentShips = previousShips;
+        currentFighters.clear();
         for (ShipAPI fighter : fighters) {
-            if (fighter.getWing() == null || !activeCarriers.contains(fighter.getWing().getSourceShip())) continue;
+            if (fighter.getWing() == null || !boostedShips.contains(fighter.getWing().getSourceShip())) continue;
             fighter.getMutableStats().getBallisticRoFMult().modifyPercent(FIGHTER_MODIFIER, FIRE_RATE_BONUS);
             fighter.getMutableStats().getEnergyRoFMult().modifyPercent(FIGHTER_MODIFIER, FIRE_RATE_BONUS);
             currentFighters.add(fighter);
         }
         for (ShipAPI fighter : boostedFighters) if (!currentFighters.contains(fighter)) clearFighter(fighter);
-        boostedFighters.clear(); boostedFighters.addAll(currentFighters);
+        Set<ShipAPI> previousFighters = boostedFighters;
+        boostedFighters = currentFighters;
+        currentFighters = previousFighters;
     }
 }
