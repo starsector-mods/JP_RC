@@ -1,6 +1,6 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 8,
+  "fluxCapacitors": 9,
   "fluxVents": 10,
   "goalVariant": true,
   "hullId": "syndicate_asp_diamondback_p",
@@ -11,6 +11,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "syndicate_asp_diamondback_p_Standard",
   "weaponGroups": [
     {

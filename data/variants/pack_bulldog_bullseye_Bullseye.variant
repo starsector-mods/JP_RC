@@ -1,11 +1,13 @@
 {
     "displayName": "Bullseye",
-    "fluxCapacitors": 5,
-    "fluxVents": 35,
+    "fluxCapacitors": 34,
+    "fluxVents": 50,
     "hullId": "pack_bulldog_bullseye",
     "hullMods": ["targetingunit"],
     "quality": 0.5,
         "goalVariant": true,
+  "permaMods": [],
+  "sMods": [],
     "variantId": "pack_bulldog_bullseye_Bullseye",
     "wings": [],
     "weaponGroups": [

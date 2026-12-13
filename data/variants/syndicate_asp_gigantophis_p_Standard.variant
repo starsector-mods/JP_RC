@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
   "fluxCapacitors": 19,
-  "fluxVents": 20,
+  "fluxVents": 22,
   "goalVariant": true,
   "hullId": "syndicate_asp_gigantophis_p",
   "hullMods": [

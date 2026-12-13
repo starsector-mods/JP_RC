@@ -15,6 +15,8 @@
 - Reworked the Cutlass into an eight-shot burst, with 30 energy damage and 30 flux per shot and no EMP.
 - Moved chaff spawn parameters from weapon tooltip highlights into explicit profiles while preserving the current JP weapon values. Unrecognized weapons use a 100% chance of one particle.
 - Filled the four supplied King Cobra loadouts to their configured OP budgets with flux and, for the Support variant, Turret Gyros.
+- Reviewed all 145 pilotable ship variants, allocated unused OP to flux within hull-size limits, added missing modern variant metadata, and made the Dugong Assault fit selectable. Three fits retain unused OP because their flux allocations are already at their limits.
+- Replaced the Ridgeback X Standard fit’s two Arbalest Autocannons with Heavy Mortars and spent the freed OP on flux capacity.
 
 ### Balance, factions and campaign
 
@@ -22,6 +24,12 @@
 - Set the King Cobra and King Cobra (F) base recovery/deployment costs to 38 and 40. Effective costs may vary with skills or other modifiers.
 - Clarified Junkboys, Hounds, Technicians, Lost-Tech Shamans, ASP and Familia descriptions and adjusted equipment preferences. Added Hounds to anarchist graveyard and derelict selection pools.
 - Aligned the Breh'Inni hand-placed wreck with Survival Mode recovery rules.
+
+### Quest reliability
+
+- Preserve Hypercube and York coordinate knowledge after their temporary intel entries end, and recognize completed objectives from existing entity flags when older global progress flags are missing.
+- Guard against repeated meal charges, repeated story-point purchases, and duplicate final rewards. Story points are not deducted when the destination is absent.
+- Keep a return option available when revisiting an already activated Cathedral or a previously solved Hypercube, and support both Breh'Inni system name variants in Hypercube intel.
 
 ### Compatibility and verification
 

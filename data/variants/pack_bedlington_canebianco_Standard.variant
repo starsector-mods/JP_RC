@@ -2,9 +2,11 @@
   "displayName": "Standard",
         "goalVariant": true,
   "hullId": "pack_bedlington_canebianco",
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_bedlington_canebianco_Standard",
   "fluxVents": 10,
-  "fluxCapacitors": 0,
+  "fluxCapacitors": 2,
   "hullMods": ["advancedshieldemitter"],
   "weaponGroups": [
     {

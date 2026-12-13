@@ -9,6 +9,8 @@
         "reinforcedhull"
     ],
     "quality": 0.5,
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_clementine_Strike",
     "weaponGroups": [
         {

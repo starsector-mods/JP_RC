@@ -129,7 +129,13 @@ public class JunkPiratesHypercubePuzzle extends BaseCommandPlugin {
                 // WIN!
                 SectorEntityToken target = dialog.getInteractionTarget();
                 if (target == null || target.getMemoryWithoutUpdate().getBoolean("$hypercube_completed")) return false; // Anti-glitch
-                if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_hypercube_solved_global")) return false;
+                if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_hypercube_solved_global")) {
+                    target.getMemoryWithoutUpdate().set("$hypercube_completed", true);
+                    text.addPara("The Hypercube has already been stabilized.", Misc.getHighlightColor());
+                    dialog.getOptionPanel().clearOptions();
+                    dialog.getOptionPanel().addOption("Withdraw from Anomaly", "hypercube_leave");
+                    return true;
+                }
                 target.getMemoryWithoutUpdate().set("$hypercube_completed", true);
                 
                 Global.getSoundPlayer().playUISound("ui_char_spent_story_point", 1f, 1.2f);

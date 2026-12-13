@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 10,
-  "fluxVents": 36,
+  "fluxCapacitors": 43,
+  "fluxVents": 50,
   "goalVariant": true,
   "hullId": "junk_pirates_the_reaper",
   "hullMods": [
@@ -12,6 +12,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "junk_pirates_the_reaper_Standard",
   "weaponGroups": [
     {

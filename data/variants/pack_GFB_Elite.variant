@@ -1,7 +1,7 @@
 {
   "displayName": "Elite",
-  "fluxCapacitors": 5,
-  "fluxVents": 15,
+  "fluxCapacitors": 9,
+  "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_GFB",
   "hullMods": [
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0.5,
+  "sMods": [],
   "variantId": "pack_GFB_Elite",
   "weaponGroups": [
     {

@@ -6,6 +6,8 @@
         "goalVariant": true,
   "hullId": "pack_komondor_canebianco",
   "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_komondor_canebianco_Standard",
   "weaponGroups": [
     {

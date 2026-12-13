@@ -1,7 +1,7 @@
 {
   "displayName": "Strike",
   "fluxCapacitors": 3,
-  "fluxVents": 12,
+  "fluxVents": 14,
   "goalVariant": true,
   "hullId": "syndicate_asp_hognose_p",
   "hullMods": [

@@ -1,7 +1,7 @@
 {
   "displayName": "Spartacus",
   "fluxCapacitors": 10,
-  "fluxVents": 13,
+  "fluxVents": 17,
   "goalVariant": true,
   "hullId": "junk_pirates_langoustine",
   "hullMods": [
@@ -11,6 +11,7 @@
   "modules": [],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "junk_pirates_langoustine_Spartacus",
   "weaponGroups": [
     {

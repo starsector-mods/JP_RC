@@ -9,6 +9,8 @@
     "turretgyros"
   ],
     "quality": 0.5,
+  "permaMods": [],
+  "sMods": [],
     "variantId": "syndicate_asp_vigilance_Standard",
     "weaponGroups": [
         {

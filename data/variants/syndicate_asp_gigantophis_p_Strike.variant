@@ -1,7 +1,7 @@
 {
   "displayName": "Strike",
   "fluxCapacitors": 17,
-  "fluxVents": 15,
+  "fluxVents": 17,
   "goalVariant": true,
   "hullId": "syndicate_asp_gigantophis_p",
   "hullMods": [

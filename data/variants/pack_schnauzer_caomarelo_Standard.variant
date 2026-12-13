@@ -6,6 +6,8 @@
         "goalVariant": true,
   "hullId": "pack_schnauzer_caomarelo",
   "hullMods": ["targetingunit", "missleracks", "advancedoptics", "hardened_subsystems"],
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_schnauzer_caomarelo_Standard",
   "weaponGroups": [
     {

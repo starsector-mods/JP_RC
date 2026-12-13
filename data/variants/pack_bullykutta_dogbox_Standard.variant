@@ -1,7 +1,7 @@
 {
   "displayName": "Overdriven",
   "fluxCapacitors": 5,
-  "fluxVents": 20,
+  "fluxVents": 28,
   "goalVariant": true,
   "hullId": "pack_bullykutta_dogbox",
   "hullMods": [
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "pack_bullykutta_dogbox_Standard",
   "weaponGroups": [
     {

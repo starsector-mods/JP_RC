@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 20,
-  "fluxVents": 40,
+  "fluxCapacitors": 24,
+  "fluxVents": 50,
   "goalVariant": true,
   "hullId": "junk_pirates_orca",
   "hullMods": [
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "junk_pirates_orca_Standard",
   "weaponGroups": [
     {

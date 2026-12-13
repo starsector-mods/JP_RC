@@ -1,6 +1,6 @@
 {
   "displayName": "Marauder",
-  "fluxCapacitors": 13,
+  "fluxCapacitors": 20,
   "fluxVents": 20,
   "goalVariant": true,
   "hullId": "junk_pirates_langoustine_p",
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "junk_pirates_langoustine_p_Standard",
   "weaponGroups": [
     {

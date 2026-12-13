@@ -80,6 +80,8 @@ public class JP_YorkBar_Cmd extends BaseCommandPlugin {
         
         if ("spendCredits".equals(action)) {
             int amount = (int) params.get(1).getFloat(memoryMap);
+            if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$jp_yorkBar_mealBought")
+                    || Global.getSector().getPlayerFleet().getCargo().getCredits().get() < amount) return false;
             Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(amount);
             AddRemoveCommodity.addCreditsLossText(amount, dialog.getTextPanel());
             Global.getSector().getMemoryWithoutUpdate().set("$jp_yorkBar_mealBought", true);
@@ -92,6 +94,9 @@ public class JP_YorkBar_Cmd extends BaseCommandPlugin {
         }
         
         if ("spendSP_Cathedral".equals(action)) {
+            com.fs.starfarer.api.campaign.StarSystemAPI york = Global.getSector().getStarSystem("York");
+            if (YorkDiscoveryIntel.hasIntel() || york == null || york.getEntityById("lincoln_cathedral") == null
+                    || Global.getSector().getPlayerPerson().getStats().getStoryPoints() < 3) return false;
             Global.getSector().getPlayerPerson().getStats().spendStoryPoints(3, true, dialog.getTextPanel(), false, 1f, "Vision for Tomorrow: Acquired coordinates to the lost York sanctuary");
             Global.getSoundPlayer().playUISound("ui_char_spent_story_point", 1f, 1.2f);
             YorkDiscoveryIntel.addIntelIfNeeded(dialog.getTextPanel(), "bar");
@@ -99,6 +104,10 @@ public class JP_YorkBar_Cmd extends BaseCommandPlugin {
         }
         
         if ("spendSP_Hypercube".equals(action)) {
+            com.fs.starfarer.api.campaign.StarSystemAPI brehinni = Global.getSector().getStarSystem("Breh'Inni");
+            if (brehinni == null) brehinni = Global.getSector().getStarSystem("Brehinni");
+            if (HypercubeDiscoveryIntel.hasIntel() || brehinni == null || brehinni.getEntityById("hypercube") == null
+                    || Global.getSector().getPlayerPerson().getStats().getStoryPoints() < 3) return false;
             Global.getSector().getPlayerPerson().getStats().spendStoryPoints(3, true, dialog.getTextPanel(), false, 1f, "The Hypercube Enigma: Acquired coordinates to the anomaly");
             Global.getSoundPlayer().playUISound("ui_char_spent_story_point", 1f, 1.2f);
             HypercubeDiscoveryIntel.addIntelIfNeeded(dialog.getTextPanel(), "bar");
@@ -114,11 +123,18 @@ public class JP_YorkBar_Cmd extends BaseCommandPlugin {
         }
         
         if ("isHypercubeSolved".equals(action)) {
-            return Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_hypercube_solved_global");
+            if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_hypercube_solved_global")) return true;
+            com.fs.starfarer.api.campaign.StarSystemAPI system = Global.getSector().getStarSystem("Breh'Inni");
+            if (system == null) system = Global.getSector().getStarSystem("Brehinni");
+            com.fs.starfarer.api.campaign.SectorEntityToken cube = system == null ? null : system.getEntityById("hypercube");
+            return cube != null && cube.getMemoryWithoutUpdate().getBoolean("$hypercube_completed");
         }
         
         if ("isQuestComplete".equals(action)) {
-            return Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_york_quest_complete_global");
+            if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_york_quest_complete_global")) return true;
+            com.fs.starfarer.api.campaign.StarSystemAPI york = Global.getSector().getStarSystem("York");
+            com.fs.starfarer.api.campaign.SectorEntityToken station = york == null ? null : york.getEntityById("lincoln_cathedral");
+            return station != null && station.getMemoryWithoutUpdate().getBoolean("$alphaCoreSlotted");
         }
         
         if ("removeOption".equals(action)) {
@@ -128,6 +144,12 @@ public class JP_YorkBar_Cmd extends BaseCommandPlugin {
         }
 
         if ("completeQuest".equals(action)) {
+            MemoryAPI global = Global.getSector().getMemoryWithoutUpdate();
+            if (global.getBoolean("$global.jp_quest_fully_complete")) return false;
+            com.fs.starfarer.api.campaign.StarSystemAPI york = Global.getSector().getStarSystem("York");
+            com.fs.starfarer.api.campaign.SectorEntityToken station = york == null ? null : york.getEntityById("lincoln_cathedral");
+            if (!global.getBoolean("$global.jp_york_quest_complete_global")
+                    && (station == null || !station.getMemoryWithoutUpdate().getBoolean("$alphaCoreSlotted"))) return false;
             Global.getSector().getMemoryWithoutUpdate().set("$global.jp_quest_fully_complete", true);
             Global.getSector().getPlayerFleet().getCargo().addCommodity("omega_core", 1);
             AddRemoveCommodity.addCommodityGainText("omega_core", 1, dialog.getTextPanel());

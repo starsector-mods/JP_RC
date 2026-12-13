@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 7,
-  "fluxVents": 9,
+  "fluxCapacitors": 10,
+  "fluxVents": 10,
   "goalVariant": true,
   "hullId": "pack_schnauzer",
   "hullMods": [
@@ -10,6 +10,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "pack_schnauzer_Standard",
   "weaponGroups": [
     {

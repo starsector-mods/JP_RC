@@ -6,6 +6,8 @@
     "hullMods": [],
     "quality": 0.5,
         "goalVariant": true,
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_clementine_Wingclipper",
     "weaponGroups": [
         {

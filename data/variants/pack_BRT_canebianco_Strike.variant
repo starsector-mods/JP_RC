@@ -1,7 +1,7 @@
 {
   "displayName": "Strike",
-  "fluxCapacitors": 0,
-  "fluxVents": 18,
+  "fluxCapacitors": 8,
+  "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_BRT_canebianco",
   "hullMods": [
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0.5,
+  "sMods": [],
   "variantId": "pack_BRT_canebianco_Strike",
   "weaponGroups": [
     {

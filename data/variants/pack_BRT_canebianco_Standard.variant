@@ -1,6 +1,6 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 6,
+  "fluxCapacitors": 13,
   "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_BRT_canebianco",
@@ -11,6 +11,7 @@
   ],
   "permaMods": [],
   "quality": 0.5,
+  "sMods": [],
   "variantId": "pack_BRT_canebianco_Standard",
   "weaponGroups": [
     {

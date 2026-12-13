@@ -9,6 +9,8 @@
         "hardened_subsystems"
     ],
     "quality": 0.6,
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_clementine_Standoff",
     "weaponGroups": [
         {

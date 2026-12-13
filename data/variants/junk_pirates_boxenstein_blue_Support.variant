@@ -1,9 +1,11 @@
 {
   "displayName": "Support",
   "hullId": "junk_pirates_boxenstein_blue",
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_boxenstein_blue_Support",
   "goalVariant": true,
-  "fluxVents": 1,
+  "fluxVents": 9,
   "fluxCapacitors": 0,
   "hullMods": [
     "missleracks",

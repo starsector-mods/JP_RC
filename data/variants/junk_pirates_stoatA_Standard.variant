@@ -1,6 +1,8 @@
 {
 	"displayName":"Standard",
 	"hullId":"junk_pirates_stoatA",
+  "permaMods": [],
+  "sMods": [],
 	"variantId":"junk_pirates_stoatA_Standard",
         "goalVariant": true,
 	"fluxVents": 8,

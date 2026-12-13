@@ -9,6 +9,8 @@
   ],
     "quality": 0.5,
         "goalVariant": true,
+  "permaMods": [],
+  "sMods": [],
     "variantId": "syndicate_asp_hammerhead_Balanced",
     "weaponGroups": [
         {

@@ -1,6 +1,8 @@
 {
   "displayName": "Assault",
   "hullId": "junk_pirates_turbot",
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_turbot_Assault",
   "fluxVents": 11,
   "goalVariant": true,

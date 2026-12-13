@@ -1,6 +1,6 @@
 {
   "displayName": "Strike",
-  "fluxCapacitors": 4,
+  "fluxCapacitors": 14,
   "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_sharpei",
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "pack_sharpei_Strike",
   "weaponGroups": [
     {

@@ -2,8 +2,10 @@
   "quality":0.7,
   "displayName": "Standard",
   "hullId": "pack_ridgeback_x_rothund",
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_ridgeback_x_rothund_Standard",
-  "fluxVents": 14,
+  "fluxVents": 18,
   "goalVariant": true,
   "fluxCapacitors": 0,
   "hullMods": [

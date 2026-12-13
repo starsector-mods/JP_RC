@@ -1,6 +1,8 @@
 {
   "displayName": "Strike",
   "hullId": "junk_pirates_turbot",
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_turbot_Strike",
   "fluxVents": 14,
   "goalVariant": true,

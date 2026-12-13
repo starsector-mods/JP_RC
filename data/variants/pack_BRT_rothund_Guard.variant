@@ -9,6 +9,8 @@
     "turretgyros",
     "targetingunit"
   ],
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_BRT_rothund_Guard",
   "weaponGroups": [
     {

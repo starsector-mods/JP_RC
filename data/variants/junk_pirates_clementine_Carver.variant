@@ -1,13 +1,15 @@
 {
     "displayName": "Carver",
     "fluxCapacitors": 2,
-    "fluxVents": 0,
+    "fluxVents": 1,
     "hullId": "junk_pirates_clementine",
     "hullMods": [
     "safetyoverrides"
   ],
     "quality": 0.7,
         "goalVariant": true,
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_clementine_Carver",
     "weaponGroups": [
         {

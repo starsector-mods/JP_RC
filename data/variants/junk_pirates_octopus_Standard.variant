@@ -1,12 +1,13 @@
 {
   "displayName": "Standard",
   "fluxCapacitors": 4,
-  "fluxVents": 8,
+  "fluxVents": 11,
   "goalVariant": true,
   "hullId": "junk_pirates_octopus",
   "hullMods": [],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "junk_pirates_octopus_Standard",
   "weaponGroups": [
     {

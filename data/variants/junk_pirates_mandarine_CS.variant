@@ -8,6 +8,8 @@
     "armoredweapons"
   ],
     "quality": 0.5,
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_mandarine_CS",
   "weaponGroups": [
         {

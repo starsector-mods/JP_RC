@@ -1,6 +1,6 @@
 {
   "displayName": "Copperhead",
-  "fluxCapacitors": 7,
+  "fluxCapacitors": 20,
   "fluxVents": 20,
   "goalVariant": true,
   "hullId": "syndicate_asp_copperhead",

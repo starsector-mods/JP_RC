@@ -6,6 +6,8 @@
     "hullId": "pack_komondor_bullseye",
     "hullMods": [],
     "quality": 0.5,
+  "permaMods": [],
+  "sMods": [],
     "variantId": "pack_komondor_bullseye_Bullseye",
     "weaponGroups": [
         {

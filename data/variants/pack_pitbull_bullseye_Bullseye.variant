@@ -9,6 +9,8 @@
         "heavyarmor"
     ],
     "quality": 0.5,
+  "permaMods": [],
+  "sMods": [],
     "variantId": "pack_pitbull_bullseye_Bullseye",
     "weaponGroups": [{
         "autofire": false,

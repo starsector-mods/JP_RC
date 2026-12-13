@@ -1,6 +1,8 @@
 {
   "displayName": "Standard",
   "hullId": "pack_ridgeback",
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_ridgeback_Standard",
   "fluxVents": 20,
         "goalVariant": true,

@@ -1,10 +1,12 @@
 {
   "displayName": "Standard",
   "hullId": "pack_wirefox_caomarelo",
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_wirefox_caomarelo_Standard",
-  "fluxVents": 7,
+  "fluxVents": 10,
         "goalVariant": true,
-  "fluxCapacitors": 0,
+  "fluxCapacitors": 2,
   "hullMods": ["targetingunit", "frontemitter"],
   "weaponGroups": [
     {

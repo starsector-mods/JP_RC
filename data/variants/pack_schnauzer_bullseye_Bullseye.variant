@@ -1,11 +1,13 @@
 {
     "displayName": "Bullseye",
-    "fluxCapacitors": 7,
-    "fluxVents": 9,
+    "fluxCapacitors": 8,
+    "fluxVents": 10,
         "goalVariant": true,
     "hullId": "pack_schnauzer_bullseye",
     "hullMods": ["missleracks"],
     "quality": 0.5,
+  "permaMods": [],
+  "sMods": [],
     "variantId": "pack_schnauzer_bullseye_Bullseye",
     "weaponGroups": [
         {

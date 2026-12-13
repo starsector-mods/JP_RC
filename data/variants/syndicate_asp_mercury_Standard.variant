@@ -1,13 +1,15 @@
 {
     "displayName": "Standard",
     "fluxCapacitors": 0,
-    "fluxVents": 2,
+    "fluxVents": 6,
     "hullId": "syndicate_asp_mercury",
     "hullMods": [
     "hardenedshieldemitter"
   ],
     "goalVariant": true,
     "quality": 0.5,
+  "permaMods": [],
+  "sMods": [],
     "variantId": "syndicate_asp_mercury_Standard",
     "weaponGroups": [{
         "autofire": true,

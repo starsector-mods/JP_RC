@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 8,
-  "fluxVents": 30,
+  "fluxCapacitors": 26,
+  "fluxVents": 50,
   "goalVariant": true,
   "hullId": "pack_bulldog",
   "hullMods": [
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0.5,
+  "sMods": [],
   "variantId": "pack_bulldog_Standard",
   "weaponGroups": [
     {

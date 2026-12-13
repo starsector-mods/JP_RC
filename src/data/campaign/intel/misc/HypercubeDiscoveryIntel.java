@@ -13,9 +13,17 @@ import java.util.Set;
 
 public class HypercubeDiscoveryIntel extends BaseIntelPlugin {
     
+    private static final String KNOWN_KEY = "$jp_hypercube_coordinates_known";
+
+    private static StarSystemAPI getBrehinni() {
+        StarSystemAPI system = Global.getSector().getStarSystem("Breh'Inni");
+        return system != null ? system : Global.getSector().getStarSystem("Brehinni");
+    }
+
     public static boolean hasIntel() {
+        if (Global.getSector().getMemoryWithoutUpdate().getBoolean(KNOWN_KEY)) return true;
         if (Global.getSector().getIntelManager().hasIntelOfClass(HypercubeDiscoveryIntel.class)) return true;
-        StarSystemAPI sys = Global.getSector().getStarSystem("Breh'Inni");
+        StarSystemAPI sys = getBrehinni();
         if (sys != null) {
             SectorEntityToken hc = sys.getEntityById("hypercube");
             if (hc != null && hc.getMemoryWithoutUpdate().getBoolean("$hypercube_completed")) {
@@ -26,7 +34,9 @@ public class HypercubeDiscoveryIntel extends BaseIntelPlugin {
     }
     
     public static void addIntelIfNeeded(com.fs.starfarer.api.campaign.TextPanelAPI text, String source) {
-        if (!hasIntel()) {
+        boolean known = hasIntel();
+        Global.getSector().getMemoryWithoutUpdate().set(KNOWN_KEY, true);
+        if (!known) {
             HypercubeDiscoveryIntel intel = new HypercubeDiscoveryIntel(source);
             Global.getSector().getIntelManager().addIntel(intel, false, text);
             Global.getSector().addScript(intel);
@@ -63,7 +73,7 @@ public class HypercubeDiscoveryIntel extends BaseIntelPlugin {
     @Override
     protected void advanceImpl(float amount) {
         if (completed) return;
-        StarSystemAPI sys = Global.getSector().getStarSystem("Breh'Inni");
+        StarSystemAPI sys = getBrehinni();
         if (sys != null) {
             SectorEntityToken hc = sys.getEntityById("hypercube");
             if (hc != null && hc.getMemoryWithoutUpdate().getBoolean("$hypercube_completed")) {
@@ -133,7 +143,7 @@ public class HypercubeDiscoveryIntel extends BaseIntelPlugin {
 
     @Override
     public SectorEntityToken getMapLocation(SectorMapAPI map) {
-        StarSystemAPI sys = Global.getSector().getStarSystem("Breh'Inni");
+        StarSystemAPI sys = getBrehinni();
         if (sys != null) {
             SectorEntityToken hc = sys.getEntityById("hypercube");
             if (hc != null) return hc;

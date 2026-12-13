@@ -2,13 +2,15 @@
 	"quality":0.5,
     "displayName": "Standard",
     "fluxCapacitors": 0,
-    "fluxVents": 4,
+    "fluxVents": 5,
         "goalVariant": true,
     "hullId": "syndicate_asp_cerberus",
     "hullMods": [
     "heavyarmor",
     "hardenedshieldemitter"
   ],
+  "permaMods": [],
+  "sMods": [],
     "variantId": "syndicate_asp_cerberus_Standard",
     "weaponGroups": [
         {

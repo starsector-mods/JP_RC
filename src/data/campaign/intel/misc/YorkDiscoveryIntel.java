@@ -22,7 +22,10 @@ public class YorkDiscoveryIntel extends BaseIntelPlugin {
         SANCTUARY_AWAKENED
     }
 
+    private static final String KNOWN_KEY = "$jp_york_coordinates_known";
+
     public static boolean hasIntel() {
+        if (Global.getSector().getMemoryWithoutUpdate().getBoolean(KNOWN_KEY)) return true;
         if (Global.getSector().getIntelManager().hasIntelOfClass(YorkDiscoveryIntel.class)) return true;
         // Check if organic discovery already completed it
         com.fs.starfarer.api.campaign.StarSystemAPI york = Global.getSector().getStarSystem("York");
@@ -36,7 +39,9 @@ public class YorkDiscoveryIntel extends BaseIntelPlugin {
     }
 
     public static void addIntelIfNeeded(TextPanelAPI textPanel, String source) {
-        if (hasIntel()) return;
+        boolean known = hasIntel();
+        Global.getSector().getMemoryWithoutUpdate().set(KNOWN_KEY, true);
+        if (known) return;
         YorkDiscoveryIntel intel = new YorkDiscoveryIntel(source);
         Global.getSector().getIntelManager().addIntel(intel, false, textPanel);
         Global.getSector().addScript(intel);

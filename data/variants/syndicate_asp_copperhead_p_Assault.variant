@@ -1,7 +1,7 @@
 {
   "displayName": "Assault",
   "fluxCapacitors": 14,
-  "fluxVents": 25,
+  "fluxVents": 27,
   "goalVariant": true,
   "hullId": "syndicate_asp_copperhead_p",
   "hullMods": [
@@ -12,6 +12,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "syndicate_asp_copperhead_p_Assault",
   "weaponGroups": [
     {

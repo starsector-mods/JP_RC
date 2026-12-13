@@ -1,8 +1,8 @@
 {
   "quality": 0.5,
   "displayName": "Standard",
-  "fluxCapacitors": 0,
-  "fluxVents": 13,
+  "fluxCapacitors": 5,
+  "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_pitbull_canebianco",
   "hullMods": [
@@ -10,6 +10,8 @@
     "eccm",
     "auxiliarythrusters"
   ],
+  "permaMods": [],
+  "sMods": [],
   "variantId": "pack_pitbull_canebianco_Standard",
   "weaponGroups": [
     {

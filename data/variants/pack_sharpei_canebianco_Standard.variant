@@ -1,12 +1,13 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 12,
-  "fluxVents": 14,
+  "fluxCapacitors": 20,
+  "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_sharpei_canebianco",
   "hullMods": [],
   "permaMods": [],
   "quality": 0.5,
+  "sMods": [],
   "variantId": "pack_sharpei_canebianco_Standard",
   "weaponGroups": [
     {

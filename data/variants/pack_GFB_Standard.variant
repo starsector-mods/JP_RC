@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 9,
-  "fluxVents": 14,
+  "fluxCapacitors": 12,
+  "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_GFB",
   "hullMods": [
@@ -10,6 +10,7 @@
   ],
   "permaMods": [],
   "quality": 0.5,
+  "sMods": [],
   "variantId": "pack_GFB_Standard",
   "weaponGroups": [
     {

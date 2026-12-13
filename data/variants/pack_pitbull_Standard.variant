@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
-  "fluxCapacitors": 3,
-  "fluxVents": 18,
+  "fluxCapacitors": 6,
+  "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_pitbull",
   "hullMods": [
@@ -10,6 +10,7 @@
   ],
   "permaMods": [],
   "quality": 0.5,
+  "sMods": [],
   "variantId": "pack_pitbull_Standard",
   "weaponGroups": [
     {

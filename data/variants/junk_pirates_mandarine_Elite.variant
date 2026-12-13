@@ -6,6 +6,8 @@
     "hullId": "junk_pirates_mandarine",
     "hullMods": [],
     "quality": 0.7,
+  "permaMods": [],
+  "sMods": [],
   "variantId": "junk_pirates_mandarine_Elite",
   "weaponGroups": [
         {

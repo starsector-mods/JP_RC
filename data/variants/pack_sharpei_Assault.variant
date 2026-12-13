@@ -1,6 +1,6 @@
 {
   "displayName": "Assault",
-  "fluxCapacitors": 0,
+  "fluxCapacitors": 2,
   "fluxVents": 20,
   "goalVariant": true,
   "hullId": "pack_sharpei",
@@ -9,6 +9,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "pack_sharpei_Assault",
   "weaponGroups": [
     {

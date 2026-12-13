@@ -89,8 +89,12 @@ public class LincolnCathedralCradle extends BaseCommandPlugin {
         }
 
         if ("slot".equals(action)) {
-            if (station.getMemoryWithoutUpdate().getBoolean(MEMORY_KEY_SLOTTED)) return false;
-            if (Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_york_quest_complete_global")) return false;
+            if (station.getMemoryWithoutUpdate().getBoolean(MEMORY_KEY_SLOTTED)
+                    || Global.getSector().getMemoryWithoutUpdate().getBoolean("$global.jp_york_quest_complete_global")) {
+                text.addPara("The Cathedral's neural cradle is already active.", Misc.getHighlightColor());
+                options.addOption("Return to the station concourse", "lincolnCathedralBack");
+                return true;
+            }
 
             if (cargo == null || cargo.getCommodityQuantity(Commodities.ALPHA_CORE) < 1) {
                 text.addPara("You do not have an Alpha Core to slot into the cradle.", Misc.getNegativeHighlightColor());

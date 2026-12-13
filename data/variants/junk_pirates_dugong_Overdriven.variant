@@ -1,8 +1,8 @@
 {
   "displayName": "Assault",
   "fluxCapacitors": 0,
-  "fluxVents": 11,
-  "goalVariant": false,
+  "fluxVents": 18,
+  "goalVariant": true,
   "hullId": "junk_pirates_dugong",
   "hullMods": [
     "heavyarmor",
@@ -11,6 +11,7 @@
   ],
   "permaMods": [],
   "quality": 0,
+  "sMods": [],
   "variantId": "junk_pirates_dugong_Overdriven",
   "weaponGroups": [
     {
