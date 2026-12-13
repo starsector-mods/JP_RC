@@ -17,10 +17,7 @@
       "autofire": true,
       "mode": "LINKED",
       "weapons": {
-        "WS 005": "junk_pirates_cutlass",
-        "WS 010": "railgun",
-        "WS 008": "railgun",
-        "WS 009": "railgun"
+        "WS 005": "junk_pirates_cutlass"
       }
     },
     {
@@ -30,7 +27,10 @@
         "WS 015": "hveldriver",
         "WS 003": "hveldriver",
         "WS 004": "gravitonbeam",
-        "WS 006": "gravitonbeam"
+        "WS 006": "gravitonbeam",
+        "WS 010": "railgun",
+        "WS 008": "railgun",
+        "WS 009": "railgun"
       }
     },
     {
@@ -38,18 +38,18 @@
       "mode": "LINKED",
       "weapons": {
         "WS 012": "lightmg",
-        "WS 001": "flak",
         "WS 011": "pdlaser",
         "WS 017": "pdlaser",
-        "WS 018": "pdlaser",
-        "WS 002": "flak"
+        "WS 018": "pdlaser"
       }
     },
     {
       "autofire": true,
       "mode": "LINKED",
       "weapons": {
-        "WS 007": "guardian"
+        "WS 007": "guardian",
+        "WS 001": "flak",
+        "WS 002": "flak"
       }
     },
     {

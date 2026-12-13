@@ -23,11 +23,17 @@
         "WS 005": "lightmg",
         "WS 006": "vulcan",
         "WS 007": "vulcan",
-        "WS 010": "dualflak",
         "WS 011": "pdlaser",
         "WS 012": "pdlaser",
         "WS 013": "pdlaser",
         "WS 014": "pdlaser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 010": "dualflak"
       }
     },
     {

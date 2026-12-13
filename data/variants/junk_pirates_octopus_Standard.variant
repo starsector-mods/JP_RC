@@ -14,11 +14,17 @@
       "autofire": true,
       "mode": "LINKED",
       "weapons": {
-        "WS 001": "flak",
         "WS 002": "vulcan",
         "WS 003": "vulcan",
         "WS 004": "junk_pirates_scatterpd",
         "WS 008": "junk_pirates_scatterpd"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "flak"
       }
     },
     {

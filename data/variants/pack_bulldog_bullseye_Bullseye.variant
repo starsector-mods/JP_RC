@@ -34,16 +34,22 @@
       "autofire": true,
       "mode": "LINKED",
       "weapons": {
+        "WS 003": "pulselaser",
+        "WS 004": "pulselaser",
+        "WS 005": "pulselaser",
+        "WS 006": "pulselaser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
         "WS 007": "irpulse",
         "WS 008": "irpulse",
         "WS 013": "irpulse",
         "WS 014": "irpulse",
         "WS 017": "irpulse",
-        "WS 018": "irpulse",
-        "WS 003": "pulselaser",
-        "WS 004": "pulselaser",
-        "WS 005": "pulselaser",
-        "WS 006": "pulselaser"
+        "WS 018": "irpulse"
       }
     },
     {
