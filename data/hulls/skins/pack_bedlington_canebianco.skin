@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 2,
 	"baseHullId":"pack_bedlington",
 	"skinHullId":"pack_bedlington_canebianco",
 	"hullName":"Bedlington (CB)",

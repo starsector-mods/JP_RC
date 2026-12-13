@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 3,
 	"baseHullId":"pack_BRT",
 	"skinHullId":"pack_BRT_rothund",
 	"hullName":"BRT (RH)",

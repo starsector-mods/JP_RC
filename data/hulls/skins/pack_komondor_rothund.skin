@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 4,
 	"baseHullId":"pack_komondor",
 	"skinHullId":"pack_komondor_rothund",
 	"hullName":"Komondor (RH)",

@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 3,
 	"baseHullId":"pack_pitbull",
 	"skinHullId":"pack_pitbull_bullseye",
 	"hullName":"Pitbull (BE)",

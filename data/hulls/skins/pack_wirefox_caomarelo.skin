@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 1,
 	"baseHullId":"pack_wirefox",
 	"skinHullId":"pack_wirefox_caomarelo",
 	"hullName":"Wirefox (CA)",

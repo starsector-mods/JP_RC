@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 2,
 	"baseHullId":"pack_schnauzer",
 	"skinHullId":"pack_schnauzer_canebianco",
 	"hullName":"Schnauzer (CB)",

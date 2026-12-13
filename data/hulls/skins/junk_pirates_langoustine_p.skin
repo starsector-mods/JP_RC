@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 3,
 	"baseHullId":"junk_pirates_langoustine",
 	"skinHullId":"junk_pirates_langoustine_p",
 	"hullName":"Langoustine (P)",

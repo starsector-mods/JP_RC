@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 1,
 	"baseHullId":"pack_samoyed",
 	"skinHullId":"pack_samoyed_caomarelo",
 	"hullName":"Samoyed (CA)",

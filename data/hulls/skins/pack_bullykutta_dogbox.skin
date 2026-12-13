@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 7,
 	"baseHullId":"pack_bullykutta",
 	"skinHullId":"pack_bullykutta_dogbox",
 	"hullName":"Dog Box",

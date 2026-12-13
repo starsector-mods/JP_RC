@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 4,
 	"baseHullId":"junk_pirates_boxenstein",
 	"skinHullId":"junk_pirates_boxenstein_blue",
 	"hullName":"Boxenstein (Blue)",

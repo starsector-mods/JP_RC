@@ -1,4 +1,5 @@
 {
+	"parts/dmod": 3,
 	"baseHullId":"pack_ridgeback_x",
 	"skinHullId":"pack_ridgeback_x_rothund",
 	"hullName":"Ridgeback X (RH)",
