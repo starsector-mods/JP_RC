@@ -1,0 +1,56 @@
+# JP_RC balance implementation checklist
+
+This checklist tracks the balance review and implementation. Preserve faction identity, existing persistent IDs, and ship geometry by default. Campaign fleet points and combat deployment costs must be assessed separately. Numerical candidates remain provisional until tested in game.
+
+## Phase 0 — Effective baseline
+
+- [x] Record the starting commit (`03ff665`), mod version 3.6.3, and configured game version 0.98.5a-RC10.
+- [x] Inventory 105 `.ship` hulls, 19 skins, 195 variants, 67 weapon-data entries, and 22 wing entries.
+- [x] Check CSV row widths; strict JSON parsing passes for hulls, skins, variants, projectile files, and faction files.
+- [x] Identify hulls and skins whose fleet-point and base recovery/deployment references differ.
+- [ ] Reconcile 65 `.wpn` and 26 `.proj` files with the broader equipment inventory and account for internal entries.
+- [ ] Resolve every hull and skin in the game, including effective deployment cost, mounted built-ins, fighter bays, and hull-size-specific modifiers.
+- [ ] Establish comparable vanilla loadouts, dependency versions, and a repeatable game-performance baseline.
+
+## Phase 1 — Correctness
+
+- [x] Confirm chaff gameplay probability and quantity are derived from tooltip highlight text; design a data-driven replacement preserving current values before changing balance.
+- [x] Confirm Bully Kutta Dogbox includes built-in Safety Overrides; intent and runtime behavior remain unverified.
+- [x] Run a preliminary static OP audit. Raven, Reaper, Bulldog and Bulldog (BE) have at least 20 unspent OP in their listed mobile loadouts; determine whether intentional before changing them.
+- [ ] Validate all variant slot compatibility, OP budgets, fighter complements, and referenced IDs with skin inheritance and Starsector's actual rules. Fighter/drone zero-OP and station module results are not ordinary over/under-budget errors.
+- [ ] Validate internal equipment visibility, faction equipment pools, and references using Starsector-compatible parsers.
+- [ ] Verify source/JAR consistency and Java 17 in a temporary build; do not assume the checked-in JAR represents current source until compared.
+- [ ] Implement and test approved correctness fixes; preserve existing gameplay values and save identifiers where possible.
+- [ ] Load, save, and reload representative existing saves; record versions and mod combinations. Save compatibility remains unverified.
+
+## Phase 2 — Weapons and fighters
+
+- [ ] Benchmark Scrapjet replacement damage, EMP, ammo/endurance and chaff production.
+- [ ] Measure Affenpinscher interception and guidance disruption against representative missiles.
+- [ ] Measure actual Grape submunition delivery, saturation and endurance.
+- [ ] Account for built-in weapons when benchmarking their hulls.
+- [ ] Measure fighter payload delivery, interception, replacement, uptime and carrier support by role.
+
+## Phase 3 — Systems and fleet effects
+
+- [ ] Test the existing Hijacking Suite at its requested 30-second duration, including ownership cleanup and counterplay. Do not shorten or replace it without an explicit decision.
+- [ ] Test concurrent Mason Refractor effects and restoration of target state.
+- [ ] Test Heavy Interdiction Suite reapplication and compatibility with external weapon-disable effects.
+- [ ] Measure the existing centralized P.A.C.K. Mesh controller in mixed fleets before considering caps.
+- [ ] Evaluate Alpha Call, Overdrive, movement, phase and drone systems in isolation and in fleet combinations.
+
+## Phase 4 — Hull and skin balance
+
+- [x] Set King Cobra and King Cobra (F) base `supplies/rec` to 38 and 40, respectively, matching the previously requested combat deployment cost targets. Their FP remains 38 and 40. Confirm effective DP in game.
+- [ ] Revisit earlier FP-only adjustments individually; do not synchronize all FP and DP fields automatically.
+- [ ] Compare frigates and destroyers, then cruisers and capitals, using actual effective DP and equivalent fits.
+- [ ] Review all specialist skins for intended trade-offs rather than strict upgrades.
+- [ ] Test stations and modular bosses as complete encounters.
+
+## Phase 5 — Validation and release
+
+- [ ] Run equal-DP ship and mixed-fleet battles against vanilla; measure repeated outcomes, fighter uptime, missile interception and long-fight endurance.
+- [ ] Profile large battles against the recorded baseline before adding optimization infrastructure.
+- [ ] Verify no severe combat errors or lingering ownership, modifier or weapon state after effect expiration.
+- [ ] Update descriptions, version metadata, changelog and built JAR when implementation warrants it.
+- [ ] Document test coverage and unresolved limitations; commit and push completed changes.
