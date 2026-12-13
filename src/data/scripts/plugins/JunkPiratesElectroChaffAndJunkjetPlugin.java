@@ -70,8 +70,10 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
 
     // these three are used to store stuff dynamically and need to be cleared
     private static HashMap<WeaponAPI, WeightedRandomPicker<Integer>> CHAFF_SPAWN_ROLLERS = new HashMap<>();
-    private static Set<MissileAPI> CHAFF = new HashSet<>();
-    private static Set<MissileAPI> CHAFF_SPENT = new HashSet<>();
+    private static final Set<MissileAPI> CHAFF = new HashSet<>();
+    private static final Set<MissileAPI> CHAFF_SPENT = new HashSet<>();
+    private static final Set<MissileAPI> CHAFF_VIEW = Collections.unmodifiableSet(CHAFF);
+    private static final Set<MissileAPI> CHAFF_SPENT_VIEW = Collections.unmodifiableSet(CHAFF_SPENT);
     private static final HashMap<ShipAPI, Float> LAST_LAUNCHER_BURST = new HashMap<>();
 
     @Override
@@ -120,9 +122,19 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
             }
         }
 
-        // replaces scrapjet missiles and fake electrochaff
-        // Replacement removes and spawns projectiles, so iterate a stable snapshot.
-        List<DamagingProjectileAPI> projectiles = new ArrayList<>(engine.getProjectiles());
+        // Build a stable snapshot only of projectiles this plugin can replace.
+        // The scan must finish before removal/spawning mutates the engine list.
+        List<DamagingProjectileAPI> projectiles = null;
+        for (DamagingProjectileAPI candidate : engine.getProjectiles()) {
+            if (candidate == null) continue;
+            String id = candidate.getProjectileSpecId();
+            if (ELECTROCHAFF_PROJ_BASE_ID.equals(id) || JUNKJET_PROJ_BASE_ID.equals(id)
+                    || JUNKJET_MICRO_PROJ_BASE_ID.equals(id)) {
+                if (projectiles == null) projectiles = new ArrayList<>();
+                projectiles.add(candidate);
+            }
+        }
+        if (projectiles == null) return;
         int size = projectiles.size();
         for (int i = 0; i < size; i++) {
             DamagingProjectileAPI proj = projectiles.get(i);
@@ -231,12 +243,12 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
 
     // returns the list of active chaff
     public static Set<MissileAPI> getChaff() {
-        return Collections.unmodifiableSet(CHAFF);
+        return CHAFF_VIEW;
     }
 
     // returns the list of spent chaff
     public static Set<MissileAPI> getChaffSpent() {
-        return Collections.unmodifiableSet(CHAFF_SPENT);
+        return CHAFF_SPENT_VIEW;
     }
 
     // spawns a new chaff particle and adds it to the active list

@@ -161,7 +161,6 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
             // 4. Register Combat Plugin for the 360-degree containment & internal deflection loop
             Global.getCombatEngine().addPlugin(new BaseEveryFrameCombatPlugin() {
                 private float elapsed = 0f;
-                private final Set<DamagingProjectileAPI> reflectedSet = new HashSet<>();
                 private final Set<DamagingProjectileAPI> blockedOuterSet = new HashSet<>();
 
                 @Override
@@ -276,19 +275,20 @@ public class JunkPiratesMasonRefractorStats extends BaseShipSystemScript {
                     // A. Block Outside Projectiles (iterate over snapshot list to avoid CME on removeEntity)
                     List<DamagingProjectileAPI> projectiles = new java.util.ArrayList<>(Global.getCombatEngine().getProjectiles());
                     for (DamagingProjectileAPI proj : projectiles) {
-                        if (proj == null) continue;
-                        float dist = Misc.getDistance(proj.getLocation(), targetLoc);
-
-                        // EXTERNAL SHIELDING: Outside hostile or friendly fire hitting the outer prison shell
-                        if (proj.getSource() != mainTarget && !blockedOuterSet.contains(proj)) {
-                            if (dist <= currentRadius + 20f && dist >= currentRadius - 20f) {
-                                Vector2f vel = proj.getVelocity();
-                                Vector2f toCenter = Vector2f.sub(targetLoc, proj.getLocation(), new Vector2f());
-                                if (Vector2f.dot(vel, toCenter) > 0f) {
-                                    blockedOuterSet.add(proj);
-                                    Global.getCombatEngine().addHitParticle(proj.getLocation(), new Vector2f(), 40f, 1f, 0.12f, SHIELD_COLOR);
-                                    Global.getCombatEngine().removeEntity(proj);
-                                }
+                        if (proj == null || proj.getSource() == mainTarget || blockedOuterSet.contains(proj)) continue;
+                        Vector2f location = proj.getLocation();
+                        // Cheap bounding-box rejection; retain the exact annulus test near the shell.
+                        float outer = currentRadius + 20f;
+                        if (Math.abs(targetLoc.x - location.x) > outer
+                                || Math.abs(targetLoc.y - location.y) > outer) continue;
+                        float dist = Misc.getDistance(location, targetLoc);
+                        if (dist <= outer && dist >= currentRadius - 20f) {
+                            Vector2f vel = proj.getVelocity();
+                            Vector2f toCenter = Vector2f.sub(targetLoc, location, new Vector2f());
+                            if (Vector2f.dot(vel, toCenter) > 0f) {
+                                blockedOuterSet.add(proj);
+                                Global.getCombatEngine().addHitParticle(location, new Vector2f(), 40f, 1f, 0.12f, SHIELD_COLOR);
+                                Global.getCombatEngine().removeEntity(proj);
                             }
                         }
                     }

@@ -79,17 +79,15 @@ public class JunkPiratesExplorerFleetManager extends BaseCampaignEventListener i
     
     @Override
     public void advance(float amount) {
+        if (Global.getSector() == null || Global.getSector().getClock() == null) return;
         if (!hasRunSweep) {
             if (activeJunkFleets == null) activeJunkFleets = new java.util.LinkedList<>();
             if (activeJunkFleets.isEmpty()) {
+                java.util.Set<CampaignFleetAPI> seenFleets = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<CampaignFleetAPI, Boolean>());
                 for (com.fs.starfarer.api.campaign.LocationAPI loc : Global.getSector().getAllLocations()) {
                     for (com.fs.starfarer.api.campaign.CampaignFleetAPI f : loc.getFleets()) {
                         if (f != null && f.getMemoryWithoutUpdate() != null && f.getMemoryWithoutUpdate().getBoolean("$junkPirateExplorers")) {
-                            boolean found = false;
-                            for (JunkPiratesExplorerFleetAssignmentAI.JunkPiratesExplorerData rd : activeJunkFleets) {
-                                if (rd.fleet == f) { found = true; break; }
-                            }
-                            if (!found) {
+                            if (seenFleets.add(f)) {
                                 activeJunkFleets.add(new JunkPiratesExplorerFleetAssignmentAI.JunkPiratesExplorerData(f));
                             }
                         }
@@ -99,7 +97,6 @@ public class JunkPiratesExplorerFleetManager extends BaseCampaignEventListener i
             hasRunSweep = true;
         }
 
-        if (Global.getSector() == null || Global.getSector().getClock() == null) return;
         float days = Global.getSector().getClock().convertToDays(amount);
         
         getTracker().advance(days);
@@ -107,13 +104,12 @@ public class JunkPiratesExplorerFleetManager extends BaseCampaignEventListener i
             return;
         }
 
-        List<JunkPiratesExplorerData> toRemove = new ArrayList<JunkPiratesExplorerData>();
-        for (JunkPiratesExplorerData rd : activeJunkFleets) {
+        for (java.util.Iterator<JunkPiratesExplorerData> iterator = activeJunkFleets.iterator(); iterator.hasNext();) {
+            JunkPiratesExplorerData rd = iterator.next();
             if (rd.fleet == null || !rd.fleet.isAlive() || rd.fleet.getContainingLocation() == null) {
-                toRemove.add(rd);
+                iterator.remove();
             }
         }
-        activeJunkFleets.removeAll(toRemove);
         
         boolean junk_markets = false; // check the Junk Pirates have a presence
         

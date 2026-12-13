@@ -1,6 +1,6 @@
 # JP_RC faction identity and equipment review
 
-Review basis: repository data and scripts, December 2026. This is a static review, not a simulation or live battle balance study. Fleet doctrine and priority lists indicate eligibility and preference, not measured encounter frequencies. The package contains Junk Pirates, P.A.C.K. and ASP Syndicate; its internal stations, system projectiles, alternate warheads and drones are distinguished from player-mountable equipment below. Damage values are data values, not guaranteed DPS or damage after armor, shields, hit rate and flux effects.
+Review basis: repository data and scripts, December 2026. This is a historical snapshot; later balance changes and variants may supersede numerical entries. The hull census uses campaign fleet points, not combat deployment points. This is a static review, not a simulation or live battle balance study. Fleet doctrine and priority lists indicate eligibility and preference, not measured encounter frequencies. The package contains Junk Pirates, P.A.C.K. and ASP Syndicate; its internal stations, system projectiles, alternate warheads and drones are distinguished from player-mountable equipment below. Damage values are data values, not guaranteed DPS or damage after armor, shields, hit rate and flux effects.
 
 ## Verdict
 
@@ -10,7 +10,7 @@ Faction weapon pools now have clearer preferences: Junk Pirates and P.A.C.K. no 
 
 ## Current findings and next checks
 
-1. **Scrap weapons:** The rack and pod retain 48 missiles at 200 nominal damage each. The medium pod now has a six-second chargedown rather than the rack's eight seconds. Both the Shock Beam and qualifying EMP Scrapjets consume 75% of eligible nearby chaff, rounded up; the beam does so once per full-brightness pulse. Live combat must establish whether the pod's faster cycle justifies its larger slot and OP cost and whether the chaff effects are visually and tactically balanced.
+1. **Scrap weapons:** The rack and pod retain 48 missiles at 100 nominal damage each. The medium pod now has a six-second chargedown rather than the rack's eight seconds. Both the Shock Beam and qualifying EMP Scrapjets consume 75% of eligible nearby chaff, rounded up; the beam does so once per full-brightness pulse. Live combat must establish whether the pod's faster cycle justifies its larger slot and OP cost and whether the chaff effects are visually and tactically balanced.
 2. **Faction weapon pools:** Junk Pirates retain low-tech, midline, missile, base, and faction-specific blueprint access. P.A.C.K. has the same broad categories with its own faction tags and explicit ballistic and missile priorities. ASP retains base, midline, missile, high-tech and faction access, with energy and support priorities. These describe configuration, not guaranteed generated loadouts or exclusive player access.
 3. **P.A.C.K. stacking:** Mesh provides formation mobility, shield and range bonuses and increases fighter fire rate by 10%; Alpha Call provides 10% ballistic and energy damage to up to ten ships including its source, excludes fighters, and disrupts a quarry; Triforce Overdrive provides weapon fire rate, weapon handling and flux bonuses. Multiple Alpha Calls use the strongest damage bonus rather than stacking. Test their combined combat effect in live battles.
 4. **Overclocked descriptions:** The text now attributes maintenance and readiness penalties to the hullmod and explains that other hull refit changes supply any performance differences. The scripts did not receive new combat bonuses.
@@ -52,89 +52,89 @@ The inventory below lists repository rows. Built-in or hidden equipment is inclu
 - **Levin Strike Fighter** — Hull ID: pack_levin; OP: 0; Speed: 105.
 - **Orb Weaver Heavy Fighter** — Hull ID: junk_pirates_orbweaver; System: flarelauncher_fighter; OP: 0; Speed: 180.
 - **Latrodectus Interceptor** — Hull ID: junk_pirates_latrodectus; OP: 0; Speed: 190.
-- **Sickle** — Hull ID: junk_pirates_sickle; Designation: Frigate; System: junk_pirates_electrochafflauncher; DP: 5; OP: 40; Speed: 190.
-- **Hammer** — Hull ID: junk_pirates_hammer; Designation: Frigate; System: fastmissileracks; DP: 5; OP: 45; Speed: 140.
-- **Clam** — Hull ID: junk_pirates_clam; Designation: Frigate; System: junk_pirates_electrochafflauncher; DP: 5; OP: 45; Speed: 90.
-- **Clementine** — Hull ID: junk_pirates_clementine; Designation: Frigate; System: junk_pirates_burst_jets; DP: 5; OP: 45; Speed: 140.
-- **Mandarine** — Hull ID: junk_pirates_mandarine; Designation: Frigate; System: junk_pirates_electrochafflauncher; DP: 5; OP: 45; Speed: 130.
-- **Stoat (B Variant)** — Hull ID: junk_pirates_stoatB; Designation: Light Freighter; System: burndrive; DP: 2; OP: 25; Speed: 130.
-- **Stoat (A Variant)** — Hull ID: junk_pirates_stoatA; Designation: Light Freighter; System: burndrive; DP: 2; OP: 25; Speed: 130.
-- **Wirefox** — Hull ID: pack_wirefox; Designation: Frigate; System: maneuveringjets; DP: 5; OP: 45; Speed: 165.
-- **Wirefox (SH)** — Hull ID: pack_wirefox_sh; Designation: Shuttle; System: flarelauncher; DP: 4; OP: 40; Speed: 155.
-- **Bedlington** — Hull ID: pack_bedlington; Designation: Frigate; System: canister_flak; DP: 5; OP: 30; Bays: 1; Speed: 180.
-- **Samoyed** — Hull ID: pack_samoyed; Designation: Combat Freighter; System: burndrive; DP: 4; OP: 35; Speed: 140.
-- **Samoyed (Base)** — Hull ID: pack_samoyed_decoupled; Designation: Combat Freighter; System: burndrive; DP: 3; OP: 35; Speed: 160.
-- **Schnauzer** — Hull ID: pack_schnauzer; Designation: Frigate; System: maneuveringjets; DP: 5; OP: 50; Speed: 180.
-- **Diamondback** — Hull ID: syndicate_asp_diamondback; Designation: Combat Freighter; System: flarelauncher_active; DP: 4; OP: 45; Speed: 195.
-- **Diamondback (F)** — Hull ID: syndicate_asp_diamondback_p; Designation: Frigate; System: maneuveringjets; DP: 5; OP: 50; Speed: 195.
-- **Tangerine** — Hull ID: junk_pirates_tangerine; Designation: Frigate; System: junk_pirates_burst_jets; DP: 10; OP: 55; Speed: 170.
-- **Tangerine (Blue)** — Hull ID: junk_pirates_tangerine_blue; Designation: Frigate; System: junk_pirates_burst_jets; DP: 11; OP: 55; Speed: 180.
-- **Octopus** — Hull ID: junk_pirates_octopus; Designation: Carrier; System: junk_pirates_electrochafflauncher; DP: 12; OP: 75; Bays: 2; Speed: 50.
-- **Boxenstein** — Hull ID: junk_pirates_boxenstein; Designation: Destroyer; System: maneuveringjets; DP: 10; OP: 95; Speed: 50.
-- **Boxer** — Hull ID: junk_pirates_boxer; Designation: Destroyer; System: maneuveringjets; DP: 9; OP: 85; Speed: 60.
-- **Langoustine** — Hull ID: junk_pirates_langoustine; Designation: Destroyer; System: highenergyfocus; DP: 13; OP: 90; Bays: 1; Speed: 105.
-- **Satsuma** — Hull ID: junk_pirates_satsuma; Designation: Destroyer; System: junk_pirates_burst_jets; DP: 11; OP: 85; Speed: 95.
-- **Scythe** — Hull ID: junk_pirates_scythe; Designation: Destroyer; System: junk_pirates_electrochafflauncher; DP: 8; OP: 65; Speed: 115.
-- **Turbot** — Hull ID: junk_pirates_turbot; Designation: Destroyer; System: junk_pirates_interdictor; DP: 12; OP: 70; Bays: 1; Speed: 85.
-- **Ridgeback** — Hull ID: pack_ridgeback; Designation: Combat Freighter; System: pack_tri_overcharge; DP: 9; OP: 85; Bays: 1; Speed: 80.
-- **Ridgeback X** — Hull ID: pack_ridgeback_x; Designation: Destroyer; System: pack_tri_overcharge; DP: 10; OP: 75; Bays: 1; Speed: 85.
-- **Pitbull** — Hull ID: pack_pitbull; Designation: Destroyer; System: maneuveringjets; DP: 8; OP: 75; Speed: 60.
-- **BRT** — Hull ID: pack_BRT; Designation: Destroyer; System: maneuveringjets; DP: 8; OP: 80; Speed: 80.
-- **BRT (CB)** — Hull ID: pack_BRT_canebianco; Designation: Destroyer; System: maneuveringjets; DP: 9; OP: 90; Bays: 1; Speed: 80.
-- **Komondor** — Hull ID: pack_komondor; Designation: Destroyer; System: pack_tri_overcharge; DP: 14; OP: 80; Speed: 75.
-- **Labrador** — Hull ID: pack_labrador; Designation: Destroyer; System: burndrive; DP: 7; OP: 50; Bays: 1; Speed: 75.
-- **GFB** — Hull ID: pack_GFB; Designation: Combat Carrier; System: pack_keflusker; DP: 12; OP: 85; Bays: 2; Speed: 70.
-- **Shar Pei** — Hull ID: pack_sharpei; Designation: Destroyer; System: pack_skimmer; DP: 8; OP: 90; Speed: 75.
-- **Shar Pei (CB)** — Hull ID: pack_sharpei_canebianco; Designation: Destroyer; System: flarelauncher_active; DP: 12; OP: 100; Speed: 75.
-- **Copperhead** — Hull ID: syndicate_asp_copperhead; Designation: Combat Carrier; System: targetingfeed; DP: 10; OP: 105; Bays: 2; Speed: 80.
-- **Copperhead (F)** — Hull ID: syndicate_asp_copperhead_p; Designation: Light Cruiser; System: plasmajets; DP: 16; OP: 140; Speed: 90.
-- **Spinone** — Hull ID: pack_spinone; Designation: Carrier; System: pack_trilat_algorithms; DP: 22; OP: 95; Bays: 3; Speed: 60.
-- **Hognose** — Hull ID: syndicate_asp_hognose; Designation: Light Carrier; System: reservewing; DP: 8; OP: 80; Bays: 2; Speed: 75.
-- **Hognose (F)** — Hull ID: syndicate_asp_hognose_p; Designation: Light Combat Carrier; System: maneuveringjets; DP: 10; OP: 90; Bays: 2; Speed: 85.
-- **Dugong** — Hull ID: junk_pirates_dugong; Designation: Cruiser; System: ammofeed; DP: 18; OP: 145; Speed: 60.
-- **Orcenstein** — Hull ID: junk_pirates_orcenstein; Designation: Cruiser; System: junk_pirates_cruiser_burst_jets; DP: 24; OP: 150; Speed: 35.
-- **Jackdaw** — Hull ID: junk_pirates_jackdaw; Designation: Light Cruiser; System: junk_pirates_cruiser_burst_jets; DP: 16; OP: 120; Speed: 65.
-- **Goat** — Hull ID: junk_pirates_goat; Designation: Cruiser; System: highenergyfocus; DP: 20; OP: 130; Bays: 1; Speed: 60.
-- **Magpie** — Hull ID: junk_pirates_magpie; Designation: Cruiser; System: junk_pirates_cruiser_burst_jets; DP: 22; OP: 155; Speed: 55.
-- **Mastiff** — Hull ID: pack_mastiff; Designation: Cruiser; System: maneuveringjets; DP: 18; OP: 155; Speed: 60.
-- **Bully Kutta** — Hull ID: pack_bullykutta; Designation: Missile Cruiser; System: fastmissileracks; DP: 18; OP: 150; Speed: 35.
-- **Gigantophis** — Hull ID: syndicate_asp_gigantophis; Designation: Combat Carrier; System: targetingfeed; DP: 22; OP: 155; Bays: 3; Speed: 55.
-- **Gigantophis (F)** — Hull ID: syndicate_asp_gigantophis_p; Designation: Combat Carrier; System: maneuveringjets; DP: 24; OP: 170; Bays: 2; Speed: 60.
-- **Orca** — Hull ID: junk_pirates_orca; Designation: Heavy Carrier; System: junk_pirates_mason_refractor; DP: 34; OP: 220; Bays: 4; Speed: 35.
-- **Kraken** — Hull ID: junk_pirates_kraken; Designation: Battleship; System: junk_pirates_kraken_retreat; DP: 35; OP: 300; Bays: 1; Speed: 45.
-- **The Reaper** — Hull ID: junk_pirates_the_reaper; Designation: Constructor; System: junk_pirates_heavy_burst_jets; DP: 32; OP: 220; Bays: 3; Speed: 50.
-- **Bulldog** — Hull ID: pack_bulldog; Designation: Battleship; System: pack_alpha_call; DP: 32; OP: 245; Bays: 2; Speed: 55.
-- **Bulldog (BE)** — Hull ID: pack_bulldog_bullseye; Designation: Battleship; System: pack_alpha_call; DP: 36; OP: 265; Speed: 45.
-- **King Cobra** — Hull ID: syndicate_asp_kingcobra; Designation: Explorer; System: highenergyfocus; DP: 44; OP: 300; Bays: 4; Speed: 40.
-- **King Cobra (F)** — Hull ID: syndicate_asp_kingcobra_p; Designation: Battleship; System: maneuveringjets; DP: 48; OP: 320; Bays: 3; Speed: 50.
-- **Orbital Station** — Hull ID: pack_anarchist_station1; Designation: Orbital Station; DP: 100; OP: 0; Speed: 30.
-- **Orbital Station** — Hull ID: pack_anarchist_station2; Designation: Orbital Station; DP: 100; OP: 0; Speed: 30.
-- **(station module)** — Hull ID: pack_bastion1; Designation: Support Bastion; DP: 1; OP: 1000; Speed: 0.
-- **(station module)** — Hull ID: pack_minimal_supportL; Designation: Hangar Module; DP: 1; OP: 1000; Bays: 2; Speed: 0.
-- **(station module)** — Hull ID: pack_minimal_supportR; Designation: Hangar Module; DP: 1; OP: 1000; Bays: 2; Speed: 0.
-- **(station module)** — Hull ID: pack_partial_supportL; Designation: Light Support Module; DP: 1; OP: 1000; Bays: 2; Speed: 0.
-- **(station module)** — Hull ID: pack_partial_supportR; Designation: Light Support Module; DP: 1; OP: 1000; Bays: 2; Speed: 0.
-- **(station module)** — Hull ID: pack_semi_broadsideModuleL; Designation: Station Battery; DP: 1; OP: 1000; Speed: 0.
-- **(station module)** — Hull ID: pack_small_missile1; Designation: Support Emplacement; DP: 1; OP: 1000; Speed: 0.
-- **(station module)** — Hull ID: pack_small_ballistic1; Designation: Gun Emplacement; DP: 1; OP: 1000; Speed: 0.
-- **Shield Module** — Hull ID: junk_pirates_shield_module; Designation: Shield Module; DP: 1; OP: 1; Speed: 0.
-- **Spinerette** — Hull ID: junk_pirates_spinerette_base; Designation: Megastructure; DP: 100; OP: 0; Speed: 30.
-- **(station module)** — Hull ID: junk_pirates_spinerette_mandible_shield_r; Designation: Spinerette Mandible; DP: 1; OP: 0; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_mandible_shield_l; Designation: Spinerette Mandible; DP: 1; OP: 0; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_arm_l; Designation: Spinerette Arm; System: junk_pirates_delay_emp; DP: 1; OP: 90; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_arm_r; Designation: Spinerette Arm; System: junk_pirates_delay_emp; DP: 1; OP: 90; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_nodule; Designation: Spinerette Nodule; DP: 1; OP: 0; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_extruder; Designation: Spinerette Extruder; DP: 1; OP: 0; Bays: 3; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_carapace; Designation: Spinerette Hat; DP: 1; OP: 0; Bays: 2; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_flank_r; Designation: Spinerette Flank; DP: 1; OP: 90; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_flank_l; Designation: Spinerette Flank; DP: 1; OP: 90; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_cheek_r; Designation: Spinerette Cheek; DP: 1; OP: 90; Bays: 1; Speed: 0.
-- **(station module)** — Hull ID: junk_pirates_spinerette_cheek_l; Designation: Spinerette Cheek; DP: 1; OP: 90; Bays: 1; Speed: 0.
-- **Raven** — Hull ID: junk_pirates_raven; Designation: Light Cruiser; System: junk_pirates_burst_jets; DP: 17; OP: 115; Bays: 1; Speed: 70.
-- **Cerberus (ASP)** — Hull ID: syndicate_asp_cerberus; Designation: Combat Freighter; System: burndrive; DP: 6; OP: 45; Speed: 95.
-- **Hammerhead (ASP)** — Hull ID: syndicate_asp_hammerhead; Designation: Destroyer; System: ammofeed; DP: 10; OP: 105; Speed: 90.
-- **Mercury (ASP)** — Hull ID: syndicate_asp_mercury; Designation: Shuttle; System: flarelauncher_active; DP: 3; OP: 20; Speed: 135.
-- **Vigilance (ASP)** — Hull ID: syndicate_asp_vigilance; Designation: Frigate; System: fastmissileracks; DP: 5; OP: 45; Speed: 110.
+- **Sickle** — Hull ID: junk_pirates_sickle; Designation: Frigate; System: junk_pirates_electrochafflauncher; Fleet points (snapshot): 5; OP: 40; Speed: 190.
+- **Hammer** — Hull ID: junk_pirates_hammer; Designation: Frigate; System: fastmissileracks; Fleet points (snapshot): 5; OP: 45; Speed: 140.
+- **Clam** — Hull ID: junk_pirates_clam; Designation: Frigate; System: junk_pirates_electrochafflauncher; Fleet points (snapshot): 5; OP: 45; Speed: 90.
+- **Clementine** — Hull ID: junk_pirates_clementine; Designation: Frigate; System: junk_pirates_burst_jets; Fleet points (snapshot): 5; OP: 45; Speed: 140.
+- **Mandarine** — Hull ID: junk_pirates_mandarine; Designation: Frigate; System: junk_pirates_electrochafflauncher; Fleet points (snapshot): 5; OP: 45; Speed: 130.
+- **Stoat (B Variant)** — Hull ID: junk_pirates_stoatB; Designation: Light Freighter; System: burndrive; Fleet points (snapshot): 2; OP: 25; Speed: 130.
+- **Stoat (A Variant)** — Hull ID: junk_pirates_stoatA; Designation: Light Freighter; System: burndrive; Fleet points (snapshot): 2; OP: 25; Speed: 130.
+- **Wirefox** — Hull ID: pack_wirefox; Designation: Frigate; System: maneuveringjets; Fleet points (snapshot): 5; OP: 45; Speed: 165.
+- **Wirefox (SH)** — Hull ID: pack_wirefox_sh; Designation: Shuttle; System: flarelauncher; Fleet points (snapshot): 4; OP: 40; Speed: 155.
+- **Bedlington** — Hull ID: pack_bedlington; Designation: Frigate; System: canister_flak; Fleet points (snapshot): 5; OP: 30; Bays: 1; Speed: 180.
+- **Samoyed** — Hull ID: pack_samoyed; Designation: Combat Freighter; System: burndrive; Fleet points (snapshot): 4; OP: 35; Speed: 140.
+- **Samoyed (Base)** — Hull ID: pack_samoyed_decoupled; Designation: Combat Freighter; System: burndrive; Fleet points (snapshot): 3; OP: 35; Speed: 160.
+- **Schnauzer** — Hull ID: pack_schnauzer; Designation: Frigate; System: maneuveringjets; Fleet points (snapshot): 5; OP: 50; Speed: 180.
+- **Diamondback** — Hull ID: syndicate_asp_diamondback; Designation: Combat Freighter; System: flarelauncher_active; Fleet points (snapshot): 4; OP: 45; Speed: 195.
+- **Diamondback (F)** — Hull ID: syndicate_asp_diamondback_p; Designation: Frigate; System: maneuveringjets; Fleet points (snapshot): 5; OP: 50; Speed: 195.
+- **Tangerine** — Hull ID: junk_pirates_tangerine; Designation: Frigate; System: junk_pirates_burst_jets; Fleet points (snapshot): 10; OP: 55; Speed: 170.
+- **Tangerine (Blue)** — Hull ID: junk_pirates_tangerine_blue; Designation: Frigate; System: junk_pirates_burst_jets; Fleet points (snapshot): 11; OP: 55; Speed: 180.
+- **Octopus** — Hull ID: junk_pirates_octopus; Designation: Carrier; System: junk_pirates_electrochafflauncher; Fleet points (snapshot): 12; OP: 75; Bays: 2; Speed: 50.
+- **Boxenstein** — Hull ID: junk_pirates_boxenstein; Designation: Destroyer; System: maneuveringjets; Fleet points (snapshot): 10; OP: 95; Speed: 50.
+- **Boxer** — Hull ID: junk_pirates_boxer; Designation: Destroyer; System: maneuveringjets; Fleet points (snapshot): 9; OP: 85; Speed: 60.
+- **Langoustine** — Hull ID: junk_pirates_langoustine; Designation: Destroyer; System: highenergyfocus; Fleet points (snapshot): 13; OP: 90; Bays: 1; Speed: 105.
+- **Satsuma** — Hull ID: junk_pirates_satsuma; Designation: Destroyer; System: junk_pirates_burst_jets; Fleet points (snapshot): 11; OP: 85; Speed: 95.
+- **Scythe** — Hull ID: junk_pirates_scythe; Designation: Destroyer; System: junk_pirates_electrochafflauncher; Fleet points (snapshot): 8; OP: 65; Speed: 115.
+- **Turbot** — Hull ID: junk_pirates_turbot; Designation: Destroyer; System: junk_pirates_interdictor; Fleet points (snapshot): 12; OP: 70; Bays: 1; Speed: 85.
+- **Ridgeback** — Hull ID: pack_ridgeback; Designation: Combat Freighter; System: pack_tri_overcharge; Fleet points (snapshot): 9; OP: 85; Bays: 1; Speed: 80.
+- **Ridgeback X** — Hull ID: pack_ridgeback_x; Designation: Destroyer; System: pack_tri_overcharge; Fleet points (snapshot): 10; OP: 75; Bays: 1; Speed: 85.
+- **Pitbull** — Hull ID: pack_pitbull; Designation: Destroyer; System: maneuveringjets; Fleet points (snapshot): 8; OP: 75; Speed: 60.
+- **BRT** — Hull ID: pack_BRT; Designation: Destroyer; System: maneuveringjets; Fleet points (snapshot): 8; OP: 80; Speed: 80.
+- **BRT (CB)** — Hull ID: pack_BRT_canebianco; Designation: Destroyer; System: maneuveringjets; Fleet points (snapshot): 9; OP: 90; Bays: 1; Speed: 80.
+- **Komondor** — Hull ID: pack_komondor; Designation: Destroyer; System: pack_tri_overcharge; Fleet points (snapshot): 14; OP: 80; Speed: 75.
+- **Labrador** — Hull ID: pack_labrador; Designation: Destroyer; System: burndrive; Fleet points (snapshot): 7; OP: 50; Bays: 1; Speed: 75.
+- **GFB** — Hull ID: pack_GFB; Designation: Combat Carrier; System: pack_keflusker; Fleet points (snapshot): 12; OP: 85; Bays: 2; Speed: 70.
+- **Shar Pei** — Hull ID: pack_sharpei; Designation: Destroyer; System: pack_skimmer; Fleet points (snapshot): 8; OP: 90; Speed: 75.
+- **Shar Pei (CB)** — Hull ID: pack_sharpei_canebianco; Designation: Destroyer; System: flarelauncher_active; Fleet points (snapshot): 12; OP: 100; Speed: 75.
+- **Copperhead** — Hull ID: syndicate_asp_copperhead; Designation: Combat Carrier; System: targetingfeed; Fleet points (snapshot): 10; OP: 105; Bays: 2; Speed: 80.
+- **Copperhead (F)** — Hull ID: syndicate_asp_copperhead_p; Designation: Light Cruiser; System: plasmajets; Fleet points (snapshot): 16; OP: 140; Speed: 90.
+- **Spinone** — Hull ID: pack_spinone; Designation: Carrier; System: pack_trilat_algorithms; Fleet points (snapshot): 22; OP: 95; Bays: 3; Speed: 60.
+- **Hognose** — Hull ID: syndicate_asp_hognose; Designation: Light Carrier; System: reservewing; Fleet points (snapshot): 8; OP: 80; Bays: 2; Speed: 75.
+- **Hognose (F)** — Hull ID: syndicate_asp_hognose_p; Designation: Light Combat Carrier; System: maneuveringjets; Fleet points (snapshot): 10; OP: 90; Bays: 2; Speed: 85.
+- **Dugong** — Hull ID: junk_pirates_dugong; Designation: Cruiser; System: ammofeed; Fleet points (snapshot): 18; OP: 145; Speed: 60.
+- **Orcenstein** — Hull ID: junk_pirates_orcenstein; Designation: Cruiser; System: junk_pirates_cruiser_burst_jets; Fleet points (snapshot): 24; OP: 150; Speed: 35.
+- **Jackdaw** — Hull ID: junk_pirates_jackdaw; Designation: Light Cruiser; System: junk_pirates_cruiser_burst_jets; Fleet points (snapshot): 16; OP: 120; Speed: 65.
+- **Goat** — Hull ID: junk_pirates_goat; Designation: Cruiser; System: highenergyfocus; Fleet points (snapshot): 20; OP: 130; Bays: 1; Speed: 60.
+- **Magpie** — Hull ID: junk_pirates_magpie; Designation: Cruiser; System: junk_pirates_cruiser_burst_jets; Fleet points (snapshot): 22; OP: 155; Speed: 55.
+- **Mastiff** — Hull ID: pack_mastiff; Designation: Cruiser; System: maneuveringjets; Fleet points (snapshot): 18; OP: 155; Speed: 60.
+- **Bully Kutta** — Hull ID: pack_bullykutta; Designation: Missile Cruiser; System: fastmissileracks; Fleet points (snapshot): 18; OP: 150; Speed: 35.
+- **Gigantophis** — Hull ID: syndicate_asp_gigantophis; Designation: Combat Carrier; System: targetingfeed; Fleet points (snapshot): 22; OP: 155; Bays: 3; Speed: 55.
+- **Gigantophis (F)** — Hull ID: syndicate_asp_gigantophis_p; Designation: Combat Carrier; System: maneuveringjets; Fleet points (snapshot): 24; OP: 170; Bays: 2; Speed: 60.
+- **Orca** — Hull ID: junk_pirates_orca; Designation: Heavy Carrier; System: junk_pirates_mason_refractor; Fleet points (snapshot): 34; OP: 220; Bays: 4; Speed: 35.
+- **Kraken** — Hull ID: junk_pirates_kraken; Designation: Battleship; System: junk_pirates_kraken_retreat; Fleet points (snapshot): 35; OP: 300; Bays: 1; Speed: 45.
+- **The Reaper** — Hull ID: junk_pirates_the_reaper; Designation: Constructor; System: junk_pirates_heavy_burst_jets; Fleet points (snapshot): 32; OP: 220; Bays: 3; Speed: 50.
+- **Bulldog** — Hull ID: pack_bulldog; Designation: Battleship; System: pack_alpha_call; Fleet points (snapshot): 32; OP: 245; Bays: 2; Speed: 55.
+- **Bulldog (BE)** — Hull ID: pack_bulldog_bullseye; Designation: Battleship; System: pack_alpha_call; Fleet points (snapshot): 36; OP: 265; Speed: 45.
+- **King Cobra** — Hull ID: syndicate_asp_kingcobra; Designation: Explorer; System: highenergyfocus; Fleet points (snapshot): 44; OP: 300; Bays: 4; Speed: 40.
+- **King Cobra (F)** — Hull ID: syndicate_asp_kingcobra_p; Designation: Battleship; System: maneuveringjets; Fleet points (snapshot): 48; OP: 320; Bays: 3; Speed: 50.
+- **Orbital Station** — Hull ID: pack_anarchist_station1; Designation: Orbital Station; Fleet points (snapshot): 100; OP: 0; Speed: 30.
+- **Orbital Station** — Hull ID: pack_anarchist_station2; Designation: Orbital Station; Fleet points (snapshot): 100; OP: 0; Speed: 30.
+- **(station module)** — Hull ID: pack_bastion1; Designation: Support Bastion; Fleet points (snapshot): 1; OP: 1000; Speed: 0.
+- **(station module)** — Hull ID: pack_minimal_supportL; Designation: Hangar Module; Fleet points (snapshot): 1; OP: 1000; Bays: 2; Speed: 0.
+- **(station module)** — Hull ID: pack_minimal_supportR; Designation: Hangar Module; Fleet points (snapshot): 1; OP: 1000; Bays: 2; Speed: 0.
+- **(station module)** — Hull ID: pack_partial_supportL; Designation: Light Support Module; Fleet points (snapshot): 1; OP: 1000; Bays: 2; Speed: 0.
+- **(station module)** — Hull ID: pack_partial_supportR; Designation: Light Support Module; Fleet points (snapshot): 1; OP: 1000; Bays: 2; Speed: 0.
+- **(station module)** — Hull ID: pack_semi_broadsideModuleL; Designation: Station Battery; Fleet points (snapshot): 1; OP: 1000; Speed: 0.
+- **(station module)** — Hull ID: pack_small_missile1; Designation: Support Emplacement; Fleet points (snapshot): 1; OP: 1000; Speed: 0.
+- **(station module)** — Hull ID: pack_small_ballistic1; Designation: Gun Emplacement; Fleet points (snapshot): 1; OP: 1000; Speed: 0.
+- **Shield Module** — Hull ID: junk_pirates_shield_module; Designation: Shield Module; Fleet points (snapshot): 1; OP: 1; Speed: 0.
+- **Spinerette** — Hull ID: junk_pirates_spinerette_base; Designation: Megastructure; Fleet points (snapshot): 100; OP: 0; Speed: 30.
+- **(station module)** — Hull ID: junk_pirates_spinerette_mandible_shield_r; Designation: Spinerette Mandible; Fleet points (snapshot): 1; OP: 0; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_mandible_shield_l; Designation: Spinerette Mandible; Fleet points (snapshot): 1; OP: 0; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_arm_l; Designation: Spinerette Arm; System: junk_pirates_delay_emp; Fleet points (snapshot): 1; OP: 90; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_arm_r; Designation: Spinerette Arm; System: junk_pirates_delay_emp; Fleet points (snapshot): 1; OP: 90; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_nodule; Designation: Spinerette Nodule; Fleet points (snapshot): 1; OP: 0; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_extruder; Designation: Spinerette Extruder; Fleet points (snapshot): 1; OP: 0; Bays: 3; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_carapace; Designation: Spinerette Hat; Fleet points (snapshot): 1; OP: 0; Bays: 2; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_flank_r; Designation: Spinerette Flank; Fleet points (snapshot): 1; OP: 90; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_flank_l; Designation: Spinerette Flank; Fleet points (snapshot): 1; OP: 90; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_cheek_r; Designation: Spinerette Cheek; Fleet points (snapshot): 1; OP: 90; Bays: 1; Speed: 0.
+- **(station module)** — Hull ID: junk_pirates_spinerette_cheek_l; Designation: Spinerette Cheek; Fleet points (snapshot): 1; OP: 90; Bays: 1; Speed: 0.
+- **Raven** — Hull ID: junk_pirates_raven; Designation: Light Cruiser; System: junk_pirates_burst_jets; Fleet points (snapshot): 17; OP: 115; Bays: 1; Speed: 70.
+- **Cerberus (ASP)** — Hull ID: syndicate_asp_cerberus; Designation: Combat Freighter; System: burndrive; Fleet points (snapshot): 6; OP: 45; Speed: 95.
+- **Hammerhead (ASP)** — Hull ID: syndicate_asp_hammerhead; Designation: Destroyer; System: ammofeed; Fleet points (snapshot): 10; OP: 105; Speed: 90.
+- **Mercury (ASP)** — Hull ID: syndicate_asp_mercury; Designation: Shuttle; System: flarelauncher_active; Fleet points (snapshot): 3; OP: 20; Speed: 135.
+- **Vigilance (ASP)** — Hull ID: syndicate_asp_vigilance; Designation: Frigate; System: fastmissileracks; Fleet points (snapshot): 5; OP: 45; Speed: 110.
 - **Shield Prison Drone** — Hull ID: junk_pirates_mason_dummy; OP: 0; Speed: 0.
 
 ### Fighter wings and system drone wings

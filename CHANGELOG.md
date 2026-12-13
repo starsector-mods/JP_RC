@@ -34,6 +34,17 @@
 - Guard against repeated meal charges, repeated story-point purchases, and duplicate final rewards. Story points are not deducted when the destination is absent.
 - Keep a return option available when revisiting an already activated Cathedral or a previously solved Hypercube, and support both Breh'Inni system name variants in Hypercube intel.
 
+### Performance and reliability
+
+- Replaced repeated identity scans and dead-route removal in three campaign fleet managers with identity-set lookup and iterator cleanup.
+- Reduced the chaff replacement snapshot to matching projectiles and reused read-only chaff views; all projectiles are still scanned once per update.
+- Replaced the Hijacking Suite's candidate sort with a linear nearest-companion search and reduced unnecessary geometric checks around the Mason Refractor's containment shell.
+
+### Lore and descriptions
+
+- Revised ship, weapon, fighter, hullmod and system descriptions to reflect their current equipment and mechanics, including Scrapjets, P.A.C.K. Mesh, the Tangerine drive and Interdiction.
+- Aligned Lincoln Cathedral's descriptions and dialogue with its orbital location and existing station services, and described the Hypercube clue as data rather than a cargo item.
+
 ### Compatibility and verification
 
 - Synchronized mod and version-checker metadata at 3.6.3 and rebuilt the JAR for Java 17.

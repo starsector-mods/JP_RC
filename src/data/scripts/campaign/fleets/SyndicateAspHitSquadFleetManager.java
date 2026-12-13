@@ -85,17 +85,15 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
     
     @Override
     public void advance(float amount) {
+        if (Global.getSector() == null || Global.getSector().getClock() == null) return;
         if (!hasRunSweep) {
             if (activeAspHitFleets == null) activeAspHitFleets = new java.util.LinkedList<>();
             if (activeAspHitFleets.isEmpty()) {
+                java.util.Set<CampaignFleetAPI> seenFleets = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<CampaignFleetAPI, Boolean>());
                 for (com.fs.starfarer.api.campaign.LocationAPI loc : Global.getSector().getAllLocations()) {
                     for (com.fs.starfarer.api.campaign.CampaignFleetAPI f : loc.getFleets()) {
                         if (f != null && f.getMemoryWithoutUpdate() != null && f.getMemoryWithoutUpdate().getBoolean("$aspHitSquad")) {
-                            boolean found = false;
-                            for (SyndicateAspHitSquadFleetAssignmentAI.SyndicateAspHitSquadData rd : activeAspHitFleets) {
-                                if (rd.fleet == f) { found = true; break; }
-                            }
-                            if (!found) {
+                            if (seenFleets.add(f)) {
                                 SyndicateAspHitSquadData d = new SyndicateAspHitSquadData(f);
                                 d.mission = "mission_complete";
                                 activeAspHitFleets.add(d);
@@ -107,7 +105,6 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
             hasRunSweep = true;
         }
 
-        if (Global.getSector() == null || Global.getSector().getClock() == null) return;
         float days = Global.getSector().getClock().convertToDays(amount);
         
         getTracker().advance(days);
@@ -115,13 +112,12 @@ public class SyndicateAspHitSquadFleetManager extends BaseCampaignEventListener 
             return;
         }
 
-        List<SyndicateAspHitSquadData> toRemove = new ArrayList<SyndicateAspHitSquadData>();
-        for (SyndicateAspHitSquadData rd : activeAspHitFleets) {
+        for (java.util.Iterator<SyndicateAspHitSquadData> iterator = activeAspHitFleets.iterator(); iterator.hasNext();) {
+            SyndicateAspHitSquadData rd = iterator.next();
             if (rd.fleet == null || !rd.fleet.isAlive() || rd.fleet.getContainingLocation() == null) {
-                toRemove.add(rd);
+                iterator.remove();
             }
         }
-        activeAspHitFleets.removeAll(toRemove);
         
         boolean playerIsCruel = Global.getSector().getMemoryWithoutUpdate().getBoolean("$playerIsSyndicateAspWanted");
         

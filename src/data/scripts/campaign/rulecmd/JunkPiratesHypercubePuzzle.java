@@ -158,7 +158,7 @@ public class JunkPiratesHypercubePuzzle extends BaseCommandPlugin {
                 text.addPara("In total, breathless silence and absolute darkness, the monolithic hexahedron slowly unfolds. Facets slide aside with impossible precision, unveiling an ancient Domain-era containment capsule nestled at the core.");
                 text.addPara("Recovered 1 Alpha Core, 150 Rare Ore, 100 Volatiles, and 50,000 XP.", Misc.getPositiveHighlightColor());
 
-                text.addPara("Nestled alongside the Alpha Core lies an encrypted Early-Domain Astrometric Datacore. The encryption is too advanced to crack here. The spacer at Ear Burns might know what to do with this.", Misc.getHighlightColor());
+                text.addPara("The containment capsule also yields encrypted Early Domain astrometric data. The encryption is too advanced to crack here. The spacer at Ear Burns might know what to do with it.", Misc.getHighlightColor());
 
                 dialog.getOptionPanel().clearOptions();
                 dialog.getOptionPanel().addOption("Salvage the contents and withdraw", "hypercube_leave");

@@ -330,7 +330,7 @@ The spacer looks up from the display, glancing around the crowded room before le
 jp_yorkBar_hub,DialogOptionSelected,$option == jp_yorkBar_hub,FireAll jp_yorkBar_hub_opts,,jp_yorkBar_leave:Politely decline and step away,
 jp_yorkBar_hub_addHyp,jp_yorkBar_hub_opts,!JP_YorkBar_Cmd hasHypercube,,,jp_yorkBar_askHypercube:Inquire about the geometric spatial anomaly (The Hypercube),
 jp_yorkBar_hub_addCath,jp_yorkBar_hub_opts,"JP_YorkBar_Cmd isHypercubeSolved
-!JP_YorkBar_Cmd hasYork",,,jp_yorkBar_askCathedral:Hand over the encrypted Astrometric Datacore from the anomaly,
+!JP_YorkBar_Cmd hasYork",,,jp_yorkBar_askCathedral:Share the encrypted astrometric data recovered from the anomaly,
 jp_yorkBar_hub_addFinal,jp_yorkBar_hub_opts,JP_YorkBar_Cmd isQuestComplete,,,jp_yorkBar_finalReward:Tell the spacer the Cathedral is secure,
 jp_yorkBar_bothDone,DialogOptionSelected,"$option == jp_yorkBar_hub
 JP_YorkBar_Cmd hasYork
@@ -346,7 +346,7 @@ jp_yorkBar_spendHypercube,DialogOptionSelected,"$option == jp_yorkBar_spendHyper
 JP_YorkBar_Cmd hasSP 3",JP_YorkBar_Cmd spendSP_Hypercube,"You lay out your technical background and history of dealing with volatile deep-space phenomena, making it clear you are one of the few who can handle Domain-era physics puzzles without triggering a catastrophic reaction.
 
 The spacer nods slowly and transmits a corrupted data packet containing deep-space coordinates.",jp_yorkBar_hub:Return to previous topics,
-jp_yorkBar_askCathedral,DialogOptionSelected,$option == jp_yorkBar_askCathedral,FireAll jp_yorkBar_askCathedral_opts,"You slide the encrypted Early-Domain Astrometric Datacore across the table. The spacer's eyes widen as they plug it into their TriPad and decrypt the navigation telemetry.
+jp_yorkBar_askCathedral,DialogOptionSelected,$option == jp_yorkBar_askCathedral,FireAll jp_yorkBar_askCathedral_opts,"You transfer the encrypted Early Domain astrometric data to the spacer. Their eyes widen as they decrypt the navigation telemetry on their TriPad.
 
 ""Far beyond the southern edge of the Sector, past where the beacons die, sensors locked onto a clean, uncatalogued yellow star. They swore on their dying breaths that it harbored an untouched Terran garden world, rich companion mining moons, and an ancient Domain cathedral station silently holding orbit.""
 

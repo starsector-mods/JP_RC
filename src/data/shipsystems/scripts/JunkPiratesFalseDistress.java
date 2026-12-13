@@ -8,7 +8,6 @@ import com.fs.starfarer.api.util.Misc;
 import java.awt.Color;
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Comparator;
 
 /** Spoofs an emergency order to seize nearby warships. */
 public class JunkPiratesFalseDistress extends BaseShipSystemScript {
@@ -47,26 +46,8 @@ public class JunkPiratesFalseDistress extends BaseShipSystemScript {
             if (valid(source, selected, engine)) {
                 List<ShipAPI> targets = new ArrayList<>();
                 targets.add(selected);
-                List<ShipAPI> nearby = new ArrayList<>();
-                for (ShipAPI candidate : engine.getShips()) {
-                    if (candidate != selected && valid(source, candidate, engine)) nearby.add(candidate);
-                }
-                nearby.sort(Comparator.comparingDouble(candidate ->
-                        Misc.getDistance(source.getLocation(), candidate.getLocation())));
-                int frigates = selected.getHullSize() == ShipAPI.HullSize.FRIGATE ? 1 : 0;
-                int destroyers = selected.getHullSize() == ShipAPI.HullSize.DESTROYER ? 1 : 0;
-                int cruisers = selected.getHullSize() == ShipAPI.HullSize.CRUISER ? 1 : 0;
-                boolean frigateGroup = selected.getHullSize() == ShipAPI.HullSize.FRIGATE;
-                for (ShipAPI candidate : nearby) {
-                    if ((candidate.getHullSize() == ShipAPI.HullSize.FRIGATE) != frigateGroup) continue;
-                    switch (candidate.getHullSize()) {
-                        case FRIGATE: if (frigates >= 2) continue; frigates++; break;
-                        case DESTROYER: if (destroyers >= 1) continue; destroyers++; break;
-                        case CRUISER: if (cruisers >= 1) continue; cruisers++; break;
-                        default: continue;
-                    }
-                    targets.add(candidate);
-                }
+                ShipAPI companion = findNearestCompanion(source, selected, engine);
+                if (companion != null) targets.add(companion);
                 if (source.getOwner() == 0 && engine.getPlayerShip() != null && Global.getSoundPlayer() != null) {
                     Global.getSoundPlayer().playUISound("ui_noise_static", 0.8f, 0.65f);
                 }
@@ -85,6 +66,29 @@ public class JunkPiratesFalseDistress extends BaseShipSystemScript {
             }
         }
     }
+    /** Selects the nearest eligible second target; ties retain engine iteration order. */
+    static ShipAPI findNearestCompanion(ShipAPI source, ShipAPI selected, CombatEngineAPI engine) {
+        ShipAPI.HullSize required;
+        switch (selected.getHullSize()) {
+            case FRIGATE: required = ShipAPI.HullSize.FRIGATE; break;
+            case DESTROYER: required = ShipAPI.HullSize.CRUISER; break;
+            case CRUISER: required = ShipAPI.HullSize.DESTROYER; break;
+            default: return null;
+        }
+        ShipAPI nearest = null;
+        float nearestDistance = Float.POSITIVE_INFINITY;
+        for (ShipAPI candidate : engine.getShips()) {
+            if (candidate == null || candidate == selected || candidate.getHullSize() != required
+                    || !valid(source, candidate, engine)) continue;
+            float distance = Misc.getDistance(source.getLocation(), candidate.getLocation());
+            if (distance < nearestDistance) {
+                nearest = candidate;
+                nearestDistance = distance;
+            }
+        }
+        return nearest;
+    }
+
     @Override
     public void unapply(MutableShipStatsAPI stats, String id) { fired = false; }
 

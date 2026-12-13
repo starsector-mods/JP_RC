@@ -88,9 +88,11 @@ public class SyndicateAspFleetManager extends BaseCampaignEventListener implemen
     
     @Override
     public void advance(float amount) {
+        if (Global.getSector() == null || Global.getSector().getClock() == null) return;
         if (!hasRunSweep) {
             if (activeAspFleets == null) activeAspFleets = new java.util.LinkedList<>();
             if (activeAspFleets.isEmpty()) {
+                java.util.Set<CampaignFleetAPI> seenFleets = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<CampaignFleetAPI, Boolean>());
                 for (com.fs.starfarer.api.campaign.LocationAPI loc : Global.getSector().getAllLocations()) {
                     for (com.fs.starfarer.api.campaign.CampaignFleetAPI f : loc.getFleets()) {
                         if (f != null && f.getMemoryWithoutUpdate() != null && 
@@ -98,11 +100,7 @@ public class SyndicateAspFleetManager extends BaseCampaignEventListener implemen
                              f.getMemoryWithoutUpdate().getBoolean("$aspCourierFleetMONEY") ||
                              f.getMemoryWithoutUpdate().getBoolean("$aspCourierFleetVIP") ||
                              f.getMemoryWithoutUpdate().getBoolean("$aspCourierFleetPRISONER"))) {
-                            boolean found = false;
-                            for (SyndicateAspCourierRouteData rd : activeAspFleets) {
-                                if (rd.fleet == f) { found = true; break; }
-                            }
-                            if (!found) {
+                            if (seenFleets.add(f)) {
                                 activeAspFleets.add(new SyndicateAspCourierRouteData(f));
                             }
                         }
@@ -112,7 +110,6 @@ public class SyndicateAspFleetManager extends BaseCampaignEventListener implemen
             hasRunSweep = true;
         }
 
-        if (Global.getSector() == null || Global.getSector().getClock() == null) return;
         float days = Global.getSector().getClock().convertToDays(amount);
         
         getTracker().advance(days);
@@ -120,13 +117,12 @@ public class SyndicateAspFleetManager extends BaseCampaignEventListener implemen
             return;
         }
 
-        List<SyndicateAspCourierRouteData> toRemove = new ArrayList<SyndicateAspCourierRouteData>();
-        for (SyndicateAspCourierRouteData rd : activeAspFleets) {
+        for (java.util.Iterator<SyndicateAspCourierRouteData> iterator = activeAspFleets.iterator(); iterator.hasNext();) {
+            SyndicateAspCourierRouteData rd = iterator.next();
             if (rd.fleet == null || !rd.fleet.isAlive() || rd.fleet.getContainingLocation() == null) {
-                toRemove.add(rd);
+                iterator.remove();
             }
         }
-        activeAspFleets.removeAll(toRemove);
         
         boolean asp_markets = false;
         

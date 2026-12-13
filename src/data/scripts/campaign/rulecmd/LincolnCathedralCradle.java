@@ -54,8 +54,8 @@ public class LincolnCathedralCradle extends BaseCommandPlugin {
             dialog.getVisualPanel().showImageVisual(new com.fs.starfarer.api.InteractionDialogImageVisual("illustrations", "lincoln_cathedral_cradle", 480, 300));
 
             text.addPara(
-                "You ride a transit skiff down from the high-orbit docking spires, descending deep into the installation's surface-level sanctuary. " +
-                "Passing through the massive jagged entryway radiating with brilliant blue light, the humid jungle atmosphere and the sound of cascading waterfalls outside gives way to a sterile, ancient chill. " +
+                "You leave the docking berths and follow a transit passage deep into the orbital station. " +
+                "Beyond a massive sealed entryway, the air grows cold and still. " +
                 "Past soaring colonnades of copper heat-sinks and vaulted halls of silent fiber-optic conduits, " +
                 "you arrive at the Cathedral's cognitive nerve center.",
                 Misc.getTextColor()
@@ -138,8 +138,8 @@ public class LincolnCathedralCradle extends BaseCommandPlugin {
             );
             text.addPara(
                 "Status indicators across the vaulted concourse turn from dead amber to brilliant electric blue. " +
-                "Deep atmospheric cyclers purge centuries of stagnant jungle humidity, sealing the inner sanctum as automated drydocks " +
-                "throughout the lower bays hum into active readiness.",
+                "Atmospheric cyclers clear the stale air as old service machinery " +
+                "throughout the lower bays hums into active readiness.",
                 Misc.getTextColor()
             );
             text.addPara(
@@ -148,7 +148,7 @@ public class LincolnCathedralCradle extends BaseCommandPlugin {
             );
             text.addPara(
                 "\"Neural synchronization complete. Welcome, Administrator. Lincoln Cathedral is fully operational. " +
-                "Automated storage vaults and fleet maintenance berths active.\"",
+                "Storage systems online. Docking access restored.\"",
                 Misc.getPositiveHighlightColor()
             );
             text.addPara(
@@ -205,7 +205,7 @@ public class LincolnCathedralCradle extends BaseCommandPlugin {
             );
             text.addPara(
                 "\"Administrator. Lincoln Cathedral's automated systems remain operating at 100% efficiency. " +
-                "All storage vaults and maintenance berths are fully secure.\"",
+                "The storage berths remain secure.\"",
                 Misc.getTextColor()
             );
 
@@ -221,8 +221,8 @@ public class LincolnCathedralCradle extends BaseCommandPlugin {
                 Misc.getTextColor()
             );
             text.addPara(
-                "— Permanent, secure, and fee-free automated storage berths for your fleet.\n" +
-                "— Autonomous drydock systems ensuring rapid fleet maintenance and combat readiness restoration.\n" +
+                "— Secure, fee-free storage berths for your fleet.\n" +
+                "— Automated monitoring of the station and its berths.\n" +
                 "All systems stable. No intrusions detected.\"",
                 Misc.getPositiveHighlightColor()
             );
