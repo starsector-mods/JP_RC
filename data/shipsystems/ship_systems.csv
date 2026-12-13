@@ -20,3 +20,5 @@ Alpha Call,pack_alpha_call,,,,,,,,,,0.5,8,1.0,20,,,,,,,,,,,,,graphics/icons/hull
 Triforce Overdrive,pack_tri_overcharge,,,,,,,,,,0.3,6,0.5,10,,,,,,,,,,,,"offensive, movement",graphics/icons/hullsys/ammo_feeder.png
 Triforce Overdrive,pack_ridgeback_drive,,,,,,,,,,0.3,6,0.5,10,,,,,,,,,,,,"offensive, movement",graphics/icons/hullsys/ammo_feeder.png
 Mason Refractor,junk_pirates_mason_refractor,,,,1500,,,,,,0.3,3.5,0.5,25,,,,,,,,,,,,defensive,graphics/icons/hullsys/fortress_shield.png
+
+Hijacking Suite,junk_pirates_false_distress,,,,,,,0.05,,,0.5,,0.5,90,,,,,,,,,,,,offensive,graphics/icons/hullsys/interdictor_array.png

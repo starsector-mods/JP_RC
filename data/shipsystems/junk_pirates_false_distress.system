@@ -1,0 +1,8 @@
+{
+  "id": "junk_pirates_false_distress",
+  "type": "STAT_MOD",
+  "aiType": "CUSTOM",
+  "aiScript": "data.shipsystems.ai.JunkPiratesFalseDistressAI",
+  "statsScript": "data.shipsystems.scripts.JunkPiratesFalseDistress",
+  "useSound": "system_interdictor"
+}
