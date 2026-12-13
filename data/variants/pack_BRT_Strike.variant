@@ -33,7 +33,13 @@
       "weapons": {
         "WS 001": "lightmg",
         "WS 002": "lightmg",
-        "WS 005": "pdlaser",
+        "WS 005": "pdlaser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
         "WS 010": "pack_affenpinscher"
       }
     },

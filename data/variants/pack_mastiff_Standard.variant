@@ -33,13 +33,19 @@
       "mode": "LINKED",
       "weapons": {
         "WS 004": "lrpdlaser",
-        "WS 005": "flak",
-        "WS 006": "flak",
         "WS 007": "lrpdlaser",
         "WS 008": "lrpdlaser",
         "WS 009": "lrpdlaser",
         "WS 010": "lrpdlaser",
         "WS 013": "lrpdlaser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 005": "flak",
+        "WS 006": "flak"
       }
     },
     {
@@ -49,11 +55,6 @@
         "WS 011": "reaper",
         "WS 012": "reaper"
       }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
     }
   ],
   "wings": []

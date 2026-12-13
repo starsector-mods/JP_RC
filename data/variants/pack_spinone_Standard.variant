@@ -32,7 +32,13 @@
       "autofire": true,
       "mode": "LINKED",
       "weapons": {
-        "WS 003": "heavymg",
+        "WS 003": "heavymg"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
         "WS 006": "pack_affenpinscher"
       }
     }

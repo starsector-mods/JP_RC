@@ -32,7 +32,13 @@
       "mode": "LINKED",
       "weapons": {
         "WS 003": "lightag",
-        "WS 004": "lightag",
+        "WS 004": "lightag"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
         "WS 005": "taclaser",
         "WS 006": "taclaser"
       }

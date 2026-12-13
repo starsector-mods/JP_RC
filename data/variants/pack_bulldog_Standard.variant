@@ -27,7 +27,13 @@
         "WS 001": "gravitonbeam",
         "WS 002": "gravitonbeam",
         "WS 003": "gravitonbeam",
-        "WS 004": "gravitonbeam",
+        "WS 004": "gravitonbeam"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
         "WS 024": "lightneedler",
         "WS 025": "lightneedler"
       }

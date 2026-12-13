@@ -17,6 +17,7 @@
 - Filled the four supplied King Cobra loadouts to their configured OP budgets with flux and, for the Support variant, Turret Gyros.
 - Reviewed all 145 pilotable ship variants, allocated unused OP to flux within hull-size limits, added missing modern variant metadata, and made the Dugong Assault fit selectable. Three fits retain unused OP because their flux allocations are already at their limits.
 - Replaced the Ridgeback X Standard fit’s two Arbalest Autocannons with Heavy Mortars and spent the freed OP on flux capacity.
+- Updated weapon groups in 19 existing ship variants, separating mixed missile and widely different weapon ranges while retaining installed equipment and autofire settings.
 
 ### Balance, factions and campaign
 

@@ -27,14 +27,15 @@
         "WS 011": "pdlaser",
         "WS 012": "pdlaser",
         "WS 013": "pdlaser",
-        "WS 014": "pdlaser",
-        "WS 018": "locust"
+        "WS 014": "pdlaser"
       }
     },
     {
-      "autofire": false,
+      "autofire": true,
       "mode": "LINKED",
-      "weapons": {}
+      "weapons": {
+        "WS 018": "locust"
+      }
     },
     {
       "autofire": false,

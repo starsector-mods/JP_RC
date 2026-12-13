@@ -1,62 +1,70 @@
 {
-    "displayName": "Bullseye",
-    "fluxCapacitors": 34,
-    "fluxVents": 50,
-    "hullId": "pack_bulldog_bullseye",
-    "hullMods": ["targetingunit"],
-    "quality": 0.5,
-        "goalVariant": true,
+  "displayName": "Bullseye",
+  "fluxCapacitors": 34,
+  "fluxVents": 50,
+  "hullId": "pack_bulldog_bullseye",
+  "hullMods": [
+    "targetingunit"
+  ],
+  "quality": 0.5,
+  "goalVariant": true,
   "permaMods": [],
   "sMods": [],
-    "variantId": "pack_bulldog_bullseye_Bullseye",
-    "wings": [],
-    "weaponGroups": [
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {
-                "WS 019": "hellbore",
-                "WS 020": "hellbore",
-                "WS 021": "mark9"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS 001": "gravitonbeam",
-                "WS 002": "gravitonbeam",
-                "WS 003": "pulselaser",
-                "WS 004": "pulselaser",
-                "WS 005": "pulselaser",
-                "WS 006": "pulselaser",
-                "WS 007": "irpulse",
-                "WS 008": "irpulse",
-                "WS 013": "irpulse",
-                "WS 014": "irpulse",
-                "WS 017": "irpulse",
-                "WS 018": "irpulse"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS 011": "lrpdlaser",
-                "WS 012": "lrpdlaser",
-                "WS 015": "lrpdlaser",
-                "WS 016": "lrpdlaser",
-                "WS 022": "lrpdlaser",
-                "WS 023": "lrpdlaser"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS 009": "pack_affenpinscher",
-                "WS 010": "pack_affenpinscher"
-            }
-        }
-    ]
+  "variantId": "pack_bulldog_bullseye_Bullseye",
+  "wings": [],
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 019": "hellbore",
+        "WS 020": "hellbore",
+        "WS 021": "mark9"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "gravitonbeam",
+        "WS 002": "gravitonbeam"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 007": "irpulse",
+        "WS 008": "irpulse",
+        "WS 013": "irpulse",
+        "WS 014": "irpulse",
+        "WS 017": "irpulse",
+        "WS 018": "irpulse",
+        "WS 003": "pulselaser",
+        "WS 004": "pulselaser",
+        "WS 005": "pulselaser",
+        "WS 006": "pulselaser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 011": "lrpdlaser",
+        "WS 012": "lrpdlaser",
+        "WS 015": "lrpdlaser",
+        "WS 016": "lrpdlaser",
+        "WS 022": "lrpdlaser",
+        "WS 023": "lrpdlaser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 009": "pack_affenpinscher",
+        "WS 010": "pack_affenpinscher"
+      }
+    }
+  ]
 }
