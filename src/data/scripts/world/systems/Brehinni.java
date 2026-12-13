@@ -364,6 +364,13 @@ public class Brehinni {
             ShipRecoverySpecial.ShipCondition condition, 
             float orbitRadius, 
             boolean recoverable) {
+        // Follow vanilla's hand-placed wreck rules in Survival Mode.
+        if (Misc.isExtended()) {
+            recoverable = false;
+            if (condition.ordinal() < ShipRecoverySpecial.ShipCondition.BATTERED.ordinal()) {
+                condition = ShipRecoverySpecial.ShipCondition.BATTERED;
+            }
+        }
         DerelictShipEntityPlugin.DerelictShipData params = new DerelictShipEntityPlugin.DerelictShipData(new ShipRecoverySpecial.PerShipData(variantId, condition), false);
         SectorEntityToken ship = BaseThemeGenerator.addSalvageEntity(system, Entities.WRECK, Factions.NEUTRAL, params);
         ship.setDiscoverable(true);
