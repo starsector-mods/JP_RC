@@ -1,6 +1,6 @@
 {
   "displayName": "Point Defense",
-  "fluxCapacitors": 25,
+  "fluxCapacitors": 31,
   "fluxVents": 50,
   "goalVariant": true,
   "hullId": "syndicate_asp_kingcobra_p",

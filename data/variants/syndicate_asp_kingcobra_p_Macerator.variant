@@ -1,7 +1,7 @@
 {
   "displayName": "Macerator",
   "fluxCapacitors": 0,
-  "fluxVents": 43,
+  "fluxVents": 45,
   "goalVariant": true,
   "hullId": "syndicate_asp_kingcobra_p",
   "hullMods": [

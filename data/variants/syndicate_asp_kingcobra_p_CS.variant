@@ -1,12 +1,13 @@
 {
   "displayName": "Support",
-  "fluxCapacitors": 28,
+  "fluxCapacitors": 49,
   "fluxVents": 50,
   "goalVariant": true,
   "hullId": "syndicate_asp_kingcobra_p",
   "hullMods": [
     "targetingunit",
     "hardenedshieldemitter",
+    "turretgyros",
     "expanded_deck_crew",
     "recovery_shuttles"
   ],
