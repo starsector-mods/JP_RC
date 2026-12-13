@@ -23,11 +23,13 @@ Junk Pirates is a massive collaborative effort spanning many years of Starsector
 
 ## Changelog
 
+See [CHANGELOG.md](CHANGELOG.md) for current changes. Historical entries below describe their release at the time; later updates may have changed the listed values.
+
 ### 3.6.0 Changelog
 
 **Major Overhaul & Engine Modernization**
 - **Java 17 Migration:** Completely recompiled the entire codebase for Java 17 compatibility.
-- **100% Save-Game Safety:** Injected `readResolve()` methods into every transient `EveryFrameScript`, fleet assignment AI, and intel plugin. The mod can now be installed or updated mid-playthrough without silently corrupting save files.
+- **Save migration:** Some campaign scripts include `readResolve()` recovery logic. Existing-save migration has not been comprehensively tested; back up saves before updating.
 - **Crash Prevention:** Re-configured weapon specs and `.proj` files to eliminate fatal `ClassCastException` and `NullPointerException` crashes during the `WeaponSpecLoader` and `CombatMain` loops.
 - **Rules Engine Sanitization:** Scrubbed `rules.csv` of all dangling commas, malformed options, and missing trigger columns that previously caused `IndexOutOfBoundsException` failures.
 
@@ -119,7 +121,7 @@ Junk Pirates is a massive collaborative effort spanning many years of Starsector
 - Standardized internal campaign memory keys with a consistent `$` prefix.
 - Integrated commodity validation within the faction fleet AI.
 - Refined ship hull data and faction-specific variant configurations.
-- Removed the `.version` file and disabled version checker support.
+- Version-checker support was removed at the time; the current release includes a `.version` file.
 - Excluded compiler-generated files (`sources.txt`) and build artifacts (`jars/`) from git tracking.
 
 ### 352 Changelog

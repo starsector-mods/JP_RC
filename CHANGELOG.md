@@ -1,10 +1,19 @@
 # Junk Pirates Changelog
 
+## [3.6.3] - 2026-12-13
+
+- P.A.C.K. Mesh now uses one combat-scoped controller and one shared battlefield scan per update. Bonuses remain based on friendly, distinct Mesh hull classes; fighter bonuses clear when their carrier loses an active Mesh.
+- Interdiction suppresses point-defense fire per frame without clearing a persistent disable flag owned by another effect.
+- Updated Orcenstein's Hijacking Suite, Scrapjet balance, Cutlass burst fire, faction descriptions, salvage pools, ship stats, and King Cobra variants. See the current data files for exact values.
+- Matched the mod and version-checker metadata. Existing-save migration remains unverified; back up saves before updating.
+
+Historical notes below describe the implementation at their respective release and may have been superseded by later changes. They have not all been independently revalidated.
+
 ## [3.6.2] - 2026-09-06
 
 **Hypercube & Campaign Interactions**
 - **Hypercube Minigame:** Reworked the Hypercube interaction into a massive 12-stage combination puzzle based on esoteric Hellraiser lore. Includes cryptic active-scan clues, Tri-Harmonic Resonance tuning, and dynamic fail states resulting in randomized crew and commodity losses.
-- **Save Compatibility:** Added automatic retrofitting logic on game load to safely inject the new Hypercube entity into existing 3.6.1 save games.
+- **Save migration:** Historical notes describe Hypercube retrofitting; compatibility with existing saves has not been independently verified.
 - **Lore Expansion:** Expanded the vertical lore depth for Junk Pirates, P.A.C.K., and ASP Syndicate across dialogue and descriptions. 
 - **The York System:** Revived the hidden York system as a pristine, highly-defended player settlement location. Compacting the Brehinni system layout and renaming duplicate York planets. Added dual discovery clues and map intel to guide players.
 
@@ -132,7 +141,7 @@
 
 **Major Overhaul & Engine Modernization**
 - **Java 17 Migration:** Completely recompiled the entire codebase for strict Java 17 bytecode compatibility with Starsector 0.98a.
-- **100% Save-Game Safety:** Injected `readResolve()` methods into every transient `EveryFrameScript`, fleet assignment AI, and intel plugin. The mod can now be installed or updated mid-playthrough without silently corrupting save files.
+- **Save migration:** Some campaign scripts include `readResolve()` recovery logic. Existing-save migration has not been comprehensively tested; back up saves before updating.
 - **Crash Prevention & Enum Sanitization:** Scrubbed `weapon_data.csv` and weapon scripts of invalid `AIHints` (e.g. invalid `BEAM` enum) to prevent engine startup crashes.
 - **Rules Engine Sanitization:** Scrubbed `rules.csv` of all dangling commas, malformed options, and missing trigger columns that previously caused `IndexOutOfBoundsException` failures.
 

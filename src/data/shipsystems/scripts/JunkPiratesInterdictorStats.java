@@ -2,8 +2,6 @@ package data.shipsystems.scripts;
 
 import java.awt.Color;
 import java.util.List;
-import java.util.HashSet;
-import java.util.Set;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
@@ -35,7 +33,6 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 	private static class InterdictionEffect extends BaseEveryFrameCombatPlugin {
 		private final ShipAPI target;
 		private final String key;
-		private final Set<WeaponAPI> lockedWeapons = new HashSet<>();
 		private float remaining = DEBUFF_DURATION;
 
 		private InterdictionEffect(ShipAPI target, String key) {
@@ -59,7 +56,6 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 					stats.getDeceleration().unmodify(key);
 					stats.getAcceleration().unmodify(key);
 				}
-				for (WeaponAPI weapon : lockedWeapons) weapon.setForceDisabled(false);
 				engine.getCustomData().remove(key);
 				if (target.isAlive() && engine.isEntityInPlay(target)) {
 					target.getFluxTracker().showOverloadFloatyIfNeeded("Ship systems restored", EFFECT_COLOR, 4f, true);
@@ -88,9 +84,8 @@ public class JunkPiratesInterdictorStats extends BaseShipSystemScript {
 				target.getSystem().setCooldownRemaining(remaining);
 			}
 			for (WeaponAPI weapon : target.getAllWeapons()) {
-				if ((weapon.hasAIHint(AIHints.PD) || weapon.hasAIHint(AIHints.PD_ALSO)) && !weapon.isForceDisabled()) {
-					weapon.setForceDisabled(true);
-					lockedWeapons.add(weapon);
+				if (weapon.hasAIHint(AIHints.PD) || weapon.hasAIHint(AIHints.PD_ALSO)) {
+					weapon.setForceNoFireOneFrame(true);
 				}
 			}
 			if (target == engine.getPlayerShip()) {
