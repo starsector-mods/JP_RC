@@ -1,6 +1,6 @@
 id,type,text1,text2,text3,text4,text5,notes
 junk_pirates_cutlass,WEAPON,"The cases of two separate tactical lasers have seemingly been pulled apart and put back together again.
-A capacitive circuit from a pulse laser and the controls from a Talon interceptor flight computer have turned these two previously innocuous light defense lasers in to a deadly spitting cobra. Relatively short range and energy hungry, but deadly in a brawl.",Assault,,,,
+A capacitive circuit from a pulse laser and the controls from a Talon interceptor flight computer have turned these two previously innocuous light defense lasers in to a deadly spitting cobra. Its eight-shot bursts trade reach and armor penetration for a steady stream of fire at close range.",Assault,,,,
 junk_pirates_scatterpd,WEAPON,"What appears at first sight to be a normal point defense laser, the laser delivery chamber has been heavily modified.
 Several rotating refractive industrial emeralds have been mounted inside a gas-filled magnetic containment field.
 Upon operation, a salvo of plasma and high energy laser pulses leave this chamber in approximately the direction of the chosen target.",Point Defense,,,,
