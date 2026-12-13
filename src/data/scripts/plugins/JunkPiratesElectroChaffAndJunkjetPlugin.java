@@ -55,7 +55,6 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
     public static final String KEY = "junk_pirates_electroChaffPlugin";
 
     private static final HashMap<String, Float> JUNKJET_SPECS = new HashMap<>();
-    private static HashMap<String, Integer> WEAPON_CHAFF_DATA = new HashMap<>();
 
     static {
         JUNKJET_SPECS.put("frag", 0.6969f); // warhead type, spawn weight inside spawn cycle
@@ -253,69 +252,11 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
         Vector2f loc = point;
         String weaponId = actualWeapon.getId();
 
-        // get the % spawn chance
-        // first check if we have one saved
-        Integer baseSpawnChance = WEAPON_CHAFF_DATA.get(weaponId + "_spawnChance");
-        if (JP_DEBUG) {
-            log.info(String.format("spawnChance for weapon [%s] is [%s] percent", weaponId, baseSpawnChance));
-        }
-        // if not, load one from the primary highlights in weapon_data.csv
-        if (baseSpawnChance == null) {
-            if (JP_DEBUG) {
-                log.info(String.format("didn't find a spawnChance for [%s] in the list, loading from weapon_data.csv", weaponId));
-            }
-            String weaponData = actualWeapon.getSpec().getCustomPrimaryHL();
-            java.util.regex.Matcher chance = java.util.regex.Pattern.compile("(\\d+)\\s*%").matcher(weaponData != null ? weaponData : "");
-            baseSpawnChance = chance.find() ? Integer.parseInt(chance.group(1)) : 100;
-            baseSpawnChance = Math.max(0, Math.min(100, baseSpawnChance));
-            WEAPON_CHAFF_DATA.put(weaponId + "_spawnChance", baseSpawnChance);
-            if (JP_DEBUG) {
-                log.info(String.format("loaded spawnChance [%s] percent for [%s] from weapon_data.csv, saving it to the list", baseSpawnChance, weaponId));
-            }
-        }
-
-        // normalize <spawn chance> over <rolls> for more reliability
+        ChaffProfile profile = ChaffProfile.forWeapon(weaponId);
         int rolls = 20;
-        int spawns = (baseSpawnChance <= 0) ? 0 : Math.round((rolls * baseSpawnChance) / 100f);
-
-        // get the chaff min/max
-        // first check if we have some saved
-        Integer min = WEAPON_CHAFF_DATA.get(weaponId + "_chaffMin");
-        Integer max = WEAPON_CHAFF_DATA.get(weaponId + "_chaffMax");
-        if (JP_DEBUG) {
-            log.info(String.format("min/max chaff for [%s] is [%s]-[%s]", weaponId, min, max));
-        }
-        // if not, load the particle range from the primary highlights in weapon_data.csv
-        if (max == null) {
-            if (JP_DEBUG) {
-                log.info(String.format("didn't find a min/max chaff for [%s] in the list, loading from weapon_data.csv", weaponId));
-            }
-            String weaponData = actualWeapon.getSpec().getCustomPrimaryHL();
-            java.util.regex.Matcher range = java.util.regex.Pattern.compile("(\\d+)(?:\\s*[-–]\\s*(\\d+))?\\s+Electrostatic Chaff")
-                    .matcher(weaponData != null ? weaponData : "");
-            if (range.find()) {
-                min = Integer.parseInt(range.group(1));
-                max = range.group(2) != null ? Integer.parseInt(range.group(2)) : min;
-            } else {
-                min = 1;
-                max = 1;
-            }
-            if (JP_DEBUG) {
-                log.info(String.format("loaded min = [%s], max = [%s]", min, max));
-            }
-            // if we fucked up and its way out of bounds, use 1-1
-            if (min < 1 || max < min || max > 100) {
-                min = 1;
-                max = 1;
-            }
-            max = Math.min(max, MAX_WEAPON_CHAFF_PER_HIT);
-            min = Math.min(min, max);
-            WEAPON_CHAFF_DATA.put(weaponId + "_chaffMin", min);
-            WEAPON_CHAFF_DATA.put(weaponId + "_chaffMax", max);
-            if (JP_DEBUG) {
-                log.info(String.format("loaded min/max chaff [%s]-[%s] for [%s], saving it", min, max, weaponId));
-            }
-        }
+        int spawns = Math.round((rolls * profile.chancePercent) / 100f);
+        int min = profile.min;
+        int max = profile.max;
 
         // we're going to use a random distribution of <spawns> results within a cycle of <rolls>, to give a more even spread
         // i.e. if you use 20 rolls and a weapon with 15% spawnChance, you're guaranteed exactly 3 spawns out of 20 hits

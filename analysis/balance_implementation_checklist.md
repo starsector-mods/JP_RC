@@ -6,7 +6,7 @@ This checklist tracks the balance review and implementation. Preserve faction id
 
 - [x] Initial audit and checklist committed in `5c1207c`; King Cobra base combat-cost fields corrected to the requested 38/40.
 - [x] Preliminary inventory, structure, variant, skin and mechanics scripts executed in parallel; temporary scripts and reports are in `/tmp/jp-audit-run` and are not release artifacts.
-- [ ] Run a compatible parser for the 61 weapon specifications rejected by strict JSON parsing. A strict-parser failure alone does not establish a game error.
+- [x] Parse weapon specifications with the bundled `org.json` library: 64 pass directly; the remaining file parses after its `#` comments are removed for the test. Full game loader handling of that comment remains unverified.
 - [ ] Verify effective DP and the current balance in Starsector. No runtime fleet, performance or existing-save migration tests have been completed for this balance pass.
 
 ## Phase 0 — Effective baseline
@@ -22,12 +22,12 @@ This checklist tracks the balance review and implementation. Preserve faction id
 ## Phase 1 — Correctness
 
 - [x] Confirm chaff gameplay probability and quantity are derived from tooltip highlight text.
-- [ ] Design and verify a data-driven replacement that preserves each current weapon value before changing balance.
+- [x] Replace tooltip-derived chaff parameters with explicit weapon profiles; compare all 67 existing weapon entries against their former parsed values. Unknown weapons now use the documented 100% / one-particle fallback instead of parsing custom tooltip text.
 - [x] Confirm Bully Kutta Dogbox includes built-in Safety Overrides; intent and runtime behavior remain unverified.
 - [x] Run a preliminary static OP audit. Raven, Reaper, Bulldog and Bulldog (BE) have at least 20 unspent OP in their listed mobile loadouts; determine whether intentional before changing them.
 - [ ] Validate all variant slot compatibility, OP budgets, fighter complements, and referenced IDs with skin inheritance and Starsector's actual rules. Fighter/drone zero-OP and station module results are not ordinary over/under-budget errors.
 - [ ] Validate internal equipment visibility, faction equipment pools, and references using Starsector-compatible parsers.
-- [ ] Verify source/JAR consistency and Java 17 in a temporary build; do not assume the checked-in JAR represents current source until compared.
+- [x] Verify the previous source/JAR class files match apart from the intentional chaff changes; rebuild to Java 17 in a temporary directory.
 - [ ] Implement and test approved correctness fixes; preserve existing gameplay values and save identifiers where possible.
 - [ ] Load, save, and reload representative existing saves; record versions and mod combinations. Save compatibility remains unverified.
 
@@ -43,8 +43,8 @@ This checklist tracks the balance review and implementation. Preserve faction id
 
 - [ ] Test the existing Hijacking Suite at its requested 30-second duration, including ownership cleanup and counterplay. Do not shorten or replace it without an explicit decision.
 - [ ] Test concurrent Mason Refractor effects and restoration of target state.
-- [ ] Test Heavy Interdiction Suite reapplication and compatibility with external weapon-disable effects.
-- [ ] Measure the existing centralized P.A.C.K. Mesh controller in mixed fleets before considering caps.
+- [ ] Test Heavy Interdiction Suite reapplication and compatibility with external weapon-disable effects in game. API-mock tests confirm one-frame PD suppression does not change the persistent disable flag.
+- [ ] Measure the existing centralized P.A.C.K. Mesh controller in mixed fleets before considering caps. API-mock tests cover activation, owner isolation, fighter bonus and cleanup.
 - [ ] Evaluate Alpha Call, Overdrive, movement, phase and drone systems in isolation and in fleet combinations.
 
 ## Phase 4 — Hull and skin balance

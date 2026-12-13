@@ -2,6 +2,8 @@
 
 ## [3.6.3] - 2026-12-13
 
+- Decoupled chaff spawn profiles from tooltip highlight text while preserving the current JP weapon values; unrecognized weapons use the existing 100% / one-particle fallback.
+
 - P.A.C.K. Mesh now uses one combat-scoped controller and one shared battlefield scan per update. Bonuses remain based on friendly, distinct Mesh hull classes; fighter bonuses clear when their carrier loses an active Mesh.
 - Interdiction suppresses point-defense fire per frame without clearing a persistent disable flag owned by another effect.
 - Updated Orcenstein's Hijacking Suite, Scrapjet balance, Cutlass burst fire, faction descriptions, salvage pools, ship stats, and King Cobra variants. See the current data files for exact values.
