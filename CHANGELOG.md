@@ -19,6 +19,7 @@
 - Replaced the Ridgeback X Standard fit’s two Arbalest Autocannons with Heavy Mortars and spent the freed OP on flux capacity.
 - Updated weapon groups across 19 ship variants, with follow-up separations for Kraken, Orca, Bulldog (BE), BRT Strike and Octopus fits; installed equipment and autofire settings are retained.
 - Added four mixed DEM and missile loadouts: Bully Kutta Artillery, Gigantophis Convoy Defense, Orcenstein Interference and King Cobra (F) Enforcer. Registered the new fits for fleet roles and added their specialized weapons to the corresponding faction equipment pools.
+- Added Satsuma Raider, Boxenstein Escort, Hognose Screen, Copperhead (F) Collector and Ridgeback Missile Support fits. Revised Bully Kutta Artillery to retain a Sabot and guided missiles, and gave Orcenstein Interference a long-range main weapon and more flux capacity.
 
 ### Balance, factions and campaign
 

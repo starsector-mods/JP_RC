@@ -83,17 +83,20 @@
 	        "junk_pirates_boxer_Fighter":10,
 	        "junk_pirates_boxer_Standard":8,
 	        "junk_pirates_satsuma_Standard":10,
+	        "junk_pirates_satsuma_Raider":3,
 	        "junk_pirates_satsuma_Softener":5,
 	        "junk_pirates_satsuma_CS":5,
 	        "junk_pirates_satsuma_Frightener":5,
 	        "junk_pirates_boxenstein_Slugger":10,
 	        "junk_pirates_boxenstein_Support":10,
+	        "junk_pirates_boxenstein_Escort":3,
 		"junk_pirates_boxenstein_blue_Support":3,
 		"junk_pirates_scythe_Standard":10,
 		"pack_BRT_Guard":10,
 		"pack_komondor_Support":10
 	},
 	"combatLarge":{
+	        "syndicate_asp_copperhead_p_Collector":2,
 
 	        "pack_mastiff_Assault":10,
 	        "pack_mastiff_Standard":10,
@@ -143,6 +146,7 @@
 
 	},
 	"combatFreighterMedium":{
+	        "pack_ridgeback_Interdict":3,
 
 	        "pack_ridgeback_x_Standard":10,
 	        "pack_ridgeback_x_rothund_Standard":4,
@@ -165,6 +169,7 @@
 
 	
 	"carrierSmall":{
+	        "syndicate_asp_hognose_Screen":2,
 
 		"pack_BRT_canebianco_Standard":1,
 		"pack_BRT_canebianco_Strike":1,

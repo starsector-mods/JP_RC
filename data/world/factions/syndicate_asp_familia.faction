@@ -59,6 +59,8 @@
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "hightech_bp", "missile_bp", "sindrian_diktat", "lions_guard"],
 		"weapons":[
+			"gorgonpod",
+
 			"dragonpod",
 			"hydra",
 			"gazerpod",

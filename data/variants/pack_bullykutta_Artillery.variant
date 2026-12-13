@@ -1,6 +1,6 @@
 {
   "displayName": "Artillery",
-  "fluxCapacitors": 23,
+  "fluxCapacitors": 19,
   "fluxVents": 13,
   "goalVariant": true,
   "hullId": "pack_bullykutta",
@@ -24,14 +24,14 @@
       "autofire": false,
       "mode": "ALTERNATING",
       "weapons": {
-        "WS 012": "jackhammer"
+        "WS 012": "harpoonpod"
       }
     },
     {
       "autofire": false,
       "mode": "ALTERNATING",
       "weapons": {
-        "WS 009": "gorgon"
+        "WS 009": "sabot"
       }
     },
     {
