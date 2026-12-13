@@ -183,7 +183,9 @@ public class JunkPiratesElectroChaffAndJunkjetPlugin extends BaseEveryFrameComba
                         }
                     }
                     String pickedSpec = specs.pickAndRemove();
-                    String spec = JUNKJET_WPN_COPY_PREFIX + "_" + pickedSpec;
+                    String prefix = weapon != null && "junk_pirates_junkjet_pod".equals(weapon.getId())
+                            ? "junk_pirates_junkjet_pod_copy" : JUNKJET_WPN_COPY_PREFIX;
+                    String spec = prefix + "_" + pickedSpec;
 
                     // replace the missile with the picked warhead
                     engine.removeEntity(proj);

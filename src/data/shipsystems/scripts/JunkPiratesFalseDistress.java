@@ -67,8 +67,12 @@ public class JunkPiratesFalseDistress extends BaseShipSystemScript {
                     }
                     targets.add(candidate);
                 }
+                if (source.getOwner() == 0 && engine.getPlayerShip() != null && Global.getSoundPlayer() != null) {
+                    Global.getSoundPlayer().playUISound("ui_noise_static", 0.8f, 0.65f);
+                }
+                int number = 1;
                 for (ShipAPI target : targets) {
-                    Control control = new Control(source, target, engine);
+                    Control control = new Control(source, target, engine, number++);
                     target.setCustomData(KEY, control);
                     control.start();
                     engine.addPlugin(control);
@@ -106,11 +110,11 @@ public class JunkPiratesFalseDistress extends BaseShipSystemScript {
     static final class Control extends BaseEveryFrameCombatPlugin {
         final ShipAPI source, target;
         final CombatEngineAPI engine;
-        final int originalOwner, hijackerOwner;
+        final int originalOwner, hijackerOwner, number;
         final boolean originalAlly;
         float elapsed;
-        Control(ShipAPI source, ShipAPI target, CombatEngineAPI engine) {
-            this.source = source; this.target = target; this.engine = engine;
+        Control(ShipAPI source, ShipAPI target, CombatEngineAPI engine, int number) {
+            this.source = source; this.target = target; this.engine = engine; this.number = number;
             originalOwner = target.getOwner(); hijackerOwner = source.getOwner(); originalAlly = target.isAlly();
         }
         void start() {
@@ -119,6 +123,10 @@ public class JunkPiratesFalseDistress extends BaseShipSystemScript {
             target.setShipTarget(null);
             updateProjectiles(hijackerOwner);
             if (target.getShipAI() != null) target.getShipAI().forceCircumstanceEvaluation();
+            if (Global.getSoundPlayer() != null) {
+                Global.getSoundPlayer().playSound("system_emp_emitter_impact", 0.7f, 0.7f,
+                        target.getLocation(), target.getVelocity());
+            }
             engine.addFloatingText(target.getLocation(), "HIJACKING SUITE", 32f, Color.ORANGE, target, 0f, 1f);
         }
         private void updateProjectiles(int owner) {
@@ -130,6 +138,11 @@ public class JunkPiratesFalseDistress extends BaseShipSystemScript {
             elapsed += amount;
             if (elapsed < DURATION && source.isAlive() && source.getOwner() == hijackerOwner && target.isAlive() && target != engine.getPlayerShip() && target.getOwner() == hijackerOwner) {
                 target.setJitterUnder(KEY, Color.ORANGE, 0.7f, 4, 0f, 8f);
+                if (hijackerOwner == 0 && engine.getPlayerShip() != null) {
+                    int seconds = (int) Math.ceil(DURATION - elapsed);
+                    engine.maintainStatusForPlayerShip(this, "graphics/icons/hullsys/interdictor_array.png",
+                            "HiJaCk " + number + ": " + seconds + "s", "sIgNaL hOlDiNg", false);
+                }
                 return;
             }
             if (target.getCustomData().get(KEY) == this) target.removeCustomData(KEY);
@@ -139,7 +152,13 @@ public class JunkPiratesFalseDistress extends BaseShipSystemScript {
                 target.setShipTarget(null);
                 updateProjectiles(originalOwner);
                 if (target.getShipAI() != null) target.getShipAI().forceCircumstanceEvaluation();
-                if (target.isAlive() && target.getEngineController() != null) target.getEngineController().forceFlameout(true);
+                if (target.isAlive() && target.getEngineController() != null) {
+                    target.getEngineController().forceFlameout(true);
+                    if (Global.getSoundPlayer() != null) {
+                        Global.getSoundPlayer().playSound("system_temporalshell_off", 0.8f, 0.45f,
+                                target.getLocation(), target.getVelocity());
+                    }
+                }
             }
             engine.removePlugin(this);
         }
