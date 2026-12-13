@@ -1,0 +1,60 @@
+{
+  "displayName": "Interference",
+  "fluxCapacitors": 0,
+  "fluxVents": 12,
+  "goalVariant": true,
+  "hullId": "junk_pirates_orcenstein",
+  "hullMods": [
+    "missleracks",
+    "auxiliarythrusters"
+  ],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "junk_pirates_orcenstein_Broadside",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 005": "autopulse",
+        "WS 006": "autopulse"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 007": "hydra"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 003": "irautolance"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 004": "phasebeam"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "dualflak",
+        "WS 002": "dualflak"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 008": "vulcan"
+      }
+    }
+  ]
+}

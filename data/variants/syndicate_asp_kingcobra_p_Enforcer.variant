@@ -1,0 +1,89 @@
+{
+  "displayName": "Enforcer",
+  "fluxCapacitors": 0,
+  "fluxVents": 44,
+  "goalVariant": true,
+  "hullId": "syndicate_asp_kingcobra_p",
+  "hullMods": [
+    "targetingunit",
+    "hardenedshieldemitter",
+    "magazines",
+    "turretgyros",
+    "armoredweapons",
+    "missleracks",
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
+  "permaMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
+  "quality": 0,
+  "variantId": "syndicate_asp_kingcobra_p_Enforcer",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 003": "hephag"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 004": "gravitonbeam",
+        "WS 001": "tachyonlance"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 005": "dragonpod"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 013": "hydra"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 006": "gazerpod"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 002": "heavyburst"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 007": "pdlaser",
+        "WS 008": "pdlaser",
+        "WS 009": "pdlaser",
+        "WS 010": "pdlaser",
+        "WS 011": "pdlaser",
+        "WS 012": "pdlaser"
+      }
+    }
+  ],
+  "wings": [
+    "syndicate_asp_death_rattle_wing",
+    "syndicate_asp_venom_wing",
+    "syndicate_asp_bite_wing"
+  ],
+  "sMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ]
+}

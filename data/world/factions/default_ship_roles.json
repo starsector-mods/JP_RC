@@ -100,6 +100,7 @@
 	        "pack_mastiff_Elite":10,
 		"pack_bullykutta_Support":15,
 		"pack_bullykutta_Standard":15,
+		"pack_bullykutta_Artillery":3,
 		"pack_bullykutta_Strike":15,
 		"pack_bullykutta_dogbox_Standard":5,
 
@@ -109,6 +110,7 @@
 	        "junk_pirates_dugong_Support":10,
 		"junk_pirates_dugong_Overdriven":4,
 	        "junk_pirates_orcenstein_Standard":5,
+	        "junk_pirates_orcenstein_Broadside":2,
 	        "junk_pirates_orcenstein_Elite":2,
 	        "junk_pirates_jackdaw_Standard":5,
 	        "junk_pirates_jackdaw_CS":5,
@@ -181,6 +183,8 @@
 
 	},
 	"carrierLarge":{
+	        "syndicate_asp_gigantophis_Convoy":2,
+	        "syndicate_asp_kingcobra_p_Enforcer":1,
 
 	        "junk_pirates_orca_Standard":10,
 	        "junk_pirates_orca_Assault":10,

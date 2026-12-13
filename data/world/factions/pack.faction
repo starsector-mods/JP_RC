@@ -88,6 +88,12 @@
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "junk_pirates_pack_bp", "junk_pirates_packprime_bp"],
 		"weapons":[
+			"gorgon",
+			"gazer",
+			"gorgonpod",
+			"jackhammer",
+			"pilum_large",
+
 			"railgun",
 			"heavyac",
 			"heavymauler",

@@ -18,6 +18,7 @@
 - Reviewed all 145 pilotable ship variants, allocated unused OP to flux within hull-size limits, added missing modern variant metadata, and made the Dugong Assault fit selectable. Three fits retain unused OP because their flux allocations are already at their limits.
 - Replaced the Ridgeback X Standard fit’s two Arbalest Autocannons with Heavy Mortars and spent the freed OP on flux capacity.
 - Updated weapon groups across 19 ship variants, with follow-up separations for Kraken, Orca, Bulldog (BE), BRT Strike and Octopus fits; installed equipment and autofire settings are retained.
+- Added four mixed DEM and missile loadouts: Bully Kutta Artillery, Gigantophis Convoy Defense, Orcenstein Interference and King Cobra (F) Enforcer. Registered the new fits for fleet roles and added their specialized weapons to the corresponding faction equipment pools.
 
 ### Balance, factions and campaign
 

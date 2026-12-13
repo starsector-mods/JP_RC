@@ -68,6 +68,9 @@
 	"knownWeapons":{
 		"tags":["base_bp", "lowtech_bp", "midline_bp", "missile_bp", "junk_pirates_junk_bp", "junk_pirates_junkprime_bp"],
 		"weapons":[
+			"hydra",
+			"irautolance",
+
 			"railgun",
 			"dualflak",
 			"heavymauler",

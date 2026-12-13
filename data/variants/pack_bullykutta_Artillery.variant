@@ -1,0 +1,73 @@
+{
+  "displayName": "Artillery",
+  "fluxCapacitors": 23,
+  "fluxVents": 13,
+  "goalVariant": true,
+  "hullId": "pack_bullykutta",
+  "hullMods": [
+    "heavyarmor",
+    "missleracks"
+  ],
+  "permaMods": [],
+  "quality": 0,
+  "sMods": [],
+  "variantId": "pack_bullykutta_Artillery",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 011": "gorgonpod"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 012": "jackhammer"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 009": "gorgon"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 010": "gazer"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 005": "vulcan",
+        "WS 006": "vulcan",
+        "WS 007": "vulcan",
+        "WS 008": "vulcan"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "lightag",
+        "WS 002": "lightag",
+        "WS 003": "lightag",
+        "WS 004": "lightag"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 013": "pilum_large"
+      }
+    }
+  ],
+  "wings": []
+}

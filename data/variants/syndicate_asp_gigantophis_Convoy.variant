@@ -1,0 +1,71 @@
+{
+  "displayName": "Convoy Defense",
+  "fluxCapacitors": 12,
+  "fluxVents": 7,
+  "goalVariant": true,
+  "hullId": "syndicate_asp_gigantophis",
+  "hullMods": [
+    "targetingunit",
+    "hardenedshieldemitter",
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
+  "permaMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ],
+  "quality": 0,
+  "variantId": "syndicate_asp_gigantophis_Convoy",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 012": "dragon"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 013": "gazerpod"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 011": "heavyblaster"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 010": "irautolance"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "pdlaser",
+        "WS 002": "pdlaser",
+        "WS 004": "pdlaser",
+        "WS 005": "pdlaser",
+        "WS 006": "pdlaser",
+        "WS 007": "pdlaser",
+        "WS 008": "pdlaser"
+      }
+    }
+  ],
+  "wings": [
+    "syndicate_asp_constrictor_wing",
+    "syndicate_asp_venom_wing",
+    "syndicate_asp_bite_wing"
+  ],
+  "sMods": [
+    "recovery_shuttles",
+    "expanded_deck_crew"
+  ]
+}
