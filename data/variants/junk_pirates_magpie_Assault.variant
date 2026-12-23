@@ -1,6 +1,6 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 21,
+    "fluxCapacitors": 11,
     "fluxVents": 30,
         "goalVariant": true,
     "hullId": "junk_pirates_magpie",

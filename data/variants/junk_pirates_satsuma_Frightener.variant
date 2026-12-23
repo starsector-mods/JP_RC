@@ -1,7 +1,7 @@
 {
   "displayName": "Frightener",
-  "fluxCapacitors": 2,
-  "fluxVents": 5,
+  "fluxCapacitors": 0,
+  "fluxVents": 3,
   "goalVariant": true,
   "hullId": "junk_pirates_satsuma",
   "hullMods": [

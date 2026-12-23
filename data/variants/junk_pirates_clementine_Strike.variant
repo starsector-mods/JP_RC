@@ -2,7 +2,7 @@
     "displayName": "Strike",
     "fluxCapacitors": 0,
         "goalVariant": true,
-    "fluxVents": 7,
+    "fluxVents": 5,
     "hullId": "junk_pirates_clementine",
     "hullMods": [
         "armoredweapons",
