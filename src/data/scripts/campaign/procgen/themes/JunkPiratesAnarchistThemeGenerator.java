@@ -610,7 +610,9 @@ public class JunkPiratesAnarchistThemeGenerator extends BaseThemeGenerator {
             
             if (ae == null || ae.entity == null) return;
 
-            SalvageSpecialAssigner.ShipRecoverySpecialCreator creator = new SalvageSpecialAssigner.ShipRecoverySpecialCreator(random, 0, 0, false, null, null);
+            boolean badCondition = Misc.isExtended() && Global.getSettings() != null
+                    && Global.getSettings().getBoolean("ext_reduceDerelictQuality");
+            SalvageSpecialAssigner.ShipRecoverySpecialCreator creator = new SalvageSpecialAssigner.ShipRecoverySpecialCreator(random, 0, 0, badCondition, null, null);
             Object specialData = creator.createSpecial(ae.entity, new SalvageSpecialAssigner.SpecialCreationContext());
             if (specialData != null) {
                     Misc.setSalvageSpecial(ae.entity, specialData);
